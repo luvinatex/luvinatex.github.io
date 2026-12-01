@@ -291,7 +291,7 @@ function vNew(el){
      <div><label class="f">ملاحظات</label><input class="i" value="${esc(F.notes)}" oninput="F.notes=this.value"></div></div>
    </div>
    <div class="card"><div class="totals" id="totals"></div>
-    <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" onclick="${F.id?`go('inv','${F.id}')`:`go('home')`}">إلغاء</button><button class="btn p" onclick="saveForm(false)">حفظ</button><button class="btn p" onclick="saveForm(true)">حفظ وطباعة</button></div>
+    <div class="row" style="margin-top:18px;justify-content:flex-end;row-gap:10px"><button class="btn" onclick="${F.id?`go('inv','${F.id}')`:`go('home')`}">إلغاء</button><button class="btn p" onclick="saveForm(false)">حفظ</button><button class="btn p" onclick="saveForm(true)">حفظ وطباعة</button><button class="btn p" onclick="saveForm('pdf')">حفظ وتحميل PDF</button></div>
    </div>
   </div>`;
   refreshTotals()}
@@ -327,7 +327,7 @@ function saveForm(print){
   if(!old&&n(F.payNow)>0)inv.payments=[{id:uid(),date:F.date,amount:n(F.payNow),method:F.payMethod,by:DEV?DEV.name:''}];
   inv.method=(inv.payments[0]&&inv.payments[0].method)||F.payMethod;
   if(isPayOnly&&!inv.opening){inv.note=inv.note||'دفعة'}
-  calc(inv,c);put('invoices',inv);F=null;toast('اتحفظت ✓');go('inv',inv.id);if(print)printInvoice(inv.id)}
+  calc(inv,c);put('invoices',inv);F=null;toast('اتحفظت ✓');go('inv',inv.id);if(print==='pdf')pdfInvoice(inv.id);else if(print)printInvoice(inv.id)}
 
 /* ================= invoices list ================= */
 let LQ='',LM='',LT='';
@@ -349,7 +349,7 @@ function itemsSummary(i){if(!(i.items||[]).length)return i.opening?(i.note||'ر�
 function vInv(el){const i=DB.invoices[ARG];if(!i){go('list');return}
   const c=custOfInv(i),r=remOf(i);
   el.innerHTML=`<div class="row"><div><h1>${esc(i.customer)}</h1><p class="sub">${esc(i.no)} · ${arDate(i.date)} · ${i.ctype==='trader'?'تاجر — حساب '+LINES[lineOf(i)]:'عميل'} ${i.deleted?'· <b style="color:var(--warn)">في سلة المحذوفات</b>':''}</p></div>
-   <div class="row right">${c?`<button class="btn" onclick="go('cust','${c.id}')">صفحة العميل</button>`:''}<button class="btn" onclick="editInvoice('${i.id}')">تعديل</button><button class="btn p" onclick="printInvoice('${i.id}')">طباعة / PDF</button></div></div>
+   <div class="row right">${c?`<button class="btn" onclick="go('cust','${c.id}')">صفحة العميل</button>`:''}<button class="btn" onclick="editInvoice('${i.id}')">تعديل</button><button class="btn" onclick="printInvoice('${i.id}')">طباعة</button><button class="btn p" onclick="pdfInvoice('${i.id}')">تحميل PDF</button></div></div>
   <div class="grid g2"><div class="card">
    ${(i.items||[]).length?`<table class="t"><tr><th>الصنف</th><th>العدد</th><th>السعر</th><th>الإجمالي</th></tr>${i.items.map(it=>`<tr><td>${esc(it.name||LINES[it.kind])}</td><td class="num">${it.qty} ${esc(it.unit||'')}</td><td class="num">${money(it.price)}</td><td class="num">${money(it.total)}</td></tr>`).join('')}</table>`:`<p>${esc(itemsSummary(i))}</p>`}
    <div class="totals" style="margin-top:12px"><div class="l"><span>المجموع</span><span class="num">${money(i.sub)}</span></div>
@@ -524,6 +524,92 @@ function printStatement(cid){const c=DB.customers[cid],L=stmtLines(c),ci=contrac
     ${x.rows.map(r=>`<tr><td>${arDate(r.date)}</td><td>${esc(r.desc)}</td><td>${r.debit?money(r.debit):''}</td><td>${r.credit?money(r.credit):''}</td><td>${money(r.bal)}</td></tr>`).join('')}
     <tr><td></td><td><b>الإجمالي</b></td><td><b>${money(x.debit)}</b></td><td><b>${money(x.credit)}</b></td><td><b>${money(x.debit-x.credit)}</b></td></tr></table>`).join('')}
    <div class="tot"><div class="g"><span>إجمالي الباقي</span><span>${money(tot)}</span></div></div>`)}
+
+/* ================= PDF file (direct download, same look as the printed invoice) ================= */
+const PG={w:794,h:1123,m:53,sc:3};               // A4 @96dpi, 14mm margins, rendered ×3
+const PDF_FONT="'IBM Plex Sans Arabic',system-ui,sans-serif";
+async function pdfFonts(){const t='LUVINA أبجد هوز 0123456789';
+  try{await Promise.race([Promise.all([document.fonts.load("700 34px Amiri",t),document.fonts.load("400 13px 'IBM Plex Sans Arabic'",t),document.fonts.load("700 13px 'IBM Plex Sans Arabic'",t)]),new Promise(r=>setTimeout(r,4000))])}catch(e){}}
+function pdfPainter(){
+  const W=PG.w-2*PG.m,R=PG.w-PG.m,L=PG.m,BOT=PG.h-PG.m,P={pages:[],y:0,W,R,L};let ctx;
+  function setf(o){ctx.font=`${o.bold?700:400} ${o.size||13}px ${o.family||PDF_FONT}`;ctx.fillStyle=o.color||'#222';ctx.textAlign=o.align||'right';ctx.direction=o.dir||'rtl';try{ctx.letterSpacing=(o.ls||0)+'px'}catch(e){}}
+  P.page=()=>{const c=document.createElement('canvas');c.width=PG.w*PG.sc;c.height=PG.h*PG.sc;ctx=c.getContext('2d');ctx.scale(PG.sc,PG.sc);
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,PG.w,PG.h);ctx.textBaseline='alphabetic';P.pages.push(c);P.y=PG.m};
+  P.need=h=>{if(P.y+h>BOT)P.page()};
+  P.text=(s,x,y,o)=>{setf(o||{});ctx.fillText(String(s),x,y)};
+  P.width=(s,o)=>{setf(o||{});return ctx.measureText(String(s)).width};
+  P.wrap=(s,max,o)=>{const out=[];String(s??'').split('\n').forEach(par=>{let cur='';par.split(/\s+/).filter(Boolean).forEach(w=>{const t=cur?cur+' '+w:w;if(cur&&P.width(t,o)>max){out.push(cur);cur=w}else cur=t});out.push(cur)});return out.length?out:['']};
+  P.rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+  // bold label + normal value, flush right (side 'r') or flush left (side 'l') like the printed invoice
+  P.kv=(label,val,side,y,o)=>{o=o||{};const lo={bold:true,size:13},vo={size:13,dir:o.dir};const wl=P.width(label,lo)+5,wv=P.width(val,vo);
+    const xr=side==='l'?L+wl+wv:R;P.text(label,xr,y,lo);P.text(val,xr-wl,y,vo)};
+  P.table=(cols,rows)=>{const xs=[];let x=R;cols.forEach(c=>{xs.push(x);x-=c.w*W});
+    const head=()=>{P.rect(L,P.y,W,33,'#f6f1eb');cols.forEach((c,i)=>P.text(c.t,xs[i]-8,P.y+22,{size:12,bold:true}));P.y+=33};
+    P.need(33+35);head();
+    rows.forEach(r=>{const o={size:13,bold:!!r.bold},cells=r.c.map((v,i)=>P.wrap(v,cols[i].w*W-16,o));const h=Math.max(...cells.map(c=>c.length))*21+14;
+      if(P.y+h>BOT){P.page();head()}
+      cells.forEach((ls,i)=>ls.forEach((l,k)=>P.text(l,xs[i]-8,P.y+22+k*21,o)));P.y+=h;P.rect(L,P.y-1,W,1,'#eeeeee')});
+    P.y+=12};
+  P.totals=rows=>{const w=280;P.need(rows.length*29+16);rows.forEach(r=>{if(r.g){P.y+=4;P.rect(L,P.y,w,1,'#cccccc');P.y+=8}
+      const o={size:r.g?16:13,bold:!!r.g},h=r.g?30:29;P.text(r.k,L+w,P.y+(r.g?22:20),o);P.text(r.v,L,P.y+(r.g?22:20),Object.assign({align:'left'},o));P.y+=h})};
+  P.heading=t=>{P.need(18+22+33+35);P.y+=18;P.text(t,R,P.y+15,{size:14,bold:true,color:'#7f6149'});P.y+=22+6};
+  P.header=()=>{const s=S(),top=P.y;
+    P.text('LUVINA',R,top+29,{family:"'Amiri',serif",size:34,bold:true,ls:6,color:'#7f6149',dir:'ltr'});
+    P.text('SWISS TULLE · '+s.site,R,top+34+6+11,{size:11,ls:1,color:'#8b8079',dir:'ltr'});
+    const io={size:12,color:'#555',align:'left'},ls=P.wrap(s.address,330,io);let y=top+15;
+    ls.forEach(l=>{P.text(l,L,y,io);y+=20.4});P.text(s.phone+' · '+s.site,L,y,io);y+=20.4;
+    P.y=Math.max(top+34+6+17,y-15)+12;P.rect(L,P.y,W,2,'#a07e62');P.y+=2+16};
+  P.footer=()=>{const y=Math.min(P.y+28+11,PG.h-24);P.text('شكراً لثقتكم في لوفينا · LUVINA',PG.w/2,y,{size:11,color:'#999',align:'center'});P.y=y+7};   // never alone on a new page
+  P.page();return P}
+function pdfBytes(canvases,title){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const push=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length};
+  const obj=(k,body,stream)=>{offs[k]=len;push(`${k} 0 obj\n${body}\n`);if(stream){push('stream\n');push(stream);push('\nendstream\n')}push('endobj\n')};
+  const hex=t=>{let h='FEFF';for(let i=0;i<t.length;i++)h+=t.charCodeAt(i).toString(16).toUpperCase().padStart(4,'0');return'<'+h+'>'};
+  const pw=595.28,ph=841.89,N=canvases.length;
+  push('%PDF-1.4\n%âãÏÓ\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,`<< /Type /Pages /Count ${N} /Kids [${canvases.map((c,k)=>(4+3*k)+' 0 R').join(' ')}] >>`);
+  obj(3,`<< /Title ${hex(title)} /Author ${hex('LUVINA')} /Producer ${hex('LUVINA Invoices')} >>`);
+  canvases.forEach((c,k)=>{const a=4+3*k,bin=atob(c.toDataURL('image/jpeg',0.93).split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+    const cs=enc.encode(`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`);
+    obj(a,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${a+2} 0 R >> >> /Contents ${a+1} 0 R >>`);
+    obj(a+1,`<< /Length ${cs.length} >>`,cs);
+    obj(a+2,`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>`,jpg)});
+  const total=3+3*N,xref=len;
+  push(`xref\n0 ${total+1}\n0000000000 65535 f \n`);for(let k=1;k<=total;k++)push(String(offs[k]).padStart(10,'0')+' 00000 n \n');
+  push(`trailer\n<< /Size ${total+1} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts,{type:'application/pdf'})}
+function pdfName(i){const d=(i.date||today()).split('-').reverse().map(Number).join('-');
+  return ('فاتورة لوفينا - '+(i.customer||'')+' - '+d).replace(/[\\/:*?"<>|\n\r\t]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf'}
+async function invoicePdfBlob(id){const i=DB.invoices[id],r=remOf(i);await pdfFonts();const P=pdfPainter();
+  P.header();
+  // customer (right) + date / rep (left)
+  const y0=P.y;let yr=y0,yl=y0;
+  P.kv('العميل:',i.customer||'','r',yr+15);yr+=23.4;
+  if(i.phone){P.kv('موبايل:',i.phone,'r',yr+15,{dir:'ltr'});yr+=23.4}
+  if(i.address){const wl=P.width('العنوان:',{bold:true,size:13})+5,ls=P.wrap(i.address,P.W*0.62-wl,{size:13});
+    ls.forEach((l,k)=>{if(k===0)P.kv('العنوان:',l,'r',yr+15);else P.text(l,P.R-wl,yr+15,{size:13});yr+=23.4})}
+  P.kv('التاريخ:',arDate(i.date),'l',yl+15);yl+=23.4;
+  if(i.rep){P.kv('المسئول:',i.rep,'l',yl+15);yl+=23.4}
+  P.y=Math.max(yr,yl)+14;
+  if((i.items||[]).length)P.table([{t:'الصنف',w:.52},{t:'العدد',w:.14},{t:'السعر',w:.17},{t:'الإجمالي',w:.17}],
+    i.items.map(it=>({c:[it.name||LINES[it.kind],`${it.qty} ${it.unit||''}`.trim(),money(it.price),money(it.total)]})));
+  else{P.wrap(itemsSummary(i),P.W,{size:13}).forEach(l=>{P.need(21);P.text(l,P.R,P.y+15,{size:13});P.y+=21});P.y+=12}
+  const T=[{k:'المجموع',v:money(i.sub)}];
+  if(n(i.discount))T.push({k:'الخصم'+(i.discLabel?' ('+i.discLabel+')':''),v:'- '+money(i.discount)});
+  T.push({k:'الإجمالي',v:money(i.total),g:1},{k:'المدفوع',v:money(paidOf(i))},{k:'الباقي',v:money(r)});
+  P.totals(T);
+  if((i.payments||[]).length>1){P.heading('المدفوعات');
+    P.table([{t:'التاريخ',w:.34},{t:'المبلغ',w:.33},{t:'الطريقة',w:.33}],i.payments.map(p=>({c:[arDate(p.date),money(p.amount),p.method||'']})))}
+  P.footer();
+  return pdfBytes(P.pages,pdfName(i).replace(/\.pdf$/,''))}
+let pdfBusy=false;
+async function pdfInvoice(id){const i=DB.invoices[id];if(!i||pdfBusy)return;pdfBusy=true;
+  try{const blob=await invoicePdfBlob(id),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pdfName(i);
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('الفاتورة نزلت PDF ✓')}
+  catch(e){console.warn(e);toast('الـ PDF منزلش — جرّب تاني أو استخدم زرار طباعة')}
+  pdfBusy=false}
 
 /* ================= sync (GitHub private repo, offline-first) ================= */
 let syncing=false,syncTimer=null,syncState={s:'idle',msg:''};
