@@ -415,7 +415,7 @@ function contractInfo(c){if(c.type!=='trader'||!n(c.contractRolls))return null;
 function vCust(el){const c=DB.customers[ARG];if(!c){go('customers');return}
   const L=stmtLines(c),tot=L.reduce((a,x)=>a+x.debit-x.credit,0),ci=contractInfo(c);
   el.innerHTML=`<div class="row"><div><h1>${esc(c.name)}</h1><p class="sub">${c.type==='trader'?'تاجر':'عميل'} · <span class="num">${esc(c.phone||'')}</span> · ${esc(c.address||'')}</p></div>
-   <div class="row right"><button class="btn" onclick="custModal('${c.id}')">تعديل البيانات</button><button class="btn p" onclick="printStatement('${c.id}')">طباعة كشف الحساب</button></div></div>
+   <div class="row right"><button class="btn" onclick="custModal('${c.id}')">تعديل البيانات</button><button class="btn" onclick="printStatement('${c.id}')">طباعة كشف الحساب</button><button class="btn p" onclick="pdfStatement('${c.id}')">تحميل PDF</button></div></div>
   <div class="grid g3">
    <div class="card stat"><div class="k">إجمالي اللي خده</div><div class="v num">${money(L.reduce((a,x)=>a+x.debit,0))}</div></div>
    <div class="card stat"><div class="k">إجمالي اللي دفعه</div><div class="v num credit">${money(L.reduce((a,x)=>a+x.credit,0))}</div></div>
@@ -609,6 +609,25 @@ async function pdfInvoice(id){const i=DB.invoices[id];if(!i||pdfBusy)return;pdfB
   try{const blob=await invoicePdfBlob(id),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pdfName(i);
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('الفاتورة نزلت PDF ✓')}
   catch(e){console.warn(e);toast('الـ PDF منزلش — جرّب تاني أو استخدم زرار طباعة')}
+  pdfBusy=false}
+
+async function statementPdfBlob(cid){const c=DB.customers[cid],L=stmtLines(c),ci=contractInfo(c),tot=L.reduce((a,x)=>a+x.debit-x.credit,0);
+  await pdfFonts();const P=pdfPainter();P.header();
+  const y0=P.y;let yr=y0;P.kv('كشف حساب:',c.name||'','r',yr+15);yr+=23.4;
+  if(c.phone){P.kv('موبايل:',c.phone,'r',yr+15,{dir:'ltr'});yr+=23.4}
+  P.kv('حتى تاريخ:',arDate(today()),'l',y0+15);P.y=Math.max(yr,y0+23.4)+14;
+  if(ci){P.wrap(`التعاقد: ${ci.rolls} توب بخصم ${ci.disc}% · اتسحب ${ci.took} توب · باقي ${ci.left} توب`,P.W,{size:13}).forEach(l=>{P.need(21);P.text(l,P.R,P.y+15,{size:13});P.y+=21});P.y+=8}
+  const cols=[{t:'التاريخ',w:.15},{t:'البيان',w:.37},{t:'عليه',w:.16},{t:'دفع',w:.16},{t:'الرصيد',w:.16}];
+  L.forEach(x=>{if(c.type==='trader')P.heading('حساب '+LINES[x.line]);
+    P.table(cols,x.rows.map(r=>({c:[arDate(r.date),r.desc||'',r.debit?money(r.debit):'',r.credit?money(r.credit):'',money(r.bal)]}))
+      .concat([{bold:1,c:['','الإجمالي',money(x.debit),money(x.credit),money(x.debit-x.credit)]}]))});
+  if(!L.length){P.text('مفيش حركات',P.R,P.y+15,{size:13});P.y+=30}
+  P.totals([{k:'إجمالي الباقي',v:money(tot),g:1}]);P.footer();
+  return pdfBytes(P.pages,'كشف حساب لوفينا - '+(c.name||''))}
+async function pdfStatement(cid){const c=DB.customers[cid];if(!c||pdfBusy)return;pdfBusy=true;
+  try{const blob=await statementPdfBlob(cid),a=document.createElement('a'),nm=('كشف حساب لوفينا - '+(c.name||'')+' - '+today().split('-').reverse().map(Number).join('-')).replace(/[\\/:*?"<>|\n\r\t]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf';
+    a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('كشف الحساب نزل PDF ✓')}
+  catch(e){console.warn(e);toast('الـ PDF منزلش — جرّب تاني أو استخدم زرار الطباعة')}
   pdfBusy=false}
 
 /* ================= sync (GitHub private repo, offline-first) ================= */
