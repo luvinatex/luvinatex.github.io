@@ -6,7 +6,7 @@
 <title>فواتير لوفينا</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a07e62'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3EL%3C/text%3E%3C/svg%3E">
 <style>
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet"><style>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet"><style>
 :root{
   --bg:#f8f5f1; --card:#ffffff; --ink:#2a2420; --muted:#8b8079; --line:#ebe4dc;
   --accent:#a07e62; --accent-d:#7f6149; --soft:#f3ece4; --ok:#4f7a5a; --ok-soft:#e9f2ea;
@@ -86,20 +86,20 @@ table.t tr.click:hover td{background:#fcfaf7}
   @page{size:A4;margin:14mm}
 }
 /* ---- print document ---- */
-.doc{font-family:'IBM Plex Sans Arabic',sans-serif;color:#222;font-size:13px}
-.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #a07e62;padding-bottom:12px;margin-bottom:16px}
-.doc .db{font-family:'Amiri',serif;font-size:34px;font-weight:700;letter-spacing:6px;color:#7f6149;line-height:1}
-.doc .db small{display:block;font-family:'IBM Plex Sans Arabic';font-size:11px;letter-spacing:1px;color:#8b8079;font-weight:400;margin-top:6px}
-.doc .dinfo{text-align:left;font-size:12px;color:#555;line-height:1.7}
+.doc{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;color:#000;font-size:14px;line-height:1.7}
+.doc .dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:12px;margin-bottom:16px}
+.doc .db{font-family:'Amiri',serif;font-size:34px;font-weight:700;letter-spacing:6px;color:#000;line-height:1}
+.doc .db small{display:block;font-family:'IBM Plex Sans Arabic';font-size:11px;letter-spacing:1px;color:#444;font-weight:400;margin-top:6px}
+.doc .dinfo{text-align:left;font-size:13px;color:#222;line-height:1.7}
 .doc .meta{display:flex;justify-content:space-between;gap:20px;margin-bottom:14px;line-height:1.8}
 .doc table{width:100%;border-collapse:collapse;margin-bottom:12px}
-.doc th{background:#f6f1eb;font-weight:700;text-align:right;padding:7px 8px;font-size:12px}
-.doc td{padding:7px 8px;border-bottom:1px solid #eee}
+.doc th{background:#ececec;border-bottom:1px solid #444;font-weight:700;text-align:right;padding:7px 8px;font-size:13px}
+.doc td{padding:7px 8px;border-bottom:1px solid #bbb}
 .doc .tot{width:280px;margin-inline-start:auto}
 .doc .tot div{display:flex;justify-content:space-between;padding:4px 0}
-.doc .tot .g{font-weight:700;font-size:16px;border-top:1px solid #ccc;padding-top:8px;margin-top:4px}
-.doc h4{font-size:14px;margin:18px 0 6px;color:#7f6149}
-.doc .foot{margin-top:28px;text-align:center;color:#999;font-size:11px}
+.doc .tot .g{font-weight:700;font-size:18px;border-top:1px solid #000;padding-top:8px;margin-top:4px}
+.doc h4{font-size:16px;margin:18px 0 6px;color:#000}
+.doc .foot{margin-top:28px;text-align:center;color:#555;font-size:12px}
 </style>
 </head>
 <body>
@@ -527,12 +527,12 @@ function printStatement(cid){const c=DB.customers[cid],L=stmtLines(c),ci=contrac
 
 /* ================= PDF file (direct download, same look as the printed invoice) ================= */
 const PG={w:794,h:1123,m:53,sc:3};               // A4 @96dpi, 14mm margins, rendered ×3
-const PDF_FONT="'IBM Plex Sans Arabic',system-ui,sans-serif";
+const PDF_FONT="'Tajawal','IBM Plex Sans Arabic',sans-serif",PLEX="'IBM Plex Sans Arabic',system-ui,sans-serif";
 async function pdfFonts(){const t='LUVINA أبجد هوز 0123456789';
-  try{await Promise.race([Promise.all([document.fonts.load("700 34px Amiri",t),document.fonts.load("400 13px 'IBM Plex Sans Arabic'",t),document.fonts.load("700 13px 'IBM Plex Sans Arabic'",t)]),new Promise(r=>setTimeout(r,4000))])}catch(e){}}
+  try{await Promise.race([Promise.all([document.fonts.load("700 34px Amiri",t),document.fonts.load("400 14px Tajawal",t),document.fonts.load("700 14px Tajawal",t),document.fonts.load("400 11px 'IBM Plex Sans Arabic'",t)]),new Promise(r=>setTimeout(r,4000))])}catch(e){}}
 function pdfPainter(){
   const W=PG.w-2*PG.m,R=PG.w-PG.m,L=PG.m,BOT=PG.h-PG.m,P={pages:[],y:0,W,R,L};let ctx;
-  function setf(o){ctx.font=`${o.bold?700:400} ${o.size||13}px ${o.family||PDF_FONT}`;ctx.fillStyle=o.color||'#222';ctx.textAlign=o.align||'right';ctx.direction=o.dir||'rtl';try{ctx.letterSpacing=(o.ls||0)+'px'}catch(e){}}
+  function setf(o){ctx.font=`${o.bold?700:400} ${(o.size||13)*(o.family?1:1.1)}px ${o.family||PDF_FONT}`;ctx.fillStyle=o.color||'#000';ctx.textAlign=o.align||'right';ctx.direction=o.dir||'rtl';try{ctx.letterSpacing=(o.ls||0)+'px'}catch(e){}}
   P.page=()=>{const c=document.createElement('canvas');c.width=PG.w*PG.sc;c.height=PG.h*PG.sc;ctx=c.getContext('2d');ctx.scale(PG.sc,PG.sc);
     ctx.fillStyle='#fff';ctx.fillRect(0,0,PG.w,PG.h);ctx.textBaseline='alphabetic';P.pages.push(c);P.y=PG.m};
   P.need=h=>{if(P.y+h>BOT)P.page()};
@@ -544,22 +544,22 @@ function pdfPainter(){
   P.kv=(label,val,side,y,o)=>{o=o||{};const lo={bold:true,size:13},vo={size:13,dir:o.dir};const wl=P.width(label,lo)+5,wv=P.width(val,vo);
     const xr=side==='l'?L+wl+wv:R;P.text(label,xr,y,lo);P.text(val,xr-wl,y,vo)};
   P.table=(cols,rows)=>{const xs=[];let x=R;cols.forEach(c=>{xs.push(x);x-=c.w*W});
-    const head=()=>{P.rect(L,P.y,W,33,'#f6f1eb');cols.forEach((c,i)=>P.text(c.t,xs[i]-8,P.y+22,{size:12,bold:true}));P.y+=33};
+    const head=()=>{P.rect(L,P.y,W,33,'#ececec');P.rect(L,P.y+32,W,1,'#444444');cols.forEach((c,i)=>P.text(c.t,xs[i]-8,P.y+22,{size:12,bold:true}));P.y+=33};
     P.need(33+35);head();
     rows.forEach(r=>{const o={size:13,bold:!!r.bold},cells=r.c.map((v,i)=>P.wrap(v,cols[i].w*W-16,o));const h=Math.max(...cells.map(c=>c.length))*21+14;
       if(P.y+h>BOT){P.page();head()}
-      cells.forEach((ls,i)=>ls.forEach((l,k)=>P.text(l,xs[i]-8,P.y+22+k*21,o)));P.y+=h;P.rect(L,P.y-1,W,1,'#eeeeee')});
+      cells.forEach((ls,i)=>ls.forEach((l,k)=>P.text(l,xs[i]-8,P.y+22+k*21,o)));P.y+=h;P.rect(L,P.y-1,W,1,'#bbbbbb')});
     P.y+=12};
-  P.totals=rows=>{const w=280;P.need(rows.length*29+16);rows.forEach(r=>{if(r.g){P.y+=4;P.rect(L,P.y,w,1,'#cccccc');P.y+=8}
+  P.totals=rows=>{const w=280;P.need(rows.length*29+16);rows.forEach(r=>{if(r.g){P.y+=4;P.rect(L,P.y,w,1,'#000000');P.y+=8}
       const o={size:r.g?16:13,bold:!!r.g},h=r.g?30:29;P.text(r.k,L+w,P.y+(r.g?22:20),o);P.text(r.v,L,P.y+(r.g?22:20),Object.assign({align:'left'},o));P.y+=h})};
-  P.heading=t=>{P.need(18+22+33+35);P.y+=18;P.text(t,R,P.y+15,{size:14,bold:true,color:'#7f6149'});P.y+=22+6};
+  P.heading=t=>{P.need(18+22+33+35);P.y+=18;P.text(t,R,P.y+15,{size:14,bold:true,color:'#000'});P.y+=22+6};
   P.header=()=>{const s=S(),top=P.y;
-    P.text('LUVINA',R,top+29,{family:"'Amiri',serif",size:34,bold:true,ls:6,color:'#7f6149',dir:'ltr'});
-    P.text('SWISS TULLE · '+s.site,R,top+34+6+11,{size:11,ls:1,color:'#8b8079',dir:'ltr'});
-    const io={size:12,color:'#555',align:'left'},ls=P.wrap(s.address,330,io);let y=top+15;
+    P.text('LUVINA',R,top+29,{family:"'Amiri',serif",size:34,bold:true,ls:6,color:'#000',dir:'ltr'});
+    P.text('SWISS TULLE · '+s.site,R,top+34+6+11,{size:11,ls:1,color:'#444',dir:'ltr',family:PLEX});
+    const io={size:12,color:'#222',align:'left'},ls=P.wrap(s.address,330,io);let y=top+15;
     ls.forEach(l=>{P.text(l,L,y,io);y+=20.4});P.text(s.phone+' · '+s.site,L,y,io);y+=20.4;
-    P.y=Math.max(top+34+6+17,y-15)+12;P.rect(L,P.y,W,2,'#a07e62');P.y+=2+16};
-  P.footer=()=>{const y=Math.min(P.y+28+11,PG.h-24);P.text('شكراً لثقتكم في لوفينا · LUVINA',PG.w/2,y,{size:11,color:'#999',align:'center'});P.y=y+7};   // never alone on a new page
+    P.y=Math.max(top+34+6+17,y-15)+12;P.rect(L,P.y,W,2,'#000000');P.y+=2+16};
+  P.footer=()=>{const y=Math.min(P.y+28+11,PG.h-24);P.text('شكراً لثقتكم في لوفينا · LUVINA',PG.w/2,y,{size:11,color:'#555',align:'center'});P.y=y+7};   // never alone on a new page
   P.page();return P}
 function pdfBytes(canvases,title){
   const enc=new TextEncoder(),parts=[],offs=[];let len=0;
