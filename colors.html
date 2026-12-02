@@ -202,7 +202,7 @@ header .rt{display:flex;align-items:center;gap:14px}
   function draw(){
     wall.className='wall'+(MODE==='st'?' st':'');
     wall.innerHTML=LIST.map(function(n){
-      if(isS(n))return '<button class="sw st lt" type="button" role="listitem" data-n="'+n+'" aria-label="'+T('تل ستريتش ','Stretch tulle ')+NA(n)+'" title="'+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+STS[n]+'" alt="'+T('تل ستريتش لوفينا ','LUVINA stretch tulle ')+NA(n)+'" decoding="async"></span><span class="c">'+NA(n)+'</span><span class="n">'+NB(n)+'</span></button>';
+      if(isS(n))return '<button class="sw st lt" type="button" role="listitem" data-n="'+n+'" aria-label="'+T('تل ستريتش ','Stretch tulle ')+NA(n)+'" title="'+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+STS[n]+'" alt="'+T('تل ستريتش لوفينا ','LUVINA stretch tulle ')+NA(n)+'" decoding="async"></span><span class="c">'+NA(n)+'</span><span class="n">'+(EN()?'':NB(n))+'</span></button>';
       var w3=ONLY3.indexOf(n)>-1||ALSO3.indexOf(n)>-1;
       return '<button class="sw'+(LIGHT[n-1]==='1'?' lt':'')+'" type="button" role="listitem" data-n="'+n+'" aria-label="'+T('لون ','Colour ')+pad(n)+' '+NA(n)+'" title="'+pad(n)+' · '+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+sw(n)+'"'+(FIX[n]&&!SWC[n]?' style="opacity:0"':'')+' alt="'+T('تل سويسري لوفينا لون ','LUVINA Swiss tulle colour ')+pad(n)+' '+NA(n)+'" loading="lazy" decoding="async">'+(w3?'<span class="w3"></span>':'')+'</span><span class="c">'+pad(n)+'</span><span class="n">'+NA(n)+'</span></button>';
     }).join('');
@@ -232,7 +232,7 @@ header .rt{display:flex;align-items:center;gap:14px}
     if(cur){var on=sel.indexOf(cur)>-1;$('pvPick').textContent=on?T('✓ مُضاف','✓ Added'):T('أضف للاختيار','Add to selection');$('pvPick').className=on?'pill ghost':'pill';}
   }
   var cur=0;
-  function open(n){if(LIST.indexOf(n)<0)setMode(isS(n)?'st':'reg',1);cur=n;zset(1,0,0);var im=$('pvImg');im.classList.remove('ok');im.onload=function(){im.classList.add('ok');};im.alt=T('فستان من تل لوفينا ','A dress in LUVINA tulle, ')+(isS(n)?T('الستريتش ','stretch '):T('لون ','colour ')+pad(n)+' ')+NA(n);im.src=look(n);if(im.complete&&im.naturalWidth)im.classList.add('ok');$('pvSw').src=sw(n);var oi=LIST.indexOf(n),L=LIST.length;pre(LIST[(oi+1)%L]);pre(LIST[(oi+L-1)%L]);$('pvCode').textContent=isS(n)?'Stretch':'N° '+pad(n);$('pvNm').textContent=NA(n)+' · '+NB(n);$('pvWd').textContent=wd(n);$('sheet').classList.add('on');$('sheet').setAttribute('aria-hidden','false');paint();}
+  function open(n){if(LIST.indexOf(n)<0)setMode(isS(n)?'st':'reg',1);cur=n;zset(1,0,0);var im=$('pvImg');im.classList.remove('ok');im.onload=function(){im.classList.add('ok');};im.alt=T('فستان من تل لوفينا ','A dress in LUVINA tulle, ')+(isS(n)?T('الستريتش ','stretch '):T('لون ','colour ')+pad(n)+' ')+NA(n);im.src=look(n);if(im.complete&&im.naturalWidth)im.classList.add('ok');$('pvSw').src=sw(n);var oi=LIST.indexOf(n),L=LIST.length;pre(LIST[(oi+1)%L]);pre(LIST[(oi+L-1)%L]);$('pvCode').textContent=isS(n)?'Stretch':'N° '+pad(n);$('pvNm').textContent=EN()?NA(n):NA(n)+' · '+NB(n);$('pvWd').textContent=wd(n);$('sheet').classList.add('on');$('sheet').setAttribute('aria-hidden','false');paint();}
   function close(){$('sheet').classList.remove('on');$('sheet').setAttribute('aria-hidden','true');cur=0;}
   function step(d){var i=LIST.indexOf(cur),L=LIST.length;open(LIST[(i+d+L)%L]);}
   $('pvPick').onclick=function(){toggle(cur);};
