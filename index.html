@@ -421,6 +421,7 @@ html[lang=en] body{font-weight:400}
 .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1024px;margin:0 auto}
 .kind .nw{position:absolute;top:12px;inset-inline-start:12px;font-family:var(--f-en);font-size:11px;font-weight:600;letter-spacing:.18em;background:rgba(253,251,248,.92);color:#8A6C50;padding:4px 10px;border-radius:999px}
 .kind.ombre .ph img{object-position:50% 30%}
+a.kind{text-decoration:none}
 .kind{-webkit-appearance:none;appearance:none;border:0;padding:0;margin:0;background:#FFFEFC;border-radius:var(--r);overflow:hidden;cursor:pointer;font:inherit;color:inherit;text-align:center;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s var(--ease)}
 .kind .ph{display:block;aspect-ratio:4/5;position:relative;background:#EFE6DC;overflow:hidden}
 .kind .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
@@ -476,6 +477,8 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
 .steps h3{font-size:22px;font-weight:600;line-height:1.3;margin:10px 0 6px}
 .steps p{font-size:16px;color:var(--soft);line-height:1.6}
 .steps a{color:var(--link);text-decoration:underline}
+.lace-grid.teaser{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.lace-grid.teaser{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .steps-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 @media(max-width:760px){.assure ul{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 16px}.steps{grid-template-columns:1fr;gap:12px}.steps .st{padding:22px 20px}}
 </style>
@@ -551,83 +554,22 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
     <div class="sec-head rv">
       <div class="kicker">Swiss Made · Since 2001</div>
       <h2><span class="ar">التل.</span><span class="en">Tulle.</span></h2>
-      <p class="sub"><span class="ar">ثلاثة أنواع. اختر النوع لترى تفاصيله.</span><span class="en">Three kinds. Choose one to see its details.</span></p>
+      <p class="sub"><span class="ar">ثلاثة أنواع. اختر النوع لتفتح صفحته.</span><span class="en">Three kinds. Choose one to open its page.</span></p>
     </div>
-    <div class="kinds rv" role="tablist">
-      <button type="button" class="kind" role="tab" data-kind="regular" aria-controls="regular" aria-selected="false">
+    <div class="kinds rv">
+      <a class="kind" href="corsage-tulle/">
         <span class="ph"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261117_170438_685a499e-0685-4e35-a00a-03a389b17e8a.png" alt="LUVINA corsage Swiss tulle dress" loading="lazy"></span>
         <span class="tx"><b><span class="ar">تل لوفينا كورساجات</span><span class="en">LUVINA Corsage Tulle</span></b><span class="d"><span class="ar"><span class="pt">مئة لون</span><span class="sp"> · </span><span class="pt">عرض ١٦٠ سم و٣ متر</span></span><span class="en"><span class="pt">100 colours</span><span class="sp"> · </span><span class="pt">160&nbsp;cm &amp; 3&nbsp;m</span></span></span><span class="go"><span class="ar">التفاصيل</span><span class="en">Details</span></span></span>
-      </button>
-      <button type="button" class="kind" role="tab" data-kind="stretch" aria-controls="stretch" aria-selected="false">
+      </a>
+      <a class="kind" href="stretch-tulle/">
         <span class="ph"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261117_170800_c3a9f1b6-0725-49d6-ae12-052aef893c14.png" alt="LUVINA stretch tulle dress" loading="lazy"></span>
         <span class="tx"><b><span class="ar">تل لوفينا الستريتش</span><span class="en">LUVINA Stretch Tulle</span></b><span class="d"><span class="ar"><span class="pt">لونان</span><span class="sp"> · </span><span class="pt">عرض ١٥٠ سم</span></span><span class="en"><span class="pt">2 colours</span><span class="sp"> · </span><span class="pt">150&nbsp;cm</span></span></span><span class="go"><span class="ar">التفاصيل</span><span class="en">Details</span></span></span>
-      <button type="button" class="kind ombre" role="tab" data-kind="ombre" aria-controls="ombre" aria-selected="false">
+      </a>
+      <a class="kind ombre" href="ombre/">
         <span class="ph"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261126_115550_4052b208-d886-4afc-a5ac-903160bda66f_min.webp" alt="LUVINA ombré tulle dress" loading="lazy"><span class="nw">NEW</span></span>
         <span class="tx"><b><span class="ar">تل لوفينا ديجراديه</span><span class="en">LUVINA Ombré Tulle</span></b><span class="d"><span class="ar"><span class="pt">١٢ لون متدرّج</span><span class="sp"> · </span><span class="pt">عرض ١٦٠ سم</span></span><span class="en"><span class="pt">12 graded colours</span><span class="sp"> · </span><span class="pt">160&nbsp;cm</span></span></span><span class="go"><span class="ar">التفاصيل</span><span class="en">Details</span></span></span>
-      </button>
+      </a>
     </div>
-
-    <div class="kpanel" id="regular" role="tabpanel">
-      <div class="k-head">
-        <h3><span class="ar">تل لوفينا كورساجات</span><span class="en">LUVINA Corsage Tulle</span></h3>
-        <p><span class="ar">تل سويسري بمتانة تبقى. مئة لون بسعر واحد، بعرضين. يباع بالتوب الكامل.</span><span class="en">Swiss tulle made to last. One hundred colours at one price, in two widths. Sold by the full roll.</span></p>
-        <ul class="st-uses"><li><span class="ar">ثابت تحت المكواة</span><span class="en">Heat-stable</span></li><li><span class="ar">لا ينكمش</span><span class="en">Shrink-free</span></li><li><span class="ar">يقاوم القطع</span><span class="en">Tear-resistant</span></li><li><span class="ar">مسام دقيقة تتحمل التطريز</span><span class="en">Holds embroidery</span></li><li><span class="ar">ضمان لوفينا</span><span class="en">LUVINA guarantee</span></li></ul>
-      </div>
-      <div class="models">
-        <div class="model">
-          <div class="w"><span class="ar">الأكثر طلباً</span><span class="en">Most chosen</span></div>
-          <h3><span class="ar">عرض ١٦٠ سم</span><span class="en">160 cm width</span></h3>
-          <p class="avail"><span class="ar">متاح بكل الألوان عدا <span class="num">003 · 006 · 007</span>.</span><span class="en">Every colour except 003, 006 and 007.</span></p>
-          <div class="ctas"><a class="pill sm" target="_blank" rel="noopener" href="https://wa.me/201270455444?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%84%D9%88%D9%81%D9%8A%D9%86%D8%A7%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D9%84%20%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D9%A1%D9%A6%D9%A0%20%D8%B3%D9%85.%0A%D8%A7%D9%84%D9%84%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D8%AF%D8%AF%3A"><span class="ar">اطلب على واتساب</span><span class="en">Order on WhatsApp</span></a></div>
-        </div>
-        <div class="model">
-          <div class="w"><span class="ar">للتنورات الواسعة</span><span class="en">For full skirts</span></div>
-          <h3><span class="ar">عرض ٣ متر</span><span class="en">3 m width</span></h3>
-          <p class="avail"><span class="ar">متاح بالألوان <span class="num">003 · 006 · 007 · 008 · 087 · 094</span>.</span><span class="en">In 003 · 006 · 007 · 008 · 087 · 094.</span></p>
-          <div class="ctas"><a class="pill sm" target="_blank" rel="noopener" href="https://wa.me/201270455444?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%84%D9%88%D9%81%D9%8A%D9%86%D8%A7%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D9%84%20%D8%B3%D9%88%D9%8A%D8%B3%D8%B1%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D9%A3%20%D9%85%D8%AA%D8%B1.%0A%D8%A7%D9%84%D9%84%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D8%AF%D8%AF%3A"><span class="ar">اطلب على واتساب</span><span class="en">Order on WhatsApp</span></a></div>
-        </div>
-      </div>
-      <div class="k-tiers"><div class="tiers-note"><p class="fine"><span class="ar">شرائح خصم للكميات. للحصول على قائمة الأسعار راسلنا على واتساب.</span><span class="en">Quantity terms available. Message us on WhatsApp for the price list.</span></p><a class="pill sm" target="_blank" rel="noopener" href="https://wa.me/201270455444?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%84%D9%88%D9%81%D9%8A%D9%86%D8%A7%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%B4%D8%B1%D8%A7%D8%A6%D8%AD%20%D8%A7%D9%84%D8%AE%D8%B5%D9%85."><span class="ar">اطلب قائمة الأسعار</span><span class="en">Request the price list</span></a></div></div>
-      <div class="k-cta"><a class="pill" href="colors.html"><span class="ar">الألوان المئة</span><span class="en">The hundred colours</span></a></div>
-      <p class="fine"><span class="ar">للشراء بالمتر: <a href="#stockists">موزعونا المعتمدون ›</a> · <a href="order.html">طلب بالتفصيل أو شحن دولي ›</a></span><span class="en">By the metre: <a href="#stockists">authorised stockists ›</a> · <a href="order.html">Detailed order or international shipping ›</a></span></p>
-    </div>
-
-    <div class="kpanel" id="stretch" role="tabpanel">
-      <div class="k-head">
-        <h3><span class="ar">تل لوفينا الستريتش</span><span class="en">LUVINA Stretch Tulle</span></h3>
-        <p><span class="ar">١٠٠٪ نايلون. يمتد طولاً وعرضاً ويعود لشكله. لونان فقط، بعرض واحد. يباع بالتوب الكامل.</span><span class="en">100% nylon. Stretches lengthwise and widthwise, then returns to shape. Two colours, one width. Sold by the full roll.</span></p>
-        <ul class="st-uses"><li><span class="ar">لانجري</span><span class="en">Lingerie</span></li><li><span class="ar">بطانة فساتين</span><span class="en">Dress lining</span></li><li><span class="ar">مايوهات جمباز</span><span class="en">Gymnastics wear</span></li></ul>
-      </div>
-      <div class="models">
-        <div class="model">
-          <div class="w"><span class="ar">عرض واحد</span><span class="en">One width</span></div>
-          <h3><span class="ar">عرض ١٥٠ سم</span><span class="en">150 cm width</span></h3>
-          <p class="avail"><span class="ar">أوف وايت · نود (درجة البشرة). نفس السعر للونين.</span><span class="en">Off-white · Nude (skin tone). Same price for both.</span></p>
-          <div class="ctas"><a class="pill sm" target="_blank" rel="noopener" href="https://wa.me/201270455444?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%84%D9%88%D9%81%D9%8A%D9%86%D8%A7%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D9%84%20%D8%A7%D8%B3%D8%AA%D8%B1%D8%AA%D8%B4.%0A%D8%A7%D9%84%D9%84%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D8%AF%D8%AF%3A"><span class="ar">اطلب على واتساب</span><span class="en">Order on WhatsApp</span></a></div>
-        </div>
-        <div class="model"><div class="w"><span class="ar">شرائح الخصم</span><span class="en">Quantity terms</span></div><div class="tiers-note"><p class="fine"><span class="ar">شرائح خصم للكميات. للحصول على قائمة الأسعار راسلنا على واتساب.</span><span class="en">Quantity terms available. Message us on WhatsApp for the price list.</span></p><a class="pill sm" target="_blank" rel="noopener" href="https://wa.me/201270455444?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%84%D9%88%D9%81%D9%8A%D9%86%D8%A7%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D9%88%D8%B4%D8%B1%D8%A7%D8%A6%D8%AD%20%D8%A7%D9%84%D8%AE%D8%B5%D9%85."><span class="ar">اطلب قائمة الأسعار</span><span class="en">Request the price list</span></a></div></div>
-      </div>
-      <div class="k-cta"><a class="pill" href="colors.html#stretch"><span class="ar">اللونان المتاحان</span><span class="en">The two colours</span></a></div>
-    </div>
-
-    <div class="kpanel" id="ombre" role="tabpanel">
-      <div class="k-head">
-        <h3><span class="ar">تل لوفينا ديجراديه</span><span class="en">LUVINA Ombré Tulle</span></h3>
-        <p><span class="ar">لون واحد ينزل من الغامق للفاتح على عرض القماش. التدرّج مطبوع بالسبلميشن مش مصبوغ، فاللون ثابت. يباع بالتوب الكامل.</span><span class="en">One colour flowing from deep to light across the width. The gradient is sublimation-printed, not dyed, so the colour holds. Sold by the full roll.</span></p>
-        <ul class="st-uses"><li><span class="ar">١٢ لون</span><span class="en">12 colours</span></li><li><span class="ar">ثبات لون عالي</span><span class="en">High colour fastness</span></li><li><span class="ar">متانة عالية</span><span class="en">Highly durable</span></li><li><span class="ar">لكل أشكال الفساتين</span><span class="en">Every silhouette</span></li></ul>
-      </div>
-      <div class="models">
-        <div class="model">
-          <div class="w"><span class="ar">جديد</span><span class="en">New</span></div>
-          <h3><span class="ar">عرض ١٦٠ سم</span><span class="en">160 cm width</span></h3>
-          <p class="avail"><span class="ar">توب ٢٥ متر. التدرّج على عرض الـ١٦٠ سم.</span><span class="en">25 m roll. The gradient runs across the 160 cm width.</span></p>
-          <div class="ctas"><a class="pill sm" target="_blank" rel="noopener" href="https://wa.me/201270455444?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%84%D9%88%D9%81%D9%8A%D9%86%D8%A7%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D9%84%20%D8%AF%D9%8A%D8%AC%D8%B1%D8%A7%D8%AF%D9%8A%D9%87.%0A%D8%A7%D9%84%D9%84%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D8%AF%D8%AF%3A"><span class="ar">اطلب على واتساب</span><span class="en">Order on WhatsApp</span></a></div>
-        </div>
-        <div class="model"><div class="w"><span class="ar">الأسعار</span><span class="en">Prices</span></div><div class="tiers-note"><p class="fine"><span class="ar">للحصول على قائمة الأسعار راسلنا على واتساب.</span><span class="en">Message us on WhatsApp for the price list.</span></p><a class="pill sm" target="_blank" rel="noopener" href="https://wa.me/201270455444?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%84%D9%88%D9%81%D9%8A%D9%86%D8%A7%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AA%D9%84%20%D8%A7%D9%84%D8%AF%D9%8A%D8%AC%D8%B1%D8%A7%D8%AF%D9%8A%D9%87."><span class="ar">اطلب قائمة الأسعار</span><span class="en">Request the price list</span></a></div></div>
-      </div>
-      <div class="k-cta"><a class="pill" href="ombre/"><span class="ar">شوف الـ١٢ لون</span><span class="en">See the 12 colours</span></a></div>
-    </div>
-
   </div>
 </section>
 
@@ -638,7 +580,8 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
       <h2><span class="ar">الدانتيل الفرنسي.</span><span class="en">French Lace.</span></h2>
       <p class="sub"><span class="ar">كوردونيه بارز، ومطرز بالخرز والترتر، بكنار من الجانبين. الكوب ٣ م × ١.٥ م.</span><span class="en">Raised cordonnet and beaded embroidery, scalloped on both edges. Each piece 3 m × 1.5 m.</span></p>
     </div>
-    <div class="lace-grid" id="laceGrid"></div>
+    <div class="lace-grid teaser" id="laceGrid" data-limit="4"></div>
+    <div class="steps-cta rv"><a class="pill" href="lace/"><span class="ar">شوف كل تصميمات الدانتيل</span><span class="en">See all lace designs</span></a></div>
   </div>
 </section>
 
@@ -747,7 +690,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
     </div>
     <div class="cols">
       <div><b><span class="ar">تسوّق</span><span class="en">Shop</span></b><a href="#tulle"><span class="ar">التل السويسري</span><span class="en">Swiss Tulle</span></a><a href="#lace"><span class="ar">الدانتيل الفرنسي</span><span class="en">French Lace</span></a><a href="colors.html"><span class="ar">الألوان المئة</span><span class="en">The 100 Colours</span></a><a href="ombre/"><span class="ar">تل ديجراديه</span><span class="en">Ombré Tulle</span></a></div>
-      <div><b><span class="ar">للأعمال</span><span class="en">For Business</span></b><a href="order.html"><span class="ar">طلب بالتفصيل</span><span class="en">Detailed order</span></a><a href="about/"><span class="ar">عن لوفينا</span><span class="en">About LUVINA</span></a><a href="specs/"><span class="ar">مواصفات الخامات</span><span class="en">Fabric specifications</span></a><a href="best-tulle-fabric/"><span class="ar">أفضل نوع تل</span><span class="en">Choosing the best tulle</span></a><a href="wholesale-tulle/"><span class="ar">تل بالجملة في مصر</span><span class="en">Wholesale tulle in Egypt</span></a><a href="swiss-tulle-ateliers/"><span class="ar">تل سويسري للأتيليهات</span><span class="en">Swiss tulle for ateliers</span></a><a href="corsage-tulle/"><span class="ar">تل كورساجات</span><span class="en">Corsage tulle</span></a><a href="stretch-tulle/"><span class="ar">تل ستريتش</span><span class="en">Stretch tulle</span></a><a href="nylon-tulle/"><span class="ar">تل نايلون</span><span class="en">Nylon tulle</span></a><a href="strong-tulle/"><span class="ar">تل بيستحمل</span><span class="en">Durable tulle</span></a></div>
+      <div><b><span class="ar">للأعمال</span><span class="en">For Business</span></b><a href="order.html"><span class="ar">طلب بالتفصيل</span><span class="en">Detailed order</span></a><a href="lace/"><span class="ar">تصميمات الدانتيل الفرنسي</span><span class="en">French lace designs</span></a><a href="about/"><span class="ar">عن لوفينا</span><span class="en">About LUVINA</span></a><a href="specs/"><span class="ar">مواصفات الخامات</span><span class="en">Fabric specifications</span></a><a href="best-tulle-fabric/"><span class="ar">أفضل نوع تل</span><span class="en">Choosing the best tulle</span></a><a href="wholesale-tulle/"><span class="ar">تل بالجملة في مصر</span><span class="en">Wholesale tulle in Egypt</span></a><a href="swiss-tulle-ateliers/"><span class="ar">تل سويسري للأتيليهات</span><span class="en">Swiss tulle for ateliers</span></a><a href="corsage-tulle/"><span class="ar">تل كورساجات</span><span class="en">Corsage tulle</span></a><a href="stretch-tulle/"><span class="ar">تل ستريتش</span><span class="en">Stretch tulle</span></a><a href="nylon-tulle/"><span class="ar">تل نايلون</span><span class="en">Nylon tulle</span></a><a href="strong-tulle/"><span class="ar">تل بيستحمل</span><span class="en">Durable tulle</span></a></div>
       <div><b><span class="ar">عن لوفينا</span><span class="en">About LUVINA</span></b><a href="#maison"><span class="ar">ليه لوفينا</span><span class="en">Why LUVINA</span></a><a href="https://instagram.com/luvinatex" target="_blank" rel="noopener">Instagram</a><a href="team/"><span class="ar">فريق لوفينا</span><span class="en">LUVINA Team</span></a></div>
       <div><b><span class="ar">تواصل</span><span class="en">Contact</span></b><a href="https://wa.me/201270455444" target="_blank" rel="noopener">WhatsApp</a><a href="#contact"><span class="ar">المقر والتوصيل</span><span class="en">Showroom &amp; Delivery</span></a><a href="order.html#intl"><span class="ar">الشحن الدولي</span><span class="en">International Shipping</span></a></div>
     </div>
@@ -781,6 +724,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
 
   function renderLace(){
     var list=LACE.filter(function(l){return !l.out;});
+    var lim=+($('laceGrid').getAttribute('data-limit')||0);if(lim)list=list.slice(0,lim);
     if(!list.length){$('laceGrid').innerHTML='<p class="fine">'+T('نفدت التصاميم الحالية، والجديد في الطريق. اسأل على واتساب.','The current designs are sold out and new ones are on their way. Ask on WhatsApp.')+'</p>';return;}
     $('laceGrid').innerHTML=list.map(function(l){
       var msg=encodeURIComponent(T('أهلاً لوفينا 👋\nعايز أطلب الدانتيل الفرنسي '+l.ar+' (الكوب ٣ م × ١.٥ م).\nالعدد:','Hello LUVINA, I would like to order French Lace '+l.name+' (piece 3 m × 1.5 m).\nQty:'));
@@ -850,23 +794,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
   var hf=$('heroFilm');if(hf){var cn=navigator.connection||{};if(cn.saveData||/(^|-)2g$|3g/.test(cn.effectiveType||'')){hf.removeAttribute('autoplay');hf.pause();}else{hf.muted=true;var pp=hf.play&&hf.play();if(pp&&pp.catch)pp.catch(function(){});}}
   setLang(LANG);
 })();
-(function(){
-  var kinds=document.querySelectorAll('.kind'),panels=document.querySelectorAll('.kpanel');
-  function show(id,scroll){
-    var p=document.getElementById(id),i;
-    if(!p||!p.classList.contains('kpanel'))return;
-    for(i=0;i<panels.length;i++)panels[i].classList.toggle('on',panels[i]===p);
-    for(i=0;i<kinds.length;i++)kinds[i].setAttribute('aria-selected',kinds[i].getAttribute('data-kind')===id?'true':'false');
-    if(scroll)setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'start'});},30);
-  }
-  for(var i=0;i<kinds.length;i++)kinds[i].addEventListener('click',function(){
-    var id=this.getAttribute('data-kind');show(id,true);
-    try{history.replaceState(null,'','#'+id);}catch(e){}
-  });
-  function fromHash(){var h=location.hash.slice(1);if(h==='regular'||h==='stretch'||h==='ombre')show(h,true);}
-  window.addEventListener('hashchange',fromHash);
-  fromHash();
-})();
+(function(){var m={regular:'corsage-tulle/',stretch:'stretch-tulle/',ombre:'ombre/'},h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
 </script>
 </body>
 </html>
