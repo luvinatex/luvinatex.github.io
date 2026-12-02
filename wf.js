@@ -50,6 +50,14 @@
 
     function open() { m.classList.add('on'); }
     function close() { m.classList.remove('on'); }
+    function txt() {
+      bar.querySelector('.p').textContent = T('٢٥٪ خصم على فاتورتك', '25% off your invoice');
+      bar.querySelector('.d').textContent = T('لحد الخميس ٣ ديسمبر — من المقر، وبنشحن لكل المحافظات', 'Until Thu 3 Dec — in store, and we ship nationwide');
+      bar.querySelector('.go').textContent = T('التفاصيل', 'Details');
+      m.querySelector('.b .m').textContent = T('📍 لوكيشن المقر', '📍 Our location');
+      m.querySelector('.b .w').textContent = T('اسأل على واتساب', 'Ask on WhatsApp');
+    }
+    try { new MutationObserver(txt).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
     bar.addEventListener('click', open);
     m.addEventListener('click', function (e) { if (e.target === m || e.target.classList.contains('x')) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });

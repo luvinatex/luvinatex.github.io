@@ -116,7 +116,7 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
 .sw.st .c{font-family:inherit;font-size:15px}
 </style>
 <script src="/analytics.js" defer></script>
-<script src="/wf.js?v=ww" defer></script>
+<script src="/wf.js?v=ww2" defer></script>
 <script src="/cta.js" defer></script>
 </head>
 <body>
@@ -186,9 +186,9 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
   function draw(){
     wall.className='wall'+(MODE==='st'?' st':'');
     wall.innerHTML=LIST.map(function(n){
-      if(isS(n))return '<button class="sw st lt" type="button" role="listitem" data-n="'+n+'" aria-label="تل ستريتش '+NM[n][1]+'" title="'+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+STS[n]+'" alt="" decoding="async"></span><span class="c">'+NM[n][1]+'</span><span class="n">'+NM[n][0]+'</span></button>';
+      if(isS(n))return '<button class="sw st lt" type="button" role="listitem" data-n="'+n+'" aria-label="تل ستريتش '+NM[n][1]+'" title="'+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+STS[n]+'" alt="تل ستريتش لوفينا '+NM[n][1]+'" decoding="async"></span><span class="c">'+NM[n][1]+'</span><span class="n">'+NM[n][0]+'</span></button>';
       var w3=ONLY3.indexOf(n)>-1||ALSO3.indexOf(n)>-1;
-      return '<button class="sw'+(LIGHT[n-1]==='1'?' lt':'')+'" type="button" role="listitem" data-n="'+n+'" aria-label="لون '+pad(n)+' '+NM[n][1]+'" title="'+pad(n)+' · '+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+sw(n)+'"'+(FIX[n]&&!SWC[n]?' style="opacity:0"':'')+' alt="" loading="lazy" decoding="async">'+(w3?'<span class="w3"></span>':'')+'</span><span class="c">'+pad(n)+'</span><span class="n">'+NM[n][1]+'</span></button>';
+      return '<button class="sw'+(LIGHT[n-1]==='1'?' lt':'')+'" type="button" role="listitem" data-n="'+n+'" aria-label="لون '+pad(n)+' '+NM[n][1]+'" title="'+pad(n)+' · '+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+sw(n)+'"'+(FIX[n]&&!SWC[n]?' style="opacity:0"':'')+' alt="تل سويسري لوفينا لون '+pad(n)+' '+NM[n][1]+'" loading="lazy" decoding="async">'+(w3?'<span class="w3"></span>':'')+'</span><span class="c">'+pad(n)+'</span><span class="n">'+NM[n][1]+'</span></button>';
     }).join('');
   }
   function setMode(m,keep){

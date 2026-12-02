@@ -173,7 +173,7 @@ footer a{color:var(--link)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 <script src="/analytics.js" defer></script>
-<script src="/wf.js?v=ww" defer></script>
+<script src="/wf.js?v=ww2" defer></script>
 </head>
 <body>
 
@@ -324,7 +324,7 @@ footer a{color:var(--link)}
 
   function render(){
     $('wall').innerHTML=C.map(function(c,i){
-      return '<button type="button" class="sw" data-i="'+i+'" aria-label="'+T('لون ','Colour ')+pad(i)+' '+T(c.ar,c.en)+'"><span class="ph"><img src="'+swi(i)+'" alt="" decoding="async"></span><span class="c">'+pad(i)+'</span><span class="n">'+T(c.ar,c.en)+'</span></button>';
+      return '<button type="button" class="sw" data-i="'+i+'" aria-label="'+T('لون ','Colour ')+pad(i)+' '+T(c.ar,c.en)+'"><span class="ph"><img src="'+swi(i)+'" alt="'+T('تل ديجراديه لوفينا ','LUVINA ombré tulle ')+T(c.ar,c.en)+'" decoding="async"></span><span class="c">'+pad(i)+'</span><span class="n">'+T(c.ar,c.en)+'</span></button>';
     }).join('');
     $('pvPrev').textContent=T('‹ السابق','‹ Previous');$('pvNext').textContent=T('التالي ›','Next ›');$('pvClose').textContent=T('إغلاق','Close');
     if(cur>-1)fill(cur);
