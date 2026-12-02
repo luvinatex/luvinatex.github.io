@@ -427,23 +427,8 @@ html[lang=en] body{font-weight:400}
   <div class="wrap">
     <div class="sec-head rv">
       <h2><span class="ar">الشحن الدولي.</span><span class="en">International shipping.</span></h2>
-      <p class="sub"><span class="ar">إكسبرس جوي عبر البريد المصري، أسرع خدمة شحن. السعر بالدولار، ويتحدّث دايماً.</span><span class="en">Air Express via Egypt Post, the fastest service. Priced in US dollars, always up to date.</span></p>
-    </div>
-    <div class="ix">
-      <div class="panel">
-        <div class="f"><label for="ixC"><span class="ar">الدولة</span><span class="en">Country</span></label><select id="ixC"></select></div>
-        <div class="ix-row">
-          <div class="f"><label for="ixA"><span class="ar">أتواب عرض ١٦٠ سم</span><span class="en">160 cm rolls</span></label><input id="ixA" type="number" min="0" inputmode="numeric" value="5" dir="ltr"></div>
-          <div class="f"><label for="ixB"><span class="ar">أتواب عرض ٣ متر</span><span class="en">3 m rolls</span></label><input id="ixB" type="number" min="0" inputmode="numeric" value="0" dir="ltr"></div>
-        </div>
-        <p class="ix-note"><span class="ar">أقل طلبية للشحن الدولي ٥ أتواب. الوزن شامل ١ كجم للكرتونة.</span><span class="en">Minimum international order: 5 rolls. Weight includes 1 kg per carton.</span></p>
-      </div>
-      <div class="panel ix-sum">
-        <div class="ix-l"><span><span class="ar">إكسبرس جوي</span><span class="en">Air Express</span> <i id="ixW"></i></span><b id="ixS" dir="ltr">—</b></div>
-        <p class="ix-msg" id="ixM"></p>
-        <a class="pill" id="ixWa" href="#" target="_blank" rel="noopener"><span class="ar">اطلب الشحنة عبر واتساب</span><span class="en">Order on WhatsApp</span></a>
-        <p class="ix-src"><span id="ixU"></span> · <a href="https://egyptpost.gov.eg/ar-eg/home/eservices/%D8%A7%D8%AD%D8%B3%D8%A8-%D8%B4%D8%AD%D9%86%D8%AA%D9%83/" target="_blank" rel="noopener"><span class="ar">حاسبة البريد المصري ›</span><span class="en">Egypt Post calculator ›</span></a></p>
-      </div>
+      <p class="sub"><span class="ar">نشحن خارج مصر إكسبرس جوي عبر البريد المصري. أقل طلبية ٥ أتواب، وتفاصيل الشحن يؤكدها فريقنا عبر واتساب حسب الدولة والكمية.</span><span class="en">We ship abroad by Air Express via Egypt Post. Minimum order is 5 rolls; our team confirms the shipping details on WhatsApp for your country and quantity.</span></p>
+      <p style="margin-top:26px"><a class="pill" href="https://wa.me/201270455444?text=%D8%B7%D9%84%D8%A8%20%D8%B4%D8%AD%D9%86%20%D8%AF%D9%88%D9%84%D9%8A%20%E2%80%94%20%D9%84%D9%88%D9%81%D9%8A%D9%86%D8%A7%0A%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9%3A%0A%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%A3%D8%AA%D9%88%D8%A7%D8%A8%3A" target="_blank" rel="noopener"><span class="ar">اطلب شحن دولي عبر واتساب</span><span class="en">Ask about international shipping</span></a></p>
     </div>
   </div>
 </section>
@@ -464,37 +449,6 @@ html[lang=en] body{font-weight:400}
 .ix-src{margin:0;font-size:12px;color:var(--soft)}.ix-src a{color:var(--link)}
 .ix-sum .pill[aria-disabled=true]{opacity:.45;pointer-events:none}
 </style>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  var W160=1.1,W3=2.2,BOX=1,MIN=5,MAXKG=30,WA="201270455444";
-  var $=function(i){return document.getElementById(i)};
-  var en=function(){return document.documentElement.lang==="en"};
-  var txt=(document.body.textContent||"").replace(/\s+/g," ");
-  var DATA=null,FX=null;
-  function usd(egp){return FX?"$"+(egp/FX).toLocaleString("en-US",{maximumFractionDigits:0}):"…"}
-  function price(c,k){var e=c.exp;if(!e)return c.base+c.perKg*(k-1);var ks=Object.keys(e).map(Number).sort(function(a,b){return a-b});if(e[k]!=null)return e[k];var lo=ks[0],hi=ks[ks.length-1];for(var i=0;i<ks.length-1;i++){if(k>ks[i]&&k<ks[i+1]){lo=ks[i];hi=ks[i+1];break}}if(k<ks[0]){lo=ks[0];hi=ks[1]}if(k>hi){lo=ks[ks.length-2]}return e[lo]+(e[hi]-e[lo])*(k-lo)/(hi-lo)}
-  function ship(kg,c){var mx=(c.maxKg||MAXKG)-BOX,n0=Math.ceil(kg/mx-1e-9),best=null;for(var n=n0;n<=n0+40;n++){var each=kg/n,k=Math.ceil(each+BOX-1e-9);if(n>n0&&k<7)break;var cost=n*price(c,k);if(!best||cost<best.egp-0.5)best={egp:cost,parcels:n,gross:Math.round((kg+n*BOX)*10)/10}}return best}
-  function calc(){
-    var a=Math.max(0,parseInt($("ixA").value)||0),b=Math.max(0,parseInt($("ixB").value)||0),n=a+b,c=DATA&&DATA.countries.find(function(x){return x.id===$("ixC").value});
-    var kg=Math.round((a*W160+b*W3)*10)/10,s=c&&kg?ship(kg,c):null;
-    $("ixW").textContent=kg?(s?s.gross:kg)+" kg"+(s?" · "+s.parcels+(en()?(s.parcels>1?" cartons":" carton"):(s.parcels>1?" كراتين":" كرتونة")):""):"";
-    $("ixS").textContent=s?usd(s.egp):"—";
-    var msg="";if(n<MIN)msg=en()?"Minimum is 5 rolls.":"أقل طلبية ٥ أتواب.";else if(!DATA)msg=en()?"Loading Egypt Post prices…":"جاري تحميل أسعار البريد المصري…";else if(!s)msg=en()?"Contact us on WhatsApp for this country.":"للدولة دي كلّمنا على واتساب.";
-    $("ixM").textContent=msg;
-    var ok=n>=MIN&&s&&FX;$("ixWa").setAttribute("aria-disabled",ok?"false":"true");
-    var cn=c?c.name:"";
-    $("ixWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("طلب شحن دولي — لوفينا\nالدولة: "+cn+"\nعرض ١٦٠ سم: "+a+" توب\nعرض ٣ متر: "+b+" توب\nالوزن مع الكرتونة: "+(s?s.gross:kg)+" كجم"+(s?" ("+s.parcels+" كرتونة)":"")+"\nإكسبرس جوي (البريد المصري): "+(s?usd(s.egp):"—"));
-  }
-  ["ixA","ixB","ixC"].forEach(function(i){$(i).addEventListener("input",calc);$(i).addEventListener("change",calc)});
-  fetch("https://open.er-api.com/v6/latest/USD").then(function(r){return r.json()}).then(function(j){FX=j&&j.rates&&j.rates.EGP;try{localStorage.setItem("lv_fx",FX)}catch(e){}calc()}).catch(function(){try{FX=+localStorage.getItem("lv_fx")||null}catch(e){}calc()});
-  fetch("/shipping/egypt-post.json?t="+Date.now()).then(function(r){return r.json()}).then(function(d){DATA=d;
-    var FIX={"ألاردن":"الأردن","استراليا":"أستراليا","ايطاليا":"إيطاليا","اسبانيا":"إسبانيا","المانيا":"ألمانيا","الولايات المتحدة الامريكية":"الولايات المتحدة","بريطانيا و ايرلندا الشمالية":"بريطانيا","الإمارات العربية المتحدة":"الإمارات"};d.countries.forEach(function(c){c.name=FIX[c.name]||c.name});
-    d.countries.sort(function(a,b){return a.name.localeCompare(b.name,"ar")});
-    $("ixC").innerHTML=d.countries.map(function(c){return '<option value="'+c.id+'"'+(/السعودية/.test(c.name)?" selected":"")+'>'+c.name+'</option>'}).join("");
-    var dt=new Date(d.updated);$("ixU").textContent=(en()?"Egypt Post prices updated ":"أسعار البريد المصري محدّثة ")+dt.toLocaleDateString(en()?"en-GB":"ar-EG");calc()}).catch(calc);
-  calc();
-});
-</script>
 
 </main>
 
