@@ -2,6 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!--lv-alt-->
+<script>try{localStorage.setItem('lv-lang','ar')}catch(e){}</script>
+<link rel="alternate" hreflang="ar" href="https://luvinatex.com/colors.html">
+<link rel="alternate" hreflang="en" href="https://luvinatex.com/en/colors.html">
+<link rel="alternate" hreflang="x-default" href="https://luvinatex.com/colors.html">
+<script src="/lang.js" defer></script>
+<!--/lv-alt-->
+<script>try{if(localStorage.getItem('lv-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>كتالوج ألوان التل السويسري | 100 لون من لوفينا LUVINA</title>
 <meta name="description" content="كتالوج ألوان لوفينا: مئة لون من التل السويسري الفاخر في شاشة واحدة.">
@@ -114,6 +122,13 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
 .wall.st{grid-template-columns:repeat(2,minmax(0,210px));justify-content:center}
 .sw.st img{object-position:50% 50%;transform:none}
 .sw.st .c{font-family:inherit;font-size:15px}
+
+/* lv-bi */
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+header .rt{display:flex;align-items:center;gap:14px}
+.lang{display:flex;gap:2px;direction:ltr}
+.lang button{border:0;background:none;font:500 12px Inter,sans-serif;letter-spacing:.06em;color:var(--soft,#8E7F76);padding:6px 5px;cursor:pointer;min-height:44px}
+.lang button[aria-pressed=true]{color:var(--ink,#3D3330);font-weight:600}
 </style>
 <script src="/analytics.js" defer></script>
 <script src="/wf.js?v=ww2" defer></script>
@@ -123,27 +138,27 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
 <div class="app">
   <header>
     <a class="logo" href="./" aria-label="LUVINA">LUVINA</a>
-    <a class="back" href="./">‹ الرئيسية</a>
+    <div class="rt"><div class="lang"><button type="button" data-lang="ar">AR</button><button type="button" data-lang="en">EN</button></div><a class="back" href="./"><span class="ar">‹ الرئيسية</span><span class="en">‹ Home</span></a></div>
   </header>
   <div class="head">
-    <div class="kt" role="tablist" aria-label="نوع التل"><button type="button" role="tab" data-m="reg" aria-selected="true">تل الكورساجات</button><button type="button" role="tab" data-m="st" aria-selected="false">التل الستريتش</button></div>
+    <div class="kt" role="tablist" aria-label="نوع التل"><button type="button" role="tab" data-m="reg" aria-selected="true"><span class="ar">تل الكورساجات</span><span class="en">Corsage Tulle</span></button><button type="button" role="tab" data-m="st" aria-selected="false"><span class="ar">التل الستريتش</span><span class="en">Stretch Tulle</span></button></div>
     <h1 id="hT">الألوان المئة</h1>
-    <p id="hReg">اضغط على أي لون لتراه بالحجم الكامل وتضيفه لاختيارك. <span class="legend"><span class="dot"></span> متاح بعرض ٣ متر</span></p>
-    <p id="hSt" hidden>لونان فقط، بعرض ١٥٠ سم. اضغط على اللون لترى الفستان.</p>
+    <p id="hReg"><span class="ar">اضغط على أي لون لتراه بالحجم الكامل وتضيفه لاختيارك.</span><span class="en">Tap any colour to see it full size and add it to your selection.</span> <span class="legend"><span class="dot"></span> <span class="ar">متاح بعرض ٣ متر</span><span class="en">Available in 3 m width</span></span></p>
+    <p id="hSt" hidden><span class="ar">لونان فقط، بعرض ١٥٠ سم. اضغط على اللون لترى الفستان.</span><span class="en">Two colours only, 150 cm wide. Tap a colour to see the dress.</span></p>
   </div>
   <div class="stage" id="stage"><div class="wall" id="wall" role="list" aria-label="الألوان المئة"></div></div>
 </div>
 
 <div class="bar" id="bar">
   <div class="info"><b id="cnt"></b><span class="num" id="lst"></span></div>
-  <button class="clr" id="clr" type="button">مسح</button>
-  <a class="pill" id="send" target="_blank" rel="noopener">أرسل عبر واتساب</a>
+  <button class="clr" id="clr" type="button"><span class="ar">مسح</span><span class="en">Clear</span></button>
+  <a class="pill" id="send" target="_blank" rel="noopener"><span class="ar">أرسل عبر واتساب</span><span class="en">Send on WhatsApp</span></a>
 </div>
 
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="pvCode">
     <div class="grab"></div>
-    <div class="ph" id="pvPh"><img id="pvImg" alt="" draggable="false"><img id="pvSw" class="swi" alt=""><span class="tag">العينة الحقيقية</span></div>
+    <div class="ph" id="pvPh"><img id="pvImg" alt="" draggable="false"><img id="pvSw" class="swi" alt=""><span class="tag"><span class="ar">العينة الحقيقية</span><span class="en">Real swatch</span></span></div>
     <div class="zb"><button type="button" id="zIn" aria-label="تكبير">+</button><button type="button" id="zOut" aria-label="تصغير">−</button></div>
     <button type="button" class="x" id="pvX" aria-label="إغلاق">✕</button>
     <div class="pn">
@@ -151,7 +166,7 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
       <div><div class="code" id="pvCode"></div><div class="nm" id="pvNm"></div><div class="wd" id="pvWd"></div></div>
       <button class="pill" id="pvPick" type="button"></button>
     </div>
-    <div class="nav"><button type="button" id="pvPrev">‹ السابق</button><button type="button" id="pvClose">إغلاق</button><button type="button" id="pvNext">التالي ›</button></div>
+    <div class="nav"><button type="button" id="pvPrev"><span class="ar">‹ السابق</span><span class="en">‹ Previous</span></button><button type="button" id="pvClose"><span class="ar">إغلاق</span><span class="en">Close</span></button><button type="button" id="pvNext"><span class="ar">التالي ›</span><span class="en">Next ›</span></button></div>
     </div>
   </div>
 </div>
@@ -160,6 +175,7 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
 (function(){
   var $=function(i){return document.getElementById(i);};
   var pad=function(n){return ('00'+n).slice(-3);};
+  var EN=function(){return document.documentElement.lang==='en';},T=function(a,e){return EN()?e:a;},NA=function(n){return EN()?NM[n][0]:NM[n][1];},NB=function(n){return EN()?NM[n][1]:NM[n][0];};
   /* order: whites → skins → nudes → blush → pink → red → wine → lilac → blue → aqua → teal → sage → olive → yellow → orange → brown → grey → black */
   var ORDER=[7,6,93,94,42,22,3,66,1,35,2,53,51,87,71,46,25,29,32,78,27,84,98,72,54,88,82,89,4,34,100,30,24,39,47,57,60,64,62,44,38,10,59,56,9,63,67,61,13,11,92,83,75,86,99,18,17,20,43,15,21,81,95,77,55,74,36,5,90,33,85,40,91,28,68,70,45,58,50,12,19,79,31,65,69,26,49,37,14,97,16,96,41,80,76,73,48,23,52,8];
   var NM={"1":["Tan","تان"],"2":["Toffee","توفي"],"3":["Camel","جملي"],"4":["Deep Mauve","موف غامق"],"5":["Emerald","زمردي"],"6":["Off-White","أوف وايت"],"7":["Pure White","أبيض صريح"],"8":["Black","أسود"],"9":["Royal Purple","بنفسجي ملكي"],"10":["Aubergine","باذنجاني"],"11":["Lavender Grey","رمادي لافندر"],"12":["Sunflower","أصفر عباد الشمس"],"13":["Lavender","لافندر"],"14":["Light Grey","رمادي فاتح"],"15":["Dark Navy","كحلي غامق"],"16":["Silver","فضي"],"17":["Royal Blue","أزرق ملكي"],"18":["Steel Blue","أزرق ستيل"],"19":["Mustard","مستردة"],"20":["Navy Blue","كحلي"],"21":["Midnight Blue","كحلي مسود"],"22":["Light Nude","نود فاتح"],"23":["Moss Grey","رمادي طحلبي"],"24":["Ruby","روبي"],"25":["Salmon","سيمون"],"26":["Burnt Orange","برتقالي محروق"],"27":["Baby Pink","بيبي بينك"],"28":["Sage","سيج"],"29":["Body Rose","بادي روز"],"30":["Fuchsia","فوشيا"],"31":["Honey","عسلي"],"32":["Peach","خوخي"],"33":["Black Green","أخضر مسود"],"34":["Mulberry Rose","توتي مطفي"],"35":["Hazel","بندقي"],"36":["Jade","يشمي"],"37":["Bronze","برونزي"],"38":["Deep Maroon","ماروني غامق"],"39":["True Red","أحمر كلاسيك"],"40":["Bottle Green","أخضر زجاجي"],"41":["Rose Grey","رمادي وردي"],"42":["Light Beige","بيج فاتح"],"43":["Petrol","بترولي"],"44":["Maroon","ماروني"],"45":["Olive Green","زيتوني"],"46":["Rose Nude","نود روز"],"47":["Scarlet","أحمر صريح"],"48":["Taupe","توب"],"49":["Mocha","موكا"],"50":["Pineapple","أناناس"],"51":["Coffee","قهوة"],"52":["Dark Grey","رمادي غامق"],"53":["Chestnut","كستنائي"],"54":["Antique Rose","روز أنتيك"],"55":["Deep Petrol","بترولي غامق"],"56":["Black Wine","نبيتي مسود"],"57":["Oxblood","أحمر غامق"],"58":["Dark Olive","زيتي غامق"],"59":["Black Cherry","كريزي غامق"],"60":["Crimson","قرمزي"],"61":["Midnight Purple","بنفسجي مسود"],"62":["Burgundy","عنابي"],"63":["Ink","حبري"],"64":["Berry","توتي غامق"],"65":["Caramel","كراميل"],"66":["Honey Beige","بيج عسلي"],"67":["Deep Indigo","نيلي غامق"],"68":["Stone","حجري"],"69":["Khaki","كاكي"],"70":["Olive","زيتي"],"71":["Dark Brown","بني غامق"],"72":["Rosy Taupe","توب وردي"],"73":["Stone Grey","رمادي حجري"],"74":["Dark Sage","سيج غامق"],"75":["Slate","أردوازي"],"76":["Medium Grey","رمادي متوسط"],"77":["Teal","تيل"],"78":["Rose Powder","روز بودرة"],"79":["Golden Yellow","أصفر ذهبي"],"80":["Steel Grey","رمادي ستيل"],"81":["Mint Aqua","أكوا منت"],"82":["Blush Clay","وردي طيني"],"83":["Periwinkle","بيريونكل"],"84":["Dusty Rose","روز مطفي"],"85":["Mint","منت"],"86":["Dusty Blue","أزرق مطفي"],"87":["Cinnamon","بني قرفة"],"88":["Old Rose","أولد روز"],"89":["Rosewood","خشب الورد"],"90":["Forest Teal","زمردي غامق"],"91":["Pale Sage","سيج فاتح"],"92":["Lilac","ليلكي"],"93":["White Grey","أبيض رمادي"],"94":["Ivory","عاجي"],"95":["Slate Teal","تيل رمادي"],"96":["Cool Grey","رمادي بارد"],"97":["Pearl Grey","رمادي لؤلؤي"],"98":["Mauve","موف"],"99":["Cornflower","أزرق كورن فلاور"],"100":["Raspberry Pink","بينك توتي"]};
@@ -170,14 +186,14 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
   NM[101]=["Off-White","أوف وايت"];NM[102]=["Nude","نود"];
   var STL={101:'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261112_114121_782a1fd7-eb0d-4254-bda1-65415eeb103f.png',102:'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261112_114121_9eed62c6-573e-447b-9f27-b2e8fe821e57.png'};
   var STS={101:'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261112_114121_637415bc-6403-4d95-9690-3518bb75e526.png',102:'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261112_114120_f0b3bb19-8764-4b82-95be-5f30533e4728.png'};
-  var lab=function(n){return isS(n)?'ستريتش '+NM[n][1]:pad(n);};
+  var lab=function(n){return isS(n)?T('ستريتش ','Stretch ')+NA(n):pad(n);};
   function look(n){if(isS(n))return STL[n];return 'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_'+LK[n]+'_min.webp';}
   function pre(n){var i=new Image();i.src=look(n);}
   function sw(n){if(isS(n))return STS[n];return SWC[n]||('luvina-'+pad(n)+'.jpg');}
   function fixAll(){Object.keys(FIX).forEach(function(k){var n=+k,t=FIX[k],im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,c.width,c.height),p=d.data,N=p.length/4,L=new Float32Array(N),i,s=[];for(i=0;i<N;i++){L[i]=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];if(i%37===0)s.push(L[i]);}s.sort(function(a,b){return a-b;});var m=s[s.length>>1];for(i=0;i<N;i++){var f,r,g,b,w;if(t[3]===2){w=Math.min(1,Math.max(0,(L[i]-m*3)/(m*3)));f=Math.min(1.8,Math.max(0.4,1+(L[i]/m-1)*0.6));r=t[0]*f*(1-w)+240*w;g=t[1]*f*(1-w)+236*w;b=t[2]*f*(1-w)+230*w;}else if(t[3]){f=1+(L[i]/m-1)*2.2;r=t[0]*f;g=t[1]*f;b=t[2]*f;w=Math.min(1,Math.max(0,(.78*m-L[i])/(.25*m)));r=r*(1-w)+238*w;g=g*(1-w)+232*w;b=b*(1-w)+224*w;}else{f=L[i]/m;r=t[0]*f;g=t[1]*f;b=t[2]*f;}p[i*4]=r;p[i*4+1]=g;p[i*4+2]=b;}x.putImageData(d,0,0);SWC[n]=c.toDataURL('image/jpeg',.88);Array.prototype.forEach.call(document.querySelectorAll('.sw[data-n="'+n+'"] img'),function(e){e.src=SWC[n];e.style.opacity='';});if(cur===n)$('pvSw').src=SWC[n];};im.src='luvina-'+pad(n)+'.jpg';});}
   var LIGHT='0010011000111101001001001010101100000000010001000100010000000000010000010000011010011100001111001100';
   var ONLY3=[3,6,7], ALSO3=[8,87,94];
-  var wd=function(n){return isS(n)?'عرض ١٥٠ سم':ONLY3.indexOf(n)>-1?'عرض ٣ متر فقط':ALSO3.indexOf(n)>-1?'عرض ١٦٠ سم و٣ متر':'عرض ١٦٠ سم';};
+  var wd=function(n){return isS(n)?T('عرض ١٥٠ سم','150 cm width'):ONLY3.indexOf(n)>-1?T('عرض ٣ متر فقط','3 m width only'):ALSO3.indexOf(n)>-1?T('عرض ١٦٠ سم و٣ متر','160 cm and 3 m widths'):T('عرض ١٦٠ سم','160 cm width');};
   var sel=[];try{sel=JSON.parse(localStorage.getItem('lv_sel')||'[]').filter(function(n){return n>=1&&n<=102;});}catch(e){}
   var save=function(){try{localStorage.setItem('lv_sel',JSON.stringify(sel));}catch(e){}};
 
@@ -186,19 +202,19 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
   function draw(){
     wall.className='wall'+(MODE==='st'?' st':'');
     wall.innerHTML=LIST.map(function(n){
-      if(isS(n))return '<button class="sw st lt" type="button" role="listitem" data-n="'+n+'" aria-label="تل ستريتش '+NM[n][1]+'" title="'+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+STS[n]+'" alt="تل ستريتش لوفينا '+NM[n][1]+'" decoding="async"></span><span class="c">'+NM[n][1]+'</span><span class="n">'+NM[n][0]+'</span></button>';
+      if(isS(n))return '<button class="sw st lt" type="button" role="listitem" data-n="'+n+'" aria-label="'+T('تل ستريتش ','Stretch tulle ')+NA(n)+'" title="'+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+STS[n]+'" alt="'+T('تل ستريتش لوفينا ','LUVINA stretch tulle ')+NA(n)+'" decoding="async"></span><span class="c">'+NA(n)+'</span><span class="n">'+NB(n)+'</span></button>';
       var w3=ONLY3.indexOf(n)>-1||ALSO3.indexOf(n)>-1;
-      return '<button class="sw'+(LIGHT[n-1]==='1'?' lt':'')+'" type="button" role="listitem" data-n="'+n+'" aria-label="لون '+pad(n)+' '+NM[n][1]+'" title="'+pad(n)+' · '+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+sw(n)+'"'+(FIX[n]&&!SWC[n]?' style="opacity:0"':'')+' alt="تل سويسري لوفينا لون '+pad(n)+' '+NM[n][1]+'" loading="lazy" decoding="async">'+(w3?'<span class="w3"></span>':'')+'</span><span class="c">'+pad(n)+'</span><span class="n">'+NM[n][1]+'</span></button>';
+      return '<button class="sw'+(LIGHT[n-1]==='1'?' lt':'')+'" type="button" role="listitem" data-n="'+n+'" aria-label="'+T('لون ','Colour ')+pad(n)+' '+NA(n)+'" title="'+pad(n)+' · '+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+sw(n)+'"'+(FIX[n]&&!SWC[n]?' style="opacity:0"':'')+' alt="'+T('تل سويسري لوفينا لون ','LUVINA Swiss tulle colour ')+pad(n)+' '+NA(n)+'" loading="lazy" decoding="async">'+(w3?'<span class="w3"></span>':'')+'</span><span class="c">'+pad(n)+'</span><span class="n">'+NA(n)+'</span></button>';
     }).join('');
   }
   function setMode(m,keep){
     MODE=m==='st'?'st':'reg';LIST=MODE==='st'?ST:ORDER;
-    $('hT').textContent=MODE==='st'?'لونا الستريتش':'الألوان المئة';
+    $('hT').textContent=MODE==='st'?T('لونا الستريتش','The two stretch colours'):T('الألوان المئة','The hundred colours');
     $('hReg').hidden=MODE==='st';$('hSt').hidden=MODE!=='st';
-    wall.setAttribute('aria-label',MODE==='st'?'ألوان التل الستريتش':'الألوان المئة');
+    wall.setAttribute('aria-label',MODE==='st'?T('ألوان التل الستريتش','Stretch tulle colours'):T('الألوان المئة','The hundred colours'));
     Array.prototype.forEach.call(document.querySelectorAll('.kt button'),function(b){b.setAttribute('aria-selected',b.dataset.m===MODE?'true':'false');});
     draw();paint();$('stage').scrollTop=0;
-    if(!keep){try{history.replaceState(null,'',MODE==='st'?'#stretch':location.pathname+location.search);}catch(e){}}
+    if(!keep){try{history.replaceState(null,'',location.pathname+location.search+(MODE==='st'?'#stretch':''));}catch(e){}}
   }
   Array.prototype.forEach.call(document.querySelectorAll('.kt button'),function(b){b.addEventListener('click',function(){setMode(b.dataset.m);});});
   wall.addEventListener('click',function(e){var b=e.target.closest('.sw');if(b)open(+b.dataset.n);});
@@ -209,14 +225,14 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
     var k=sel.length;
     $('bar').classList.toggle('on',k>0);
     document.documentElement.style.setProperty('--bar',k>0?'68px':'0px');
-    $('cnt').textContent=k===1?'لون واحد':k===2?'لونان':k+(k<=10?' ألوان':' لوناً');
+    $('cnt').textContent=EN()?(k===1?'1 colour':k+' colours'):(k===1?'لون واحد':k===2?'لونان':k+(k<=10?' ألوان':' لوناً'));
     $('lst').textContent=sel.map(lab).join(' · ');
-    var rg=sel.filter(function(n){return !isS(n);}),sg=sel.filter(isS),ln=function(n){return '• لون '+pad(n)+' ('+wd(n)+')';},ls=function(n){return '• '+NM[n][1]+' ('+wd(n)+')';};
-    $('send').href='https://wa.me/201270455444?text='+encodeURIComponent(!sg.length?'أهلاً لوفينا، أود الاستفسار عن هذه الألوان من التل السويسري:\n'+rg.map(ln).join('\n'):'أهلاً لوفينا، أود الاستفسار عن:'+(rg.length?'\nتل الكورساجات:\n'+rg.map(ln).join('\n'):'')+'\nالتل الستريتش:\n'+sg.map(ls).join('\n'));
-    if(cur){var on=sel.indexOf(cur)>-1;$('pvPick').textContent=on?'✓ مُضاف':'أضف للاختيار';$('pvPick').className=on?'pill ghost':'pill';}
+    var rg=sel.filter(function(n){return !isS(n);}),sg=sel.filter(isS),ln=function(n){return '• '+T('لون ','Colour ')+pad(n)+' ('+wd(n)+')';},ls=function(n){return '• '+NA(n)+' ('+wd(n)+')';};
+    $('send').href='https://wa.me/201270455444?text='+encodeURIComponent(!sg.length?T('أهلاً لوفينا، أود الاستفسار عن هذه الألوان من التل السويسري:','Hello LUVINA, I would like to ask about these Swiss tulle colours:')+'\n'+rg.map(ln).join('\n'):T('أهلاً لوفينا، أود الاستفسار عن:','Hello LUVINA, I would like to ask about:')+(rg.length?'\n'+T('تل الكورساجات:','Corsage tulle:')+'\n'+rg.map(ln).join('\n'):'')+'\n'+T('التل الستريتش:','Stretch tulle:')+'\n'+sg.map(ls).join('\n'));
+    if(cur){var on=sel.indexOf(cur)>-1;$('pvPick').textContent=on?T('✓ مُضاف','✓ Added'):T('أضف للاختيار','Add to selection');$('pvPick').className=on?'pill ghost':'pill';}
   }
   var cur=0;
-  function open(n){if(LIST.indexOf(n)<0)setMode(isS(n)?'st':'reg',1);cur=n;zset(1,0,0);var im=$('pvImg');im.classList.remove('ok');im.onload=function(){im.classList.add('ok');};im.alt='فستان من تل لوفينا '+(isS(n)?'الستريتش ':'لون '+pad(n)+' ')+NM[n][1];im.src=look(n);if(im.complete&&im.naturalWidth)im.classList.add('ok');$('pvSw').src=sw(n);var oi=LIST.indexOf(n),L=LIST.length;pre(LIST[(oi+1)%L]);pre(LIST[(oi+L-1)%L]);$('pvCode').textContent=isS(n)?'Stretch':'N° '+pad(n);$('pvNm').textContent=NM[n][1]+' · '+NM[n][0];$('pvWd').textContent=wd(n);$('sheet').classList.add('on');$('sheet').setAttribute('aria-hidden','false');paint();}
+  function open(n){if(LIST.indexOf(n)<0)setMode(isS(n)?'st':'reg',1);cur=n;zset(1,0,0);var im=$('pvImg');im.classList.remove('ok');im.onload=function(){im.classList.add('ok');};im.alt=T('فستان من تل لوفينا ','A dress in LUVINA tulle, ')+(isS(n)?T('الستريتش ','stretch '):T('لون ','colour ')+pad(n)+' ')+NA(n);im.src=look(n);if(im.complete&&im.naturalWidth)im.classList.add('ok');$('pvSw').src=sw(n);var oi=LIST.indexOf(n),L=LIST.length;pre(LIST[(oi+1)%L]);pre(LIST[(oi+L-1)%L]);$('pvCode').textContent=isS(n)?'Stretch':'N° '+pad(n);$('pvNm').textContent=NA(n)+' · '+NB(n);$('pvWd').textContent=wd(n);$('sheet').classList.add('on');$('sheet').setAttribute('aria-hidden','false');paint();}
   function close(){$('sheet').classList.remove('on');$('sheet').setAttribute('aria-hidden','true');cur=0;}
   function step(d){var i=LIST.indexOf(cur),L=LIST.length;open(LIST[(i+d+L)%L]);}
   $('pvPick').onclick=function(){toggle(cur);};
@@ -241,6 +257,10 @@ header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align
   ph.addEventListener('pointerup',up);ph.addEventListener('pointercancel',up);
   ph.addEventListener('wheel',function(e){e.preventDefault();var f=e.deltaY<0?1.15:1/1.15;zset(Z*f,TX*f,TY*f);},{passive:false});
   addEventListener('resize',function(){if(cur)zset(Z,TX,TY);});
+  var TAR=document.title,TEN='Swiss Tulle Colour Catalogue | 100 Colours | LUVINA',lb=document.querySelectorAll('.lang button');
+  function setLang(l,save){var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?TAR:TEN;for(var i=0;i<lb.length;i++)lb[i].setAttribute('aria-pressed',lb[i].getAttribute('data-lang')===l?'true':'false');if(save){try{localStorage.setItem('lv-lang',l);}catch(e){}setMode(MODE,1);if(cur)open(cur);}}
+  for(var li=0;li<lb.length;li++)lb[li].addEventListener('click',function(){setLang(this.getAttribute('data-lang'),true);});
+  setLang(EN()?'en':'ar',false);
   setMode(location.hash==='#stretch'?'st':'reg',1);
   fixAll();
   var h=parseInt(location.hash.slice(1),10);if(h>=1&&h<=100)open(h);
