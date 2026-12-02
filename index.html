@@ -464,6 +464,20 @@ html[lang=ar] .k-head h3{font-family:var(--f-ar-d);font-weight:500}
 .hero-media.sw::after{display:none}
 .hero-media.sw img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 0}
 @media(max-width:700px){.hero-media.sw{grid-template-columns:repeat(4,1fr);gap:4px;padding:0 4px;margin-top:28px}}
+/* assurance strip + order steps */
+.assure{background:var(--bg);border-block:1px solid var(--line)}
+.assure ul{list-style:none;margin:0 auto;padding:22px 22px;max-width:1080px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.assure li{text-align:center;font-size:15px;line-height:1.5;color:var(--soft)}
+.assure b{display:block;font-weight:600;font-size:17px;color:var(--ink);margin-bottom:2px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:980px;margin:0 auto}
+.steps .st{background:#FFFEFC;border-radius:var(--r);padding:30px 26px;text-align:center}
+section.sec:not(.alt) .steps .st{background:var(--alt)}
+.steps .n{font-family:var(--f-en);font-weight:600;font-size:15px;letter-spacing:.14em;color:var(--blue)}
+.steps h3{font-size:22px;font-weight:600;line-height:1.3;margin:10px 0 6px}
+.steps p{font-size:16px;color:var(--soft);line-height:1.6}
+.steps a{color:var(--link);text-decoration:underline}
+.steps-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+@media(max-width:760px){.assure ul{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 16px}.steps{grid-template-columns:1fr;gap:12px}.steps .st{padding:22px 20px}}
 </style>
 <script src="/analytics.js" defer></script>
 <script src="/wf.js?v=ww2" defer></script>
@@ -522,6 +536,15 @@ html[lang=ar] .k-head h3{font-family:var(--f-ar-d);font-weight:500}
   </div>
   <div class="hero-media"><img class="hero-img" src="https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261117_165518_d4424a27-d22f-48ab-9525-ded641519e13.png" alt="LUVINA Swiss tulle roll" width="1344" height="752" fetchpriority="high" decoding="async"></div>
 </section>
+
+<div class="assure" aria-label="Why order">
+  <ul>
+    <li><b><span class="ar">من توب واحد</span><span class="en">From one roll</span></b><span class="ar">الطلب يبدأ بتوب واحد</span><span class="en">Orders start at a single roll</span></li>
+    <li><b><span class="ar">القاهرة في نفس اليوم</span><span class="en">Cairo, same day</span></b><span class="ar">والمحافظات خلال ٤٨ إلى ٧٢ ساعة</span><span class="en">Other governorates in 48 to 72 hours</span></li>
+    <li><b><span class="ar">كتالوج العينات هدية</span><span class="en">Swatch book, on us</span></b><span class="ar">مع أول طلب</span><span class="en">A gift with your first order</span></li>
+    <li><b><span class="ar">ضمان لوفينا</span><span class="en">LUVINA guarantee</span></b><span class="ar">على كل توب، وخدمة بعد البيع</span><span class="en">On every roll, with after-sales care</span></li>
+  </ul>
+</div>
 
 <section class="sec alt" id="tulle">
   <div class="wrap">
@@ -650,7 +673,21 @@ html[lang=ar] .k-head h3{font-family:var(--f-ar-d);font-weight:500}
   </div>
 </section>
 
-<section class="sec" id="faq">
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2><span class="ar">اطلب في ثلاث خطوات.</span><span class="en">Order in three steps.</span></h2>
+    </div>
+    <div class="steps rv">
+      <div class="st"><div class="n">01</div><h3><span class="ar">اختر الخامة واللون</span><span class="en">Choose fabric and colour</span></h3><p><span class="ar">من <a href="colors.html">الألوان المئة</a>، أو من الدانتيل الفرنسي.</span><span class="en">From the <a href="colors.html">hundred colours</a>, or the French lace.</span></p></div>
+      <div class="st"><div class="n">02</div><h3><span class="ar">ابعت اللون والعدد</span><span class="en">Send colour and quantity</span></h3><p><span class="ar">على واتساب، وفريقنا يرد عليك بالسعر والتفاصيل.</span><span class="en">On WhatsApp; our team replies with the price and details.</span></p></div>
+      <div class="st"><div class="n">03</div><h3><span class="ar">يوصلك طلبك</span><span class="en">Receive your order</span></h3><p><span class="ar">القاهرة في نفس اليوم، والمحافظات خلال ٤٨ إلى ٧٢ ساعة.</span><span class="en">Cairo same day; other governorates in 48 to 72 hours.</span></p></div>
+    </div>
+    <div class="steps-cta rv"><a class="pill" href="https://wa.me/201270455444?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%84%D9%88%D9%81%D9%8A%D9%86%D8%A7%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8.%0A%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%A9%3A%0A%D8%A7%D9%84%D9%84%D9%88%D9%86%3A%0A%D8%A7%D9%84%D8%B9%D8%AF%D8%AF%3A" target="_blank" rel="noopener"><span class="ar">اطلب الآن على واتساب</span><span class="en">Order now on WhatsApp</span></a><a class="pill ghost" href="order.html"><span class="ar">جهّز طلبك بالتفصيل</span><span class="en">Compose a detailed order</span></a></div>
+  </div>
+</section>
+
+<section class="sec alt" id="faq">
   <div class="wrap">
     <div class="sec-head rv">
       <h2><span class="ar">أسئلة شائعة.</span><span class="en">FAQ.</span></h2>
