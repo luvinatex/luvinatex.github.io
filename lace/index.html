@@ -573,7 +573,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
     $('laceGrid').innerHTML=list.map(function(l){
       var msg=encodeURIComponent(T('أهلاً لوفينا 👋\nعايز أطلب الدانتيل الفرنسي '+l.ar+' (الكوب ٣ م × ١.٥ م).\nالعدد:','Hello LUVINA, I would like to order French Lace '+l.name+' (piece 3 m × 1.5 m).\nQty:'));
       return '<article class="piece rv in">'+
-        '<div class="ph" role="button" tabindex="0" data-id="'+l.id+'" aria-label="'+T('عرض الصورة من بعيد ومن قريب','View full and close-up')+'"><img src="/'+l.b+'" alt="LUVINA French Lace '+l.name+'" loading="lazy"><span class="zm">'+T('من بعيد ومن قريب +','Full view &amp; close-up +')+'</span></div>'+
+        '<div class="ph" role="button" tabindex="0" data-id="'+l.id+'" aria-label="'+T('عرض الصورة من بعيد ومن قريب','View full and close-up')+'"><img src="'+l.b+'" alt="LUVINA French Lace '+l.name+'" loading="lazy"><span class="zm">'+T('من بعيد ومن قريب +','Full view &amp; close-up +')+'</span></div>'+
         '<div class="body"><span class="st">'+T('متاح الآن','Available now')+'</span>'+
         '<span class="name">'+l.name+'</span>'+
         '<span class="p">'+T('الكوب ٣ م × ١.٥ م','3 m × 1.5 m per piece')+'</span>'+
