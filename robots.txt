@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://luvinatex.com/sitemap.xml
+
+Disallow: /ig/
