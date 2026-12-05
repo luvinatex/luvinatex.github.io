@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--lv-alt-->
+<script>try{localStorage.setItem('lv-lang','ar')}catch(e){}</script>
+<link rel="alternate" hreflang="ar" href="https://luvinatex.com/colors.html">
+<link rel="alternate" hreflang="en" href="https://luvinatex.com/en/colors.html">
+<link rel="alternate" hreflang="x-default" href="https://luvinatex.com/colors.html">
+<script src="/lang.js" defer></script>
+<!--/lv-alt-->
+<script>try{if(localStorage.getItem('lv-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كتالوج ألوان التل السويسري | 100 لون من لوفينا LUVINA</title>
+<meta name="description" content="كتالوج ألوان لوفينا: مئة لون من التل السويسري الفاخر في شاشة واحدة.">
+<meta property="og:title" content="LUVINA — 100 Colours">
+<meta property="og:image" content="https://luvinatex.com/luvina-044.jpg">
+<link rel="canonical" href="https://luvinatex.com/colors.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luvinatex.com/colors.html">
+<meta property="og:site_name" content="LUVINA لوفينا">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1497584932184983');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Colour Book'});
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a');if(!a||!a.href)return;
+  if(a.href.indexOf('wa.me')>-1){fbq('track','Contact',{content_name:'colours',content_category:'colour_book'});}
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1497584932184983&ev=PageView&noscript=1"/></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one-screen 10×10 swatch wall in the site's soft palette; tap a swatch to see it large and add it to a WhatsApp list */
+:root{
+  --bg:#FDFBF8; --alt:#F8F3EE; --ink:#3D3330; --soft:#8E7F76; --line:#EAE0D7;
+  --acc:#B89C80; --acc-h:#A88B6E; --link:#9E8061;
+  --f-ar:'Alexandria','SF Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-ar-d:'Amiri','Alexandria',sans-serif;
+  --f-en:'Inter','Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.28,.11,.32,1);
+  --nav:44px; --bar:0px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ar);font-weight:300;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.num{font-family:var(--f-en);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+.app{height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+header{height:var(--nav);flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:rgba(253,251,248,.85);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+header .logo{font-family:var(--f-en);font-weight:600;font-size:15px;letter-spacing:.32em;padding-inline-start:.32em;direction:ltr;min-height:44px;display:flex;align-items:center}
+header .back{font-size:13px;color:var(--link);min-height:44px;display:flex;align-items:center}
+
+.head{flex:0 0 auto;text-align:center;padding:10px 16px 12px}
+.head h1{margin:0;font-family:var(--f-ar-d);font-weight:500;font-size:clamp(24px,3.4vw,34px);line-height:1.25}
+.head p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.head .legend{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+
+/* the wall: swatch + code + name, responsive columns, scrolls */
+.stage{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:center;padding:8px 16px calc(24px + var(--bar) + env(safe-area-inset-bottom,0px));transition:padding .35s var(--ease)}
+.wall{--g:clamp(10px,1.6vw,18px);width:100%;max-width:1120px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:calc(var(--g) * 1.4) var(--g);direction:ltr}
+@media (max-width:420px){.wall{grid-template-columns:repeat(3,1fr)}}
+.sw{position:relative;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;text-align:center;color:inherit;font:inherit}
+.sw .ph{--s:100%;position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--alt);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 22%;transform:scale(2.2);transform-origin:80% 22%}
+.sw .c{font-family:var(--f-en);font-weight:600;font-size:13px;letter-spacing:.02em;margin-top:8px;color:var(--ink)}
+.sw .n{font-size:13px;font-weight:400;line-height:1.35;color:var(--soft);margin-top:2px;direction:rtl}
+.sw .w3{position:absolute;top:8px;inset-inline-start:8px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.55);z-index:1}
+.sw:hover .ph{transform:scale(1.04);box-shadow:0 6px 18px rgba(60,40,30,.18)}
+.sw.sel .ph{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.sw.sel .ph::after{content:"✓";position:absolute;top:calc(var(--s) * .08);inset-inline-end:calc(var(--s) * .08);width:clamp(12px,calc(var(--s) * .3),20px);height:clamp(12px,calc(var(--s) * .3),20px);border-radius:50%;background:var(--ink);color:#fff;font-size:clamp(8px,calc(var(--s) * .18),12px);display:flex;align-items:center;justify-content:center}
+
+/* selection bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(253,251,248,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--line);transform:translateY(100%);transition:transform .35s var(--ease)}
+.bar.on{transform:none}
+.bar .info{flex:1;min-width:0}
+.bar .info b{display:block;font-weight:500;font-size:14px}
+.bar .info span{display:block;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .clr{background:none;border:0;color:var(--soft);font-size:13px;cursor:pointer;min-height:44px;padding:0 6px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:980px;background:var(--acc);border:1px solid var(--acc);color:#fff;font-size:15px;cursor:pointer;white-space:nowrap;transition:background .2s}
+.pill:hover{background:var(--acc-h)}
+.pill.ghost{background:transparent;color:#8A6E52;border-color:var(--acc)}
+.pill.ghost:hover{background:var(--acc);color:#fff}
+
+/* preview sheet */
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:stretch;justify-content:center;background:rgba(61,51,48,.6);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.sheet.on{opacity:1;pointer-events:auto}
+.card{position:relative;width:100%;height:100dvh;display:flex;flex-direction:column;background:var(--bg);transform:translateY(24px);transition:transform .35s var(--ease)}
+.sheet.on .card{transform:none}
+@media (min-width:700px){.card{width:min(100%,calc(100dvh * .72))}}
+.card .grab{display:none}
+.card .ph{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:var(--alt);touch-action:none;cursor:zoom-in;-webkit-user-select:none;user-select:none}
+.card .ph.zm{cursor:grab}
+.card .pn{flex:0 0 auto;padding:12px 18px calc(10px + env(safe-area-inset-bottom,0px))}
+.card .zb{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));left:12px;display:flex;flex-direction:column;gap:8px}
+.card .zb button,.card .x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(253,251,248,.9);color:var(--ink);font-family:var(--f-en);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(60,40,30,.18);display:flex;align-items:center;justify-content:center}
+.card .zb button:disabled{opacity:.4}
+.card .x{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));right:12px;font-size:18px}
+.card .ph #pvImg{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;opacity:0;transition:opacity .4s var(--ease);transform-origin:50% 50%;will-change:transform;pointer-events:none;-webkit-user-drag:none}
+.card .ph #pvImg.sm{transition:opacity .4s var(--ease),transform .25s var(--ease)}
+.card .ph #pvImg.ok{opacity:1}
+.card .ph .swi{position:absolute;bottom:12px;inset-inline-start:12px;width:62px;height:62px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(0,0,0,.18)}
+.card .ph .tag{position:absolute;bottom:22px;inset-inline-start:84px;font-size:11px;color:var(--soft);background:rgba(255,255,255,.85);padding:3px 8px;border-radius:10px}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card .code{font-family:var(--f-en);font-weight:600;font-size:30px;letter-spacing:-.02em;direction:ltr}
+.card .nm{font-size:16px;font-weight:600;margin-top:4px}
+.card .wd{font-size:13px;color:var(--soft);margin-top:2px}
+.card .nav{display:flex;align-items:center;justify-content:space-between;margin-top:6px;direction:ltr}
+.card .nav button{background:none;border:0;color:var(--link);font-size:14px;cursor:pointer;min-height:44px;padding:0 4px}
+.kt{display:inline-flex;gap:4px;padding:4px;margin:0 0 10px;background:var(--alt);border-radius:999px}
+.kt button{border:0;background:none;font:inherit;font-size:14px;color:var(--soft);cursor:pointer;min-height:38px;padding:0 18px;border-radius:999px}
+.kt button[aria-selected="true"]{background:var(--ink);color:#fff}
+.wall.st{grid-template-columns:repeat(2,minmax(0,210px));justify-content:center}
+.sw.st img{object-position:50% 50%;transform:none}
+.sw.st .c{font-family:inherit;font-size:15px}
+
+/* lv-bi */
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+header .rt{display:flex;align-items:center;gap:14px}
+.lang{display:flex;gap:2px;direction:ltr}
+.lang button{border:0;background:none;font:500 12px Inter,sans-serif;letter-spacing:.06em;color:var(--soft,#8E7F76);padding:6px 5px;cursor:pointer;min-height:44px}
+.lang button[aria-pressed=true]{color:var(--ink,#3D3330);font-weight:600}
+</style>
+<script src="/analytics.js" defer></script>
+<script src="/wf.js?v=ww2" defer></script>
+<script src="/cta.js" defer></script>
+<link rel="stylesheet" href="/contact-bar.css?v=2">
+<script src="/contact-bar.js?v=2" defer></script>
+</head>
+<body>
+<div id="lvt" role="region" aria-label="Contact"><div class="lvt-in"><span class="lvt-l"><span class="ar">كلّم خدمة العملاء مباشرة</span><span class="en">Talk to our customer care directly</span></span><a class="lvt-call" href="tel:+201270455444" data-lvt="call"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1z"/></svg><span class="ar">اتصل بنا</span><span class="en">Call us</span></a><a class="lvt-wa" href="/start/?go=wa" data-lvt="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8M20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a></div></div>
+<div class="app">
+  <header>
+    <a class="logo" href="./" aria-label="LUVINA">LUVINA</a>
+    <div class="rt"><div class="lang"><button type="button" data-lang="ar">AR</button><button type="button" data-lang="en">EN</button></div><a class="back" href="./"><span class="ar">‹ الرئيسية</span><span class="en">‹ Home</span></a></div>
+  </header>
+  <div class="head">
+    <div class="kt" role="tablist" aria-label="نوع التل"><button type="button" role="tab" data-m="reg" aria-selected="true"><span class="ar">تل الكورساجات</span><span class="en">Corsage Tulle</span></button><button type="button" role="tab" data-m="st" aria-selected="false"><span class="ar">التل الستريتش</span><span class="en">Stretch Tulle</span></button></div>
+    <h1 id="hT">الألوان المئة</h1>
+    <p id="hReg"><span class="ar">اضغط على أي لون لتراه بالحجم الكامل وتضيفه لاختيارك.</span><span class="en">Tap any colour to see it full size and add it to your selection.</span> <span class="legend"><span class="dot"></span> <span class="ar">متاح بعرض ٣ متر</span><span class="en">Available in 3 m width</span></span></p>
+    <p id="hSt" hidden><span class="ar">لونان فقط، بعرض ١٥٠ سم. اضغط على اللون لترى الفستان.</span><span class="en">Two colours only, 150 cm wide. Tap a colour to see the dress.</span></p>
+  </div>
+  <div class="stage" id="stage"><div class="wall" id="wall" role="list" aria-label="الألوان المئة"></div></div>
+</div>
+
+<div class="bar" id="bar">
+  <div class="info"><b id="cnt"></b><span class="num" id="lst"></span></div>
+  <button class="clr" id="clr" type="button"><span class="ar">مسح</span><span class="en">Clear</span></button>
+  <a class="pill" id="send" target="_blank" rel="noopener"><span class="ar">أرسل عبر واتساب</span><span class="en">Send on WhatsApp</span></a>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="pvCode">
+    <div class="grab"></div>
+    <div class="ph" id="pvPh"><img id="pvImg" alt="" draggable="false"><img id="pvSw" class="swi" alt=""><span class="tag"><span class="ar">العينة الحقيقية</span><span class="en">Real swatch</span></span></div>
+    <div class="zb"><button type="button" id="zIn" aria-label="تكبير">+</button><button type="button" id="zOut" aria-label="تصغير">−</button></div>
+    <button type="button" class="x" id="pvX" aria-label="إغلاق">✕</button>
+    <div class="pn">
+    <div class="row">
+      <div><div class="code" id="pvCode"></div><div class="nm" id="pvNm"></div><div class="wd" id="pvWd"></div></div>
+      <button class="pill" id="pvPick" type="button"></button>
+    </div>
+    <div class="nav"><button type="button" id="pvPrev"><span class="ar">‹ السابق</span><span class="en">‹ Previous</span></button><button type="button" id="pvClose"><span class="ar">إغلاق</span><span class="en">Close</span></button><button type="button" id="pvNext"><span class="ar">التالي ›</span><span class="en">Next ›</span></button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var pad=function(n){return ('00'+n).slice(-3);};
+  var EN=function(){return document.documentElement.lang==='en';},T=function(a,e){return EN()?e:a;},NA=function(n){return EN()?NM[n][0]:NM[n][1];},NB=function(n){return EN()?NM[n][1]:NM[n][0];};
+  /* order: whites → skins → nudes → blush → pink → red → wine → lilac → blue → aqua → teal → sage → olive → yellow → orange → brown → grey → black */
+  var ORDER=[7,6,93,94,42,22,3,66,1,35,2,53,51,87,71,46,25,29,32,78,27,84,98,72,54,88,82,89,4,34,100,30,24,39,47,57,60,64,62,44,38,10,59,56,9,63,67,61,13,11,92,83,75,86,99,18,17,20,43,15,21,81,95,77,55,74,36,5,90,33,85,40,91,28,68,70,45,58,50,12,19,79,31,65,69,26,49,37,14,97,16,96,41,80,76,73,48,23,52,8];
+  var NM={"1":["Tan","تان"],"2":["Toffee","توفي"],"3":["Camel","جملي"],"4":["Deep Mauve","موف غامق"],"5":["Emerald","زمردي"],"6":["Off-White","أوف وايت"],"7":["Pure White","أبيض صريح"],"8":["Black","أسود"],"9":["Royal Purple","بنفسجي ملكي"],"10":["Aubergine","باذنجاني"],"11":["Lavender Grey","رمادي لافندر"],"12":["Sunflower","أصفر عباد الشمس"],"13":["Lavender","لافندر"],"14":["Light Grey","رمادي فاتح"],"15":["Dark Navy","كحلي غامق"],"16":["Silver","فضي"],"17":["Royal Blue","أزرق ملكي"],"18":["Steel Blue","أزرق ستيل"],"19":["Mustard","مستردة"],"20":["Navy Blue","كحلي"],"21":["Midnight Blue","كحلي مسود"],"22":["Light Nude","نود فاتح"],"23":["Moss Grey","رمادي طحلبي"],"24":["Ruby","روبي"],"25":["Salmon","سيمون"],"26":["Burnt Orange","برتقالي محروق"],"27":["Baby Pink","بيبي بينك"],"28":["Sage","سيج"],"29":["Body Rose","بادي روز"],"30":["Fuchsia","فوشيا"],"31":["Honey","عسلي"],"32":["Peach","خوخي"],"33":["Black Green","أخضر مسود"],"34":["Mulberry Rose","توتي مطفي"],"35":["Hazel","بندقي"],"36":["Jade","يشمي"],"37":["Bronze","برونزي"],"38":["Deep Maroon","ماروني غامق"],"39":["True Red","أحمر كلاسيك"],"40":["Bottle Green","أخضر زجاجي"],"41":["Rose Grey","رمادي وردي"],"42":["Light Beige","بيج فاتح"],"43":["Petrol","بترولي"],"44":["Maroon","ماروني"],"45":["Olive Green","زيتوني"],"46":["Rose Nude","نود روز"],"47":["Scarlet","أحمر صريح"],"48":["Taupe","توب"],"49":["Mocha","موكا"],"50":["Pineapple","أناناس"],"51":["Coffee","قهوة"],"52":["Dark Grey","رمادي غامق"],"53":["Chestnut","كستنائي"],"54":["Antique Rose","روز أنتيك"],"55":["Deep Petrol","بترولي غامق"],"56":["Black Wine","نبيتي مسود"],"57":["Oxblood","أحمر غامق"],"58":["Dark Olive","زيتي غامق"],"59":["Black Cherry","كريزي غامق"],"60":["Crimson","قرمزي"],"61":["Midnight Purple","بنفسجي مسود"],"62":["Burgundy","عنابي"],"63":["Ink","حبري"],"64":["Berry","توتي غامق"],"65":["Caramel","كراميل"],"66":["Honey Beige","بيج عسلي"],"67":["Deep Indigo","نيلي غامق"],"68":["Stone","حجري"],"69":["Khaki","كاكي"],"70":["Olive","زيتي"],"71":["Dark Brown","بني غامق"],"72":["Rosy Taupe","توب وردي"],"73":["Stone Grey","رمادي حجري"],"74":["Dark Sage","سيج غامق"],"75":["Slate","أردوازي"],"76":["Medium Grey","رمادي متوسط"],"77":["Teal","تيل"],"78":["Rose Powder","روز بودرة"],"79":["Golden Yellow","أصفر ذهبي"],"80":["Steel Grey","رمادي ستيل"],"81":["Mint Aqua","أكوا منت"],"82":["Blush Clay","وردي طيني"],"83":["Periwinkle","بيريونكل"],"84":["Dusty Rose","روز مطفي"],"85":["Mint","منت"],"86":["Dusty Blue","أزرق مطفي"],"87":["Cinnamon","بني قرفة"],"88":["Old Rose","أولد روز"],"89":["Rosewood","خشب الورد"],"90":["Forest Teal","زمردي غامق"],"91":["Pale Sage","سيج فاتح"],"92":["Lilac","ليلكي"],"93":["White Grey","أبيض رمادي"],"94":["Ivory","عاجي"],"95":["Slate Teal","تيل رمادي"],"96":["Cool Grey","رمادي بارد"],"97":["Pearl Grey","رمادي لؤلؤي"],"98":["Mauve","موف"],"99":["Cornflower","أزرق كورن فلاور"],"100":["Raspberry Pink","بينك توتي"]};
+  var FIX={3:[200,158,119,0],6:[244,245,237,0],7:[247,247,246,0],22:[236,212,192,0],42:[232,218,196,0],50:[243,224,150,0],52:[60,60,62,2],71:[62,42,30,1],78:[228,192,188,0],93:[224,224,222,0]};
+  var SWC={};
+  var LK={"1":"20261105_110404_1e9efd97-9292-4620-8512-a547338e4c64","2":"20261105_110400_335e1ecd-785a-434d-bd0f-449f18b75153","3":"20261105_110400_cbd640a0-3b8b-4886-89eb-9e0a5666a478","4":"20261105_110400_94471a38-0958-4445-a94b-ec671cd959c5","5":"20261105_110403_3c61c9d5-2b66-4349-978e-c8dfbd208b4b","6":"20261105_112447_b67b6d04-a19f-4834-b623-a971c8c8520b","7":"20261105_110402_e69d65c4-5a7b-4d2e-9873-ca24a66f4632","8":"20261105_110358_ee54caaa-a74d-4298-9bb9-0313c86f130c","9":"20261105_110404_a31ae7b3-3ba8-4d0f-899a-b98cbcf8efc9","10":"20261105_110359_1fba2a56-6551-4f99-b308-c0f764708fe0","11":"20261105_110359_04b13075-dcd0-419e-9cc7-b7f5a1fc8f64","12":"20261105_110403_e7403f6f-e990-4d6d-9176-12f8870b97a6","13":"20261105_110439_52fe2567-23b2-4a21-8110-d3ceeb11e554","14":"20261105_110449_9b83cfdc-d712-486b-9c7d-d75ca73e262b","15":"20261105_110436_da9f8d44-9960-4080-bf9f-1d25869d3be5","16":"20261105_110445_edc3d0ec-1d34-4202-89b3-7463a58a4a6e","17":"20261105_110437_026f4ccd-a1c0-42be-a0ba-4e20e83178f4","18":"20261105_110436_caa80dff-c8ba-4f4b-83f7-02bc3bf87971","19":"20261105_110448_6b96f5dc-082b-4c93-9e8c-4d8a0bdc3cf5","20":"20261105_110438_75ffe0b8-398c-4299-907b-afa3901ca53b","21":"20261105_110440_556550b6-6a15-423c-8610-9450b9eaf663","22":"20261105_110447_1fceef62-83f6-4d4e-a3d6-095fd3d35745","23":"20261105_110438_95ded1f3-ae5a-4f66-a0a9-ec2e1c06b900","24":"20261105_110643_f321db12-2a6c-4f52-a28f-14d6e0aee467","25":"20261105_110648_efdcdfbe-dccd-43e7-8a4c-06fd004d6598","26":"20261105_110653_dd6b5a9b-1afe-4823-8a40-21c26b93719b","27":"20261105_110643_9e3dd508-732c-495a-9943-954ef4192373","28":"20261105_110642_bc210913-46e3-4e58-8c9b-058ec223102f","29":"20261105_110646_8fec745b-72f8-469e-a5cc-7f2c32884fae","30":"20261105_110644_d198c3f2-040a-48f4-a970-af73cec7a40a","31":"20261105_110644_8548a791-bf86-4c6c-9dff-95158429d83d","32":"20261105_110653_43e3c310-243e-4d8d-bf16-0bf3f40eba61","33":"20261105_110729_0a63e3bb-c30c-4f7a-9449-e46bb6404fde","34":"20261105_110645_0442fba0-aa83-42e5-8a43-7580617b2515","35":"20261105_110655_8a093c91-680e-4521-9c15-c76a169a1183","36":"20261105_110727_643089b2-cebf-48ea-b937-78b28b17a034","37":"20261105_110732_725fcadc-3581-4ab5-838f-b20615020e1b","38":"20261105_110129_e486c651-868c-43b2-8b10-aa0a6ed1f429","39":"20261105_110730_2ede4917-3379-4c2a-8bac-52bf79ac75a6","40":"20261105_110731_58050c1f-7e4a-4be5-a0bc-69c273776846","41":"20261105_110731_6286957a-5c71-4229-b4b9-8807d0b0fb53","42":"20261105_110728_523ebd16-f516-425d-8097-b5b515c4aac4","43":"20261105_110732_4b9bc54b-8749-4b89-89ea-15a6f1d67952","44":"20261105_110732_eddb18b1-b03a-4faf-b91e-a7af87f625cb","45":"20261105_110730_5e91a4d6-c0db-4742-a153-85e363623717","46":"20261105_110733_0e7e10fa-2e32-4cd2-aa7a-868e2cb8dda2","47":"20261105_110731_436eb688-9ed2-4bf0-a0f1-1657e69c3953","48":"20261105_110806_742939f1-de25-42b7-94eb-3d23bcd1b853","49":"20261105_110814_c4b5dd8a-2bb7-47b1-b1db-a666dd194bf8","50":"20261105_110806_31e2bf0a-b0c8-4952-8ed3-c67a9d1630c6","51":"20261105_110846_b368c3bc-05e8-4c25-9b66-e3290c5b26ee","52":"20261105_110814_94e9f3ed-45c2-44c7-a972-15a1506dc041","53":"20261105_110805_b45cbd52-388a-4f87-9489-2eb896858f38","54":"20261105_110805_41b976a3-f744-4885-8041-bf0c6ddd844e","55":"20261105_111521_416c102c-024a-49d5-bd52-f2f203556fc7","56":"20261105_110815_117eefba-0612-465d-8b0d-d1638db9133c","57":"20261105_110805_1732f1d2-7007-4653-a631-0898bcab49e1","58":"20261105_110816_71de8758-31cc-49da-a494-f4721a41d648","59":"20261105_110808_ee205b4b-1bc2-45e3-bf46-36930b049eee","60":"20261105_110849_6c1c084e-e8a6-4061-8bca-77364c7d76a0","61":"20261105_110850_c2e85e7f-5a88-4c5c-8933-a24bbfe8f5bd","62":"20261105_110846_87304bf0-e718-45e3-b007-07ffd0c6c605","63":"20261105_110851_65b56d80-45a6-4445-a4b9-d8b055d2c1b4","64":"20261105_110851_00810d47-e063-4da4-b32d-6f28ac9ee83b","65":"20261105_110853_a62b474e-d15c-4f23-90dd-ba1099f9c4ab","66":"20261105_110850_d59d9a01-55c6-40be-91a9-ce5e456b1f2e","67":"20261105_110849_3b2a341f-d513-4069-bd85-07eb39debace","68":"20261105_110850_33b511d6-9256-44f0-b795-af991a6c6ff7","69":"20261105_110849_a5e77dac-b73c-425b-9ee7-6dc9cf9adaa8","70":"20261105_110848_26750d03-8789-435e-836f-20c9a4dd0ae7","71":"20261105_110932_f42e461e-4e72-4467-bfbd-caa31c879451","72":"20261105_110928_1598f9e6-d4f8-4654-b417-9c1472e3a33e","73":"20261105_110933_6373b724-98c0-4f11-a05f-21fe9e581ee4","74":"20261105_110928_b60b106b-5395-4634-9e1d-679a1cb01f87","75":"20261105_110928_510ada03-25e0-43cd-ab6f-2fe669b1e9fe","76":"20261105_110932_5f809084-e761-4b12-a606-6746d170037e","77":"20261105_110932_334560e6-b7e6-47d0-b2b7-bb6ff07c8288","78":"20261105_110132_0fa557e4-2a92-4c48-8ad1-305203b5c0e2","79":"20261105_110927_39ca15ad-73ea-4e6f-bfa4-574a8304ecc9","80":"20261105_110929_816d2df8-785f-49db-a0c9-404a6e1cca30","81":"20261105_111522_4d1b84ed-5f7b-4b9a-a993-64cfa0d3c4e0","82":"20261105_110930_beacbbca-b5b7-4517-b877-bf5c9c6c831f","83":"20261105_110933_8b015df7-4b21-49ff-994b-46f59a43d0d5","84":"20261105_111011_b9653c2a-4668-4889-9a5f-66aaf133e262","85":"20261105_111521_1085aaa2-e784-4597-92a8-92059457a798","86":"20261105_111011_d64f180e-fdb1-494b-b17b-3749d4148448","87":"20261105_111010_57b8359f-88ac-4caa-9912-61dab244d3b5","88":"20261105_111010_6c822c41-4602-4d3f-9524-02dd09a903d9","89":"20261105_111012_c630ad8c-1779-4518-a08a-cbc57da545a6","90":"20261105_111009_a99f6f9a-5272-40ba-9456-2c2ebaf64df1","91":"20261105_111521_8e4e5385-e446-4def-918e-2e7d78aeddc1","92":"20261105_111006_77bf7585-6b35-4bf0-8e28-ae973d3d6e2d","93":"20261105_111006_a4825e03-ce94-483b-85b7-f39961a086a6","94":"20261105_111007_246b970e-022a-4679-8a1b-a52755867ef6","95":"20261105_111520_568199f5-cd1c-4942-8f93-6b5029eb6f2b","96":"20261105_111035_a208147c-edd9-4775-89c5-eee69e64c326","97":"20261105_111036_52e16651-0373-4c37-b78f-787b654fa272","98":"20261105_111035_0c963a77-22d4-4b9a-aeff-132f64d56a5b","99":"20261105_111034_f1a3891d-4849-474f-a4d7-75fce27c1fce","100":"20261105_111035_d6e2a575-614e-42db-af8f-9005bea814a6"};
+  var ST=[101,102],isS=function(n){return n>100;};
+  NM[101]=["Off-White","أوف وايت"];NM[102]=["Nude","نود"];
+  var STL={101:'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261112_114121_782a1fd7-eb0d-4254-bda1-65415eeb103f.png',102:'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261112_114121_9eed62c6-573e-447b-9f27-b2e8fe821e57.png'};
+  var STS={101:'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261112_114121_637415bc-6403-4d95-9690-3518bb75e526.png',102:'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_20261112_114120_f0b3bb19-8764-4b82-95be-5f30533e4728.png'};
+  var lab=function(n){return isS(n)?T('ستريتش ','Stretch ')+NA(n):pad(n);};
+  function look(n){if(isS(n))return STL[n];return 'https://d8j0ntlcm91z4.cloudfront.net/user_3KmFxrLZUZ0I6hjxRA8LqYLse8P/hf_'+LK[n]+'_min.webp';}
+  function pre(n){var i=new Image();i.src=look(n);}
+  function sw(n){if(isS(n))return STS[n];return SWC[n]||('luvina-'+pad(n)+'.jpg');}
+  function fixAll(){Object.keys(FIX).forEach(function(k){var n=+k,t=FIX[k],im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,c.width,c.height),p=d.data,N=p.length/4,L=new Float32Array(N),i,s=[];for(i=0;i<N;i++){L[i]=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];if(i%37===0)s.push(L[i]);}s.sort(function(a,b){return a-b;});var m=s[s.length>>1];for(i=0;i<N;i++){var f,r,g,b,w;if(t[3]===2){w=Math.min(1,Math.max(0,(L[i]-m*3)/(m*3)));f=Math.min(1.8,Math.max(0.4,1+(L[i]/m-1)*0.6));r=t[0]*f*(1-w)+240*w;g=t[1]*f*(1-w)+236*w;b=t[2]*f*(1-w)+230*w;}else if(t[3]){f=1+(L[i]/m-1)*2.2;r=t[0]*f;g=t[1]*f;b=t[2]*f;w=Math.min(1,Math.max(0,(.78*m-L[i])/(.25*m)));r=r*(1-w)+238*w;g=g*(1-w)+232*w;b=b*(1-w)+224*w;}else{f=L[i]/m;r=t[0]*f;g=t[1]*f;b=t[2]*f;}p[i*4]=r;p[i*4+1]=g;p[i*4+2]=b;}x.putImageData(d,0,0);SWC[n]=c.toDataURL('image/jpeg',.88);Array.prototype.forEach.call(document.querySelectorAll('.sw[data-n="'+n+'"] img'),function(e){e.src=SWC[n];e.style.opacity='';});if(cur===n)$('pvSw').src=SWC[n];};im.src='luvina-'+pad(n)+'.jpg';});}
+  var LIGHT='0010011000111101001001001010101100000000010001000100010000000000010000010000011010011100001111001100';
+  var ONLY3=[3,6,7], ALSO3=[8,87,94];
+  var wd=function(n){return isS(n)?T('عرض ١٥٠ سم','150 cm width'):ONLY3.indexOf(n)>-1?T('عرض ٣ متر فقط','3 m width only'):ALSO3.indexOf(n)>-1?T('عرض ١٦٠ سم و٣ متر','160 cm and 3 m widths'):T('عرض ١٦٠ سم','160 cm width');};
+  var sel=[];try{sel=JSON.parse(localStorage.getItem('lv_sel')||'[]').filter(function(n){return n>=1&&n<=102;});}catch(e){}
+  var save=function(){try{localStorage.setItem('lv_sel',JSON.stringify(sel));}catch(e){}};
+
+  var wall=$('wall');
+  var MODE='reg',LIST=ORDER;
+  function draw(){
+    wall.className='wall'+(MODE==='st'?' st':'');
+    wall.innerHTML=LIST.map(function(n){
+      if(isS(n))return '<button class="sw st lt" type="button" role="listitem" data-n="'+n+'" aria-label="'+T('تل ستريتش ','Stretch tulle ')+NA(n)+'" title="'+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+STS[n]+'" alt="'+T('تل ستريتش لوفينا ','LUVINA stretch tulle ')+NA(n)+'" decoding="async"></span><span class="c">'+NA(n)+'</span><span class="n">'+(EN()?'':NB(n))+'</span></button>';
+      var w3=ONLY3.indexOf(n)>-1||ALSO3.indexOf(n)>-1;
+      return '<button class="sw'+(LIGHT[n-1]==='1'?' lt':'')+'" type="button" role="listitem" data-n="'+n+'" aria-label="'+T('لون ','Colour ')+pad(n)+' '+NA(n)+'" title="'+pad(n)+' · '+NM[n][1]+' · '+NM[n][0]+'"><span class="ph"><img src="'+sw(n)+'"'+(FIX[n]&&!SWC[n]?' style="opacity:0"':'')+' alt="'+T('تل سويسري لوفينا لون ','LUVINA Swiss tulle colour ')+pad(n)+' '+NA(n)+'" loading="lazy" decoding="async">'+(w3?'<span class="w3"></span>':'')+'</span><span class="c">'+pad(n)+'</span><span class="n">'+NA(n)+'</span></button>';
+    }).join('');
+  }
+  function setMode(m,keep){
+    MODE=m==='st'?'st':'reg';LIST=MODE==='st'?ST:ORDER;
+    $('hT').textContent=MODE==='st'?T('لونا الستريتش','The two stretch colours'):T('الألوان المئة','The hundred colours');
+    $('hReg').hidden=MODE==='st';$('hSt').hidden=MODE!=='st';
+    wall.setAttribute('aria-label',MODE==='st'?T('ألوان التل الستريتش','Stretch tulle colours'):T('الألوان المئة','The hundred colours'));
+    Array.prototype.forEach.call(document.querySelectorAll('.kt button'),function(b){b.setAttribute('aria-selected',b.dataset.m===MODE?'true':'false');});
+    draw();paint();$('stage').scrollTop=0;
+    if(!keep){try{history.replaceState(null,'',location.pathname+location.search+(MODE==='st'?'#stretch':''));}catch(e){}}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.kt button'),function(b){b.addEventListener('click',function(){setMode(b.dataset.m);});});
+  wall.addEventListener('click',function(e){var b=e.target.closest('.sw');if(b)open(+b.dataset.n);});
+
+  function toggle(n){var i=sel.indexOf(n);if(i>-1)sel.splice(i,1);else sel.push(n);save();paint();}
+  function paint(){
+    Array.prototype.forEach.call(wall.children,function(b){b.classList.toggle('sel',sel.indexOf(+b.dataset.n)>-1);});
+    var k=sel.length;
+    $('bar').classList.toggle('on',k>0);
+    document.documentElement.style.setProperty('--bar',k>0?'68px':'0px');
+    $('cnt').textContent=EN()?(k===1?'1 colour':k+' colours'):(k===1?'لون واحد':k===2?'لونان':k+(k<=10?' ألوان':' لوناً'));
+    $('lst').textContent=sel.map(lab).join(' · ');
+    var rg=sel.filter(function(n){return !isS(n);}),sg=sel.filter(isS),ln=function(n){return '• '+T('لون ','Colour ')+pad(n)+' ('+wd(n)+')';},ls=function(n){return '• '+NA(n)+' ('+wd(n)+')';};
+    $('send').href='https://wa.me/201270455444?text='+encodeURIComponent(!sg.length?T('أهلاً لوفينا، أود الاستفسار عن هذه الألوان من التل السويسري:','Hello LUVINA, I would like to ask about these Swiss tulle colours:')+'\n'+rg.map(ln).join('\n'):T('أهلاً لوفينا، أود الاستفسار عن:','Hello LUVINA, I would like to ask about:')+(rg.length?'\n'+T('تل الكورساجات:','Corsage tulle:')+'\n'+rg.map(ln).join('\n'):'')+'\n'+T('التل الستريتش:','Stretch tulle:')+'\n'+sg.map(ls).join('\n'));
+    if(cur){var on=sel.indexOf(cur)>-1;$('pvPick').textContent=on?T('✓ مُضاف','✓ Added'):T('أضف للاختيار','Add to selection');$('pvPick').className=on?'pill ghost':'pill';}
+  }
+  var cur=0;
+  function open(n){if(LIST.indexOf(n)<0)setMode(isS(n)?'st':'reg',1);cur=n;zset(1,0,0);var im=$('pvImg');im.classList.remove('ok');im.onload=function(){im.classList.add('ok');};im.alt=T('فستان من تل لوفينا ','A dress in LUVINA tulle, ')+(isS(n)?T('الستريتش ','stretch '):T('لون ','colour ')+pad(n)+' ')+NA(n);im.src=look(n);if(im.complete&&im.naturalWidth)im.classList.add('ok');$('pvSw').src=sw(n);var oi=LIST.indexOf(n),L=LIST.length;pre(LIST[(oi+1)%L]);pre(LIST[(oi+L-1)%L]);$('pvCode').textContent=isS(n)?'Stretch':'N° '+pad(n);$('pvNm').textContent=EN()?NA(n):NA(n)+' · '+NB(n);$('pvWd').textContent=wd(n);$('sheet').classList.add('on');$('sheet').setAttribute('aria-hidden','false');paint();}
+  function close(){$('sheet').classList.remove('on');$('sheet').setAttribute('aria-hidden','true');cur=0;}
+  function step(d){var i=LIST.indexOf(cur),L=LIST.length;open(LIST[(i+d+L)%L]);}
+  $('pvPick').onclick=function(){toggle(cur);};
+  $('pvClose').onclick=close;
+  $('pvPrev').onclick=function(){step(-1);};
+  $('pvNext').onclick=function(){step(1);};
+  $('sheet').addEventListener('click',function(e){if(e.target===this)close();});
+  $('clr').onclick=function(){sel=[];save();paint();};
+  addEventListener('keydown',function(e){if(!cur)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+  /* zoom + pan: colour changes only with السابق / التالي */
+  var Z=1,TX=0,TY=0,ph=$('pvPh'),pim=$('pvImg'),pts={},lastTap=0,moved=0;
+  function zset(z,x,y,smooth){Z=Math.min(5,Math.max(1,z));var mx=(Z-1)*ph.clientWidth/2,my=(Z-1)*ph.clientHeight/2;TX=Math.min(mx,Math.max(-mx,x));TY=Math.min(my,Math.max(-my,y));pim.classList.toggle('sm',!!smooth);pim.style.transform=Z===1?'':'translate('+TX+'px,'+TY+'px) scale('+Z+')';ph.classList.toggle('zm',Z>1);$('zOut').disabled=Z<=1;$('zIn').disabled=Z>=5;}
+  $('zIn').onclick=function(){zset(Z*1.6,TX*1.6,TY*1.6,1);};
+  $('zOut').onclick=function(){zset(Z/1.6,TX/1.6,TY/1.6,1);};
+  $('pvX').onclick=close;
+  function two(){var k=Object.keys(pts);return k.length>1?[pts[k[0]],pts[k[1]]]:null;}
+  ph.addEventListener('pointerdown',function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;try{ph.setPointerCapture(e.pointerId);}catch(_){}});
+  ph.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p)return;var t=two(),dx=e.clientX-p.x,dy=e.clientY-p.y;
+    if(t){var d0=Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y);p.x=e.clientX;p.y=e.clientY;var d1=Math.hypot(t[0].x-t[1].x,t[0].y-t[1].y),r=d0>0?d1/d0:1;moved=99;zset(Z*r,(TX+dx/2)*r,(TY+dy/2)*r);}
+    else{p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(Z>1)zset(Z,TX+dx,TY+dy);}});
+  function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];if(e.type==='pointerup'&&moved<10&&!Object.keys(pts).length){var now=Date.now();if(now-lastTap<320){var r=ph.getBoundingClientRect();if(Z>1)zset(1,0,0,1);else zset(2.5,(r.left+r.width/2-e.clientX)*1.5,(r.top+r.height/2-e.clientY)*1.5,1);lastTap=0;}else lastTap=now;}}
+  ph.addEventListener('pointerup',up);ph.addEventListener('pointercancel',up);
+  ph.addEventListener('wheel',function(e){e.preventDefault();var f=e.deltaY<0?1.15:1/1.15;zset(Z*f,TX*f,TY*f);},{passive:false});
+  addEventListener('resize',function(){if(cur)zset(Z,TX,TY);});
+  var TAR=document.title,TEN='Swiss Tulle Colour Catalogue | 100 Colours | LUVINA',lb=document.querySelectorAll('.lang button');
+  function setLang(l,save){var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?TAR:TEN;for(var i=0;i<lb.length;i++)lb[i].setAttribute('aria-pressed',lb[i].getAttribute('data-lang')===l?'true':'false');if(save){try{localStorage.setItem('lv-lang',l);}catch(e){}setMode(MODE,1);if(cur)open(cur);}}
+  for(var li=0;li<lb.length;li++)lb[li].addEventListener('click',function(){setLang(this.getAttribute('data-lang'),true);});
+  setLang(EN()?'en':'ar',false);
+  setMode(location.hash==='#stretch'?'st':'reg',1);
+  fixAll();
+  var h=parseInt(location.hash.slice(1),10);if(h>=1&&h<=100)open(h);
+  addEventListener('hashchange',function(){if(location.hash==='#stretch'&&MODE!=='st')setMode('st',1);});
+})();
+</script>
+</body>
+</html>

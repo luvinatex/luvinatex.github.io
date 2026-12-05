@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تواصل مع مبيعات لوفينا | LUVINA</title>
+<meta name="description" content="سؤالين بس: محتاج إيه وحضرتك مين، وفريق مبيعات لوفينا يرد عليك على واتساب.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://luvinatex.com/start/">
+<meta name="theme-color" content="#FDFBF8">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1497584932184983');
+fbq('track','PageView');
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a');if(!a||!a.href)return;
+  if(a.href.indexOf('wa.me')>-1){
+    var t=(a.textContent||'').trim().slice(0,60)||'order';
+    fbq('track','Contact',{content_name:t,content_category:'start'});
+  }else if(/colors\.html/.test(a.href)){
+    fbq('track','ViewContent',{content_name:'Colour Book'});
+  }
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1497584932184983&ev=PageView&noscript=1"/></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FDFBF8;--alt:#F8F3EE;--ink:#3D3330;--soft:#6E6058;--line:#EAE0D7;--champ:#B89C80;--champ-h:#A88B6E;--link:#7A5E43;--r:20px;
+--f-ar:'Alexandria','SF Arabic','Segoe UI',Tahoma,sans-serif;--f-ar-d:'Amiri','Alexandria',serif;--f-en:'Inter','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ar);line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 20px calc(env(safe-area-inset-bottom,0px) + 40px);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.logo{font-family:var(--f-en);font-weight:600;font-size:15px;letter-spacing:.32em;padding-inline-start:.32em;text-align:center;direction:ltr;color:var(--ink);opacity:.9;margin:6px 0 26px}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:40px;margin-bottom:10px}
+.back{background:none;border:0;font:inherit;font-size:14px;color:var(--link);cursor:pointer;padding:8px 0;min-height:44px}
+.back[hidden]{visibility:hidden;display:block}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--champ)}
+h1{font-family:var(--f-ar-d);font-weight:700;font-size:30px;line-height:1.45;margin:6px 0 8px}
+.sub{font-size:14.5px;color:var(--soft);margin:0 0 22px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:start;background:var(--alt);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-height:64px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s,border-color .2s,background .2s;text-decoration:none}
+.opt:active{transform:scale(.985)}
+.opt:hover{border-color:var(--champ);background:#fff}
+.opt b{display:block;font-weight:500;font-size:16.5px}
+.opt small{display:block;color:var(--soft);font-size:13px;font-weight:300}
+.opt .ar{color:var(--champ);font-size:20px;flex:none}
+.card{background:var(--alt);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:inherit;font-weight:500;font-size:16px;border:0;cursor:pointer}
+.pill:hover{background:#2c2421}
+.ghost{display:block;text-align:center;margin-top:14px;color:var(--link);font-size:14.5px;text-decoration:none;padding:10px}
+.fine{font-size:13px;color:var(--soft);text-align:center;margin-top:16px}
+.track{flex:0 0 46%;height:5px;border-radius:9px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--champ);border-radius:9px;transition:width .35s}
+.opt.sm{min-height:54px;padding:12px 14px;justify-content:center;text-align:center}
+.opt.sm b{font-size:15px}
+.opt.on{border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.grid2,.opts.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.two{margin:0 0 6px}
+.chips.pick{gap:10px;margin:0 0 6px}
+.chips.pick .chip{min-width:56px;min-height:48px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;direction:ltr}
+.chips.pick .chip:hover{border-color:var(--champ)}
+.field{margin:0 0 14px}
+.field label{display:block;font-size:13.5px;color:var(--soft);margin:0 0 6px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;-webkit-appearance:none;appearance:none}
+.field input[dir=ltr]{text-align:right}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--champ)}
+.stepper{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.stepper button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--alt);font-size:24px;color:var(--ink);cursor:pointer;flex:none}
+.stepper input{width:92px;height:52px;text-align:center;font:inherit;font-size:20px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:14px;background:#fff;outline:none}
+.stepper .u{color:var(--soft);font-size:15px}
+.err{min-height:1.4em;margin:4px 0 8px;color:#A8554A;font-size:14px}
+.err:empty{min-height:0;margin:0}
+.card.sum{padding:8px 16px}
+.sum .ln{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum .ln:last-child{border-bottom:0}
+.rm{background:none;border:0;color:var(--soft);font-size:16px;width:40px;height:40px;cursor:pointer;flex:none}
+.kv>div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:14.5px}
+.kv span{color:var(--soft);flex:none}
+.kv b{font-weight:500;text-align:end;overflow-wrap:anywhere}
+.ghost.lnk{background:none;border:0;width:100%;font:inherit;font-size:14.5px;cursor:pointer;margin-top:2px}
+.fine.tight{margin-top:12px}
+button.pill{margin-top:4px}
+.opt.chk .box{flex:none;width:28px;height:28px;border-radius:9px;border:1.5px solid var(--champ);background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;color:#fff}
+.opt.chk.on .box{background:var(--ink);border-color:var(--ink)}
+.fade{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+<link rel="stylesheet" href="/contact-bar.css?v=2">
+<script src="/contact-bar.js?v=2" defer></script>
+</head>
+<body>
+<div id="lvt" role="region" aria-label="Contact"><div class="lvt-in"><span class="lvt-l"><span class="ar">كلّم خدمة العملاء مباشرة</span><span class="en">Talk to our customer care directly</span></span><a class="lvt-call" href="tel:+201270455444" data-lvt="call"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1z"/></svg><span class="ar">اتصل بنا</span><span class="en">Call us</span></a><a class="lvt-wa" href="/start/?go=wa" data-lvt="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8M20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.5"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a></div></div>
+<div class="wrap">
+  <div class="logo">LUVINA</div>
+  <div class="bar"><button class="back" id="back" type="button" hidden>← رجوع</button><div class="track" aria-hidden="true"><i id="prog"></i></div></div>
+  <main id="stage" aria-live="polite"></main>
+  <p class="fine">فريق المبيعات بيرد من 11 الصبح لـ 7 المغرب، والجمعة إجازة.</p>
+</div>
+<script>
+(function(){
+  var WA='201270455444';
+  var PRODUCTS=[
+    {id:'cors',t:'تل كورساجات',d:'للفساتين والتفصيل'},
+    {id:'strc',t:'تل ستريتش',d:'بيتمدد في العرض'},
+    {id:'lace',t:'فرنش ليس',d:'كوردونيه ومطرز'},
+    {id:'omb',t:'تل أومبريه (ديجرادية)',d:'١٢ لون متدرج'}
+  ];
+  var WHO=['تاجر أقمشة','فاشون ديزاينر أو أتيليه','مصنع أو ورشة','لاستخدام شخصي'];
+  var $=function(i){return document.getElementById(i);};
+  var stage=$('stage'),back=$('back'),prog=$('prog');
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var wa=function(msg){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);};
+  var opt=function(k,t,d){return '<button class="opt" type="button" data-k="'+esc(k)+'"><span><b>'+esc(t)+'</b>'+(d?'<small>'+esc(d)+'</small>':'')+'</span><span class="ar">‹</span></button>';};
+  var link=function(href,t,d){return '<a class="opt" target="_blank" rel="noopener" href="'+esc(href)+'"><span><b>'+esc(t)+'</b>'+(d?'<small>'+esc(d)+'</small>':'')+'</span><span class="ar">‹</span></a>';};
+  var head=function(h,s){return '<div class="fade"><h1>'+esc(h)+'</h1>'+(s?'<p class="sub">'+esc(s)+'</p>':'');};
+  var st={path:[],sel:{},err:''};
+  var picked=function(){return PRODUCTS.filter(function(p){return st.sel[p.id];}).map(function(p){return p.t;});};
+  var msg=function(w){return 'أهلاً لوفينا 👋\nمهتم بـ: '+picked().join(' + ')+'\nأنا: '+w;};
+  var steps={
+    home:function(){return head('تحب نساعد حضرتك في إيه؟','اختار، وفريق المبيعات يكمل معاك على واتساب.')+'<div class="opts">'+
+      opt('what','كلّم المبيعات على واتساب','سؤالين بس ويردوا عليك على طول')+
+      opt('catalog','كتالوج وعينات','ألوان وتصاميم')+
+      opt('address','العنوان ومواعيد الشركة','')+
+      link(wa('أهلاً لوفينا 👋\nعندي استفسار.'),'حاجة تانية','')+'</div></div>';},
+    what:function(){return head('محتاج إيه؟','اختار نوع أو أكتر.')+'<div class="opts">'+PRODUCTS.map(function(p){
+        var on=!!st.sel[p.id];
+        return '<button class="opt chk'+(on?' on':'')+'" type="button" role="checkbox" aria-checked="'+on+'" data-k="t:'+p.id+'"><span><b>'+esc(p.t)+'</b><small>'+esc(p.d)+'</small></span><span class="box" aria-hidden="true">'+(on?'✓':'')+'</span></button>';}).join('')+'</div>'+
+      '<p class="err" role="alert">'+esc(st.err)+'</p><button class="pill" type="button" data-k="whatOk">كمّل</button></div>';},
+    who:function(){return head('حضرتك…','اختار، وواتساب يفتح والرسالة مكتوبة جاهزة.')+'<div class="chips">'+picked().map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join('')+'</div>'+
+      '<div class="opts">'+WHO.map(function(w){return link(wa(msg(w)),w,'');}).join('')+'</div>'+
+      '<p class="fine tight">اضغط إرسال جوه واتساب عشان الرسالة توصل للفريق.</p></div>';},
+    catalog:function(){return head('كتالوج وعينات','')+'<div class="opts">'+
+      link('/luvina-colours.pdf','كتالوج الألوان','ملف مجاني، شوف كل الألوان')+
+      link(wa('أهلاً لوفينا 👋\nعايز أعرف عن كتالوج العينات الحقيقية (قماش فعلي).'),'كتالوج العينات الحقيقية','عينات قماش فعلية، بنأكد التفاصيل على واتساب')+'</div></div>';},
+    address:function(){return head('العنوان ومواعيد الشركة','')+
+      '<div class="card"><b>مقر لوفينا</b><br>4 شارع ابن عبد الظاهر، أمام مستشفى منشية البكري، هليوبوليس (مصر الجديدة)<br><br><b>المواعيد</b><br>كل يوم من 11 الصبح لـ 7 المغرب، والجمعة إجازة.</div>'+
+      '<a class="pill" target="_blank" rel="noopener" href="'+wa('أهلاً لوفينا 👋\nعايز أرتب زيارة للمقر.')+'">رتّب زيارة على واتساب</a></div>';}
+  };
+  function render(keep){
+    var cur=st.path[st.path.length-1]||'home';
+    stage.innerHTML=steps[cur]();
+    back.hidden=st.path.length===0;
+    var n={what:50,who:100}[cur];
+    prog.style.width=(n||0)+'%';prog.parentNode.style.visibility=n?'visible':'hidden';
+    if(!keep)window.scrollTo(0,0);
+  }
+  function go(s){st.path.push(s);st.err='';render();}
+  stage.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-k]');if(!b)return;
+    var k=b.getAttribute('data-k');
+    if(k.indexOf('t:')===0){var id=k.slice(2);st.sel[id]=!st.sel[id];st.err='';render(true);}
+    else if(k==='whatOk'){if(!picked().length){st.err='اختار نوع واحد على الأقل.';render(true);return;}go('who');}
+    else go(k);
+  });
+  back.addEventListener('click',function(){st.path.pop();st.err='';render();});
+  var q=new URLSearchParams(location.search),pre=q.get('p');
+  if(pre&&PRODUCTS.some(function(p){return p.id===pre;}))st.sel[pre]=true;
+  if(q.get('go')||pre)st.path=['what'];
+  render();
+})();
+</script>
+<script src="/analytics.js" defer></script>
+</body>
+</html>
