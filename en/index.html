@@ -719,14 +719,14 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
   var direct=function(u){var m=String(u).match(/[?&]url=([^&]+)/);return m?'https://'+decodeURIComponent(m[1]):u;};
   var guard=function(el){if(!el)return;var done=0;var swap=function(){if(done)return;done=1;var s=el.getAttribute('src')||'',d=direct(s);if(d&&d!==s)el.src=d;};el.onerror=swap;setTimeout(function(){if(!(el.complete&&el.naturalWidth>0))swap();},6000);};
   var LACE=[
-    {id:'no1',name:'Cordonnet No.1',ar:'كوردونيه No.1',out:false,a:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2F6a62b9b7-615e-4b7e-bbeb-dc21a2d3ecef.jpg'),b:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2F4f73ee79-9a56-46e7-b26d-659305db0380.jpg')},
-    {id:'no2',name:'Cordonnet No.2',ar:'كوردونيه No.2',out:false,a:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2F67214a84-d68c-46eb-8c61-22f81899086b.jpg'),b:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2F7ddd9073-ba32-40a9-b593-185254b3988c.jpg')},
-    {id:'no3',name:'Cordonnet No.3',ar:'كوردونيه No.3',out:false,a:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2F98de7a18-1069-4d46-a8c6-c2b45e079f1f.jpg'),b:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2F8f06df0d-d58a-4887-8599-0f6ff285b67c.jpg')},
-    {id:'no4',name:'Cordonnet No.4',ar:'كوردونيه No.4',out:false,a:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2F7ec2d735-24c3-4baa-bd69-6c4a7dc7737f.jpg'),b:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2Fc203083b-aaf5-40d9-912b-9ba4ac36ed1f.jpg')},
+    {id:'no1',name:'Cordonnet No.1',ar:'كوردونيه No.1',out:false,a:'/lace/cord1-close.webp?v=3',b:'/lace/cord1-far.webp?v=3'},
+    {id:'no2',name:'Cordonnet No.2',ar:'كوردونيه No.2',out:false,a:'/lace/cord2-close.webp?v=3',b:'/lace/cord2-far.webp?v=3'},
+    {id:'no3',name:'Cordonnet No.3',ar:'كوردونيه No.3',out:false,a:'/lace/cord3-close.webp?v=3',b:'/lace/cord3-far.webp?v=3'},
+    {id:'no4',name:'Cordonnet No.4',ar:'كوردونيه No.4',out:false,a:'/lace/cord4-close.webp?v=3',b:'/lace/cord4-far.webp?v=3'},
     {id:'emb2',name:'Embroidered No.2',ar:'مطرز No.2',out:false,a:'/lace/lace2-close.webp?v=2',b:'/lace/lace2-far.webp?v=2'},
     {id:'emb3',name:'Embroidered No.3',ar:'مطرز No.3',out:false,a:'/lace/lace3-close.webp?v=2',b:'/lace/lace3-far.webp?v=2'},
     {id:'emb4',name:'Embroidered No.4',ar:'مطرز No.4',out:false,a:'/lace/lace4-close.webp?v=2',b:'/lace/lace4-far.webp?v=2'},
-    {id:'ivory',name:'Ivory Embroidered',ar:'مطرز أوف وايت',out:false,a:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2F93d62ba0-ca93-4055-8763-c38ba905cc88.jpg'),b:img('d2ol7oe51mr4n9.cloudfront.net%2Fuser_3KmFxrLZUZ0I6hjxRA8LqYLse8P%2Fb2ac2684-98a9-4328-af24-dbe6aacf7dc8.jpg')}
+    {id:'ivory',name:'Ivory Embroidered',ar:'مطرز أوف وايت',out:false,a:'/lace/ivory-close.webp?v=3',b:'/lace/ivory-far.webp?v=3'}
   ];
   var fmt=function(n){return n.toLocaleString('en-US');};
   var T=function(ar,en){return LANG==='ar'?ar:en;};
