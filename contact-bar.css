@@ -10,18 +10,9 @@ html[lang=en] #lvt{font-family:var(--f-en,"Inter","Helvetica Neue",Arial,sans-se
 #lvt .lvt-call:hover{background:#2c2421}
 #lvt .lvt-wa{background:#FDFBF8;color:#3D3330;border:1px solid #B89C80}
 #lvt .lvt-wa:hover{background:#fff;border-color:#A88B6E}
-#lvt .lvt-o{background:#B89C80;color:#2c2421;border:1px solid #B89C80;font-weight:600}
-#lvt .lvt-o:hover{background:#A88B6E;border-color:#A88B6E}
 #lvt a:focus-visible{outline:2px solid #B89C80;outline-offset:2px}
 html[lang=ar] #lvt .en,html[lang=en] #lvt .ar{display:none}
-html[lang=en] #lvt .lvt-o{display:none}
 @media(max-width:560px){#lvt .lvt-l{display:none}#lvt .lvt-in{justify-content:space-between;gap:6px}#lvt a{padding:0 12px;flex:1 1 0;font-size:13px}}
 @media(max-width:350px){#lvt a{padding:0 8px;gap:5px;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){#lvt a{transition:none}}
 @media print{#lvt{display:none}}
-/* one order button, same colour everywhere: fixed at the bottom of each product page */
-#lvo{position:fixed;z-index:70;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px;border-radius:980px;background:rgba(253,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);box-shadow:0 10px 34px rgba(61,51,48,.16),0 0 0 1px rgba(234,224,215,.9);width:max-content;max-width:calc(100vw - 24px);font-family:var(--f-ar,"Alexandria",sans-serif)}
-#lvo a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border-radius:980px;background:#B89C80;color:#2c2421;text-decoration:none;font-size:15.5px;font-weight:600;white-space:nowrap}
-#lvo a:hover{background:#A88B6E}
-#lvo a:active{transform:scale(.97)}
-@media print{#lvo{display:none}}
