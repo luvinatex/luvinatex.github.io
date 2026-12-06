@@ -135,8 +135,8 @@ const DEF={company:'LUVINA',phone:'01270455444',address:'4 ش ابن عبد ال
   site:'luvinatex.com',price160:2750,price3m:5500,stretchPrice:4000,rollLen:25,
   tiers:[{min:10,pct:10},{min:20,pct:15},{min:50,pct:20},{min:100,pct:25},{min:200,pct:30}],
   stretchTiers:[{min:10,pct:10},{min:20,pct:15},{min:50,pct:20}],
-  colors:'',reps:['ملك','منى','دعاء','محمود','حسام']};
-function S(){const m=DB.settings.main||{};return Object.assign({},DEF,m,{reps:(m.reps&&m.reps.length)?(m.repsV2||m.reps.indexOf('حسام')>-1?m.reps:m.reps.concat(['حسام'])):DEF.reps,site:m.site||DEF.site})}
+  colors:'',reps:['ملك','منى','دعاء','محمود','حسام','يحيى']};
+function S(){const m=DB.settings.main||{};let r=(m.reps&&m.reps.length)?(m.repsV2||m.reps.indexOf('حسام')>-1?m.reps:m.reps.concat(['حسام'])):DEF.reps;if(!m.repsV3&&r.indexOf('يحيى')<0)r=r.concat(['يحيى']);return Object.assign({},DEF,m,{reps:r,site:m.site||DEF.site})}
 function saveSettings(patch){const m=Object.assign({id:'main'},DB.settings.main||{},patch);put('settings',m)}
 
 /* ================= helpers ================= */
@@ -490,7 +490,7 @@ function vMore(el){const s=S(),cfg=lsGet(LS_SYNC)||{};
   </div></div>`}
 function parseTiers(t){return t.split('\n').map(l=>l.split(/[=:\s]+/).map(Number)).filter(a=>a.length>=2&&a[0]>0).map(([min,pct])=>({min,pct})).sort((a,b)=>a.min-b.min)}
 function saveSet(){saveSettings({price160:n(sP1.value),price3m:n(sP3.value),stretchPrice:n(sPs.value),tiers:parseTiers(sT.value),stretchTiers:parseTiers(sTs.value),
-  reps:sR.value.split('\n').map(x=>x.trim()).filter(Boolean),repsV2:1,colors:sC.value.trim()});toast('اتحفظت الإعدادات ✓')}
+  reps:sR.value.split('\n').map(x=>x.trim()).filter(Boolean),repsV2:1,repsV3:1,colors:sC.value.trim()});toast('اتحفظت الإعدادات ✓')}
 function vTrash(el){const t=Object.values(DB.invoices).filter(i=>i.deleted).sort(byDate).reverse();
   el.innerHTML=`<div class="row"><h1>سلة المحذوفات</h1><button class="btn right" onclick="go('more')">رجوع</button></div><p class="sub">افتح أي فاتورة وتقدر ترجّعها</p><div class="card">${invTable(t)}</div>`}
 function exportBackup(){const blob=new Blob([JSON.stringify({db:DB},null,0)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luvina-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
