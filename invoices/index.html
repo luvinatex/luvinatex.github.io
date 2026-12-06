@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>فواتير لوفينا</title>
+<link rel="manifest" href="/invoices/manifest.webmanifest">
+<meta name="theme-color" content="#a07e62">
+<link rel="apple-touch-icon" href="/invoices/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a07e62'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='serif'%3EL%3C/text%3E%3C/svg%3E">
 <style>
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet"><style>
@@ -107,6 +110,7 @@ table.t tr.click:hover td{background:#fcfaf7}
   <div class="brand">LUVINA<small>برنامج الفواتير</small></div>
   <nav id="nav"></nav>
   <div class="spacer"></div>
+  <button class="btn" id="installBtn" style="display:none" onclick="installApp()">⬇ تثبيت البرنامج على الجهاز</button>
   <span class="pill" id="syncPill" title="المزامنة">—</span>
 </div></header>
 <main id="view"></main>
@@ -664,6 +668,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 const view=document.getElementById('view');
 render();syncNow();
+</script>
+<script>
+/* install as app */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/invoices/sw.js',{scope:'/invoices/'}).catch(()=>{})}
+let _ip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();_ip=e;document.getElementById('installBtn').style.display=''});
+addEventListener('appinstalled',()=>{_ip=null;document.getElementById('installBtn').style.display='none'});
+function installApp(){if(!_ip)return;_ip.prompt();_ip.userChoice.finally(()=>{_ip=null;document.getElementById('installBtn').style.display='none'})}
 </script>
 </body>
 </html>
