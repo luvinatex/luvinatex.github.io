@@ -356,7 +356,7 @@ section.sec:not(.alt) .model{background:var(--alt)}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:#FFFEFC;border-radius:var(--r);padding:32px 28px;display:flex;flex-direction:column;gap:10px;min-height:250px;overflow:hidden;position:relative}
 section.sec:not(.alt) .card{background:var(--alt)}
-.card .ic{font-family:var(--f-en);font-size:13px;font-weight:600;color:var(--soft)}
+
 .card h3{font-size:24px;font-weight:600;line-height:1.2}
 .card p{font-size:17px;color:var(--soft)}
 .card.ph{padding:0;min-height:0;aspect-ratio:4/5}
@@ -861,9 +861,9 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
     {id:'no2',name:'Cordonnet No.2',ar:'كوردونيه No.2',out:false,a:'/lace/cord2-close.webp?v=3',b:'/lace/cord2-far.webp?v=3'},
     {id:'no3',name:'Cordonnet No.3',ar:'كوردونيه No.3',out:false,a:'/lace/cord3-close.webp?v=3',b:'/lace/cord3-far.webp?v=3'},
     {id:'no4',name:'Cordonnet No.4',ar:'كوردونيه No.4',out:false,a:'/lace/cord4-close.webp?v=3',b:'/lace/cord4-far.webp?v=3'},
-    {id:'emb2',name:'Embroidered No.2',ar:'مطرز No.2',out:false,a:'/lace/lace2-close.webp?v=2',b:'/lace/lace2-far.webp?v=2'},
-    {id:'emb3',name:'Embroidered No.3',ar:'مطرز No.3',out:false,a:'/lace/lace3-close.webp?v=2',b:'/lace/lace3-far.webp?v=2'},
-    {id:'emb4',name:'Embroidered No.4',ar:'مطرز No.4',out:false,a:'/lace/lace4-close.webp?v=2',b:'/lace/lace4-far.webp?v=2'},
+    {id:'emb2',name:'Embroidered No.2',ar:'مطرز No.2',out:false,a:'/lace/lace2-close.webp?v=3',b:'/lace/lace2-far.webp?v=3'},
+    {id:'emb3',name:'Embroidered No.3',ar:'مطرز No.3',out:false,a:'/lace/lace3-close.webp?v=3',b:'/lace/lace3-far.webp?v=3'},
+    {id:'emb4',name:'Embroidered No.4',ar:'مطرز No.4',out:false,a:'/lace/lace4-close.webp?v=3',b:'/lace/lace4-far.webp?v=3'},
     {id:'ivory',name:'Ivory Embroidered',ar:'مطرز أوف وايت',out:false,a:'/lace/ivory-close.webp?v=3',b:'/lace/ivory-far.webp?v=3'}
   ];
   var fmt=function(n){return n.toLocaleString('en-US');};
@@ -877,7 +877,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
     $('laceGrid').innerHTML=list.map(function(l){
       var msg=encodeURIComponent(T('أهلاً لوفينا 👋\nعايز أطلب الدانتيل الفرنسي '+l.ar+' (الكوب ٣ م × ١.٥ م).\nالعدد:','Hello LUVINA, I would like to order French Lace '+l.name+' (piece 3 m × 1.5 m).\nQty:'));
       return '<article class="piece rv in">'+
-        '<div class="ph" role="button" tabindex="0" data-id="'+l.id+'" aria-label="'+T('عرض الصورة من بعيد ومن قريب','View full and close-up')+'"><img src="'+l.b+'" alt="LUVINA French Lace '+l.name+'"><span class="zm">'+T('من بعيد ومن قريب +','Full view &amp; close-up +')+'</span></div>'+
+        '<div class="ph" role="button" tabindex="0" data-id="'+l.id+'" aria-label="'+T('عرض الصورة من بعيد ومن قريب','View full and close-up')+'"><img src="'+l.b+'" alt="LUVINA French Lace '+l.name+'" loading="lazy" decoding="async"><span class="zm">'+T('من بعيد ومن قريب +','Full view &amp; close-up +')+'</span></div>'+
         '<div class="body"><span class="st">'+T('متاح الآن','Available now')+'</span>'+
         '<span class="name">'+l.name+'</span>'+
         '<span class="p">'+T('الكوب ٣ م × ١.٥ م','3 m × 1.5 m per piece')+'</span>'+
