@@ -21,10 +21,10 @@ html[lang=en] main>section.mod:first-child h1.mast{padding-inline-start:0}
 
 /* 5. Calm lists instead of rows of three cards */
 .why{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
-.why .card{background:transparent;border-radius:0;min-height:0;padding:22px 0;gap:6px;border-top:1px solid var(--line)}
+.why .card,section.sec .why .card{background:transparent;border-radius:0;min-height:0;padding:22px 0;gap:6px;border-top:1px solid var(--line)}
 .why .card h3{font-size:21px}
 .steps{grid-template-columns:1fr;gap:0;max-width:760px}
-.steps .st,.steps .st:nth-child(n){display:grid;grid-template-columns:56px 1fr;column-gap:16px;row-gap:4px;text-align:start;background:transparent;border-radius:0;padding:22px 0;border-top:1px solid var(--line)}
+.steps .st,section.sec .steps .st,section.sec:not(.alt) .steps .st{display:grid;grid-template-columns:56px 1fr;column-gap:16px;row-gap:4px;text-align:start;background:transparent;border-radius:0;padding:22px 0;border-top:1px solid var(--line)}
 .steps .st .n{grid-row:1/span 2;padding-top:5px}
 @media(max-width:700px){.why{grid-template-columns:1fr}}
 
@@ -35,9 +35,9 @@ html[lang=en] main>section.mod:first-child h1.mast{padding-inline-start:0}
 /* 4. One motion only: a sheer tulle net over the first picture that drifts as you scroll.
    No looping animations anywhere else, so the catalogue and contact details stay still. */
 .lace-hero .ph img.kb{animation:none}
-.lv-veil{position:absolute;inset:-12% 0 auto;height:70%;z-index:1;pointer-events:none;opacity:.55;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='24' viewBox='0 0 14 24'%3E%3Cpath d='M7 0l7 4v8l-7 4-7-4V4zM7 16v8' fill='none' stroke='%23ffffff' stroke-width='.7' stroke-opacity='.9'/%3E%3C/svg%3E");
-  background-size:14px 24px;
+.lv-veil{position:absolute;inset:-12% 0 auto;height:70%;z-index:1;pointer-events:none;opacity:.32;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='17' viewBox='0 0 14 24'%3E%3Cpath d='M7 0l7 4v8l-7 4-7-4V4zM7 16v8' fill='none' stroke='%23ffffff' stroke-width='.6' stroke-opacity='.85'/%3E%3C/svg%3E");
+  background-size:10px 17px;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);
   will-change:transform}
 @media (prefers-reduced-motion:reduce){
