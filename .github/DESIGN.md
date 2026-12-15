@@ -1,6 +1,6 @@
 # LUVINA site look (fixed rules)
 
-Every page loads `/brand.css` and `/brand.js` last, so new pages match. Add both lines before `</head>` on any new page.
+Every page loads `/brand.css` and `/brand.js` last, so new pages match. Add both lines before `</head>` on any new page. When you change brand.css or brand.js, raise the `?v=` number on every page so phones load the new copy.
 
 - **Colours:** warm off-white background `#FDFBF8`, dark brown ink `#3D3330`, soft text `#6E6058`, lines `#EAE0D7`, one champagne accent `#B89C80` (deeper `#8A6C50` on buttons). No burgundy, no pink, no orange, no loud colours.
 - **Type:** Arabic is Alexandria only. English is Inter only. No Amiri, no Bodoni, no system default as a display face. The LUVINA wordmark is Inter 300, letter-spacing .16em, ink colour.
