@@ -220,6 +220,9 @@ section.sec:not(.alt) .model{background:var(--alt)}
 .piece .p{font-size:14px;color:var(--soft)}
 .piece .act{margin-top:14px}
 .piece.out .ph img{filter:grayscale(.5) brightness(.97)}
+.piece.out .ph img{filter:none}
+.piece .ph .so{position:absolute;top:14px;inset-inline-end:14px;z-index:3;background:#8A6A50;color:#FFFEFC;font-size:12px;font-weight:700;letter-spacing:.14em;padding:7px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none}
+.piece.out .st{color:#8A6A50}
 
 /* why */
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -641,13 +644,13 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
   var $=function(id){return document.getElementById(id);};
 
   function renderLace(){
-    var list=LACE.slice().sort(function(a,b){return (a.out?1:0)-(b.out?1:0);});if(!LACE.some(function(l){return !l.out;}))list=[];
+    var list=LACE.slice();if(!LACE.some(function(l){return !l.out;}))list=[];
     var lim=+($('laceGrid').getAttribute('data-limit')||0);if(lim)list=list.slice(0,lim);
     if(!list.length){$('laceGrid').innerHTML='<p class="fine">'+T('نفدت التصاميم الحالية، والجديد في الطريق. اسأل على واتساب.','The current designs are sold out and new ones are on their way. Ask on WhatsApp.')+'</p>';return;}
     $('laceGrid').innerHTML=list.map(function(l,i){
       var msg=encodeURIComponent(T('أهلاً لوفينا 👋\nعايز أطلب الدانتيل الفرنسي '+l.ar+' (الكوب ٣ م × ١.٥ م).\nالعدد:','Hello LUVINA, I would like to order French Lace '+l.name+' (piece 3 m × 1.5 m).\nQty:'));
       return '<article class="piece rv in'+(l.out?' out':'')+'">'+
-        '<div class="ph" role="button" tabindex="0" data-id="'+l.id+'" aria-label="'+T('عرض الصورة من بعيد ومن قريب','View full and close-up')+'"><img src="'+l.b+'" alt="LUVINA French Lace '+l.name+'"'+(i<4?' fetchpriority="'+(i?'auto':'high')+'"':' loading="lazy"')+' decoding="async"><span class="zm">'+T('من بعيد ومن قريب +','Full view &amp; close-up +')+'</span></div>'+
+        '<div class="ph" role="button" tabindex="0" data-id="'+l.id+'" aria-label="'+T('عرض الصورة من بعيد ومن قريب','View full and close-up')+'"><img src="'+l.b+'" alt="LUVINA French Lace '+l.name+'"'+(i<4?' fetchpriority="'+(i?'auto':'high')+'"':' loading="lazy"')+' decoding="async">'+(l.out?'<span class="so">SOLD OUT</span>':'')+'<span class="zm">'+T('من بعيد ومن قريب +','Full view &amp; close-up +')+'</span></div>'+
         '<div class="body"><span class="st">'+(l.out?T('نفدت الكمية','Sold out'):T('متاح الآن','Available now'))+'</span>'+
         '<span class="name">'+l.name+'</span>'+
         '<span class="p">'+T('الكوب ٣ م × ١.٥ م','3 m × 1.5 m per piece')+'</span>'+
