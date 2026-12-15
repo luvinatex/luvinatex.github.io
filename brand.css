@@ -81,10 +81,11 @@ html[lang=ar] .sec-head h2{font-weight:300;letter-spacing:0;line-height:1.28}
 .mod h1.mast,html[lang=ar] .mod h1.mast{font-weight:200;font-size:clamp(60px,13vw,184px)}
 
 /* Blueprint labels: small technical callouts with a thin leader line */
-.lv-bp{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(43,36,33,.45);pointer-events:none}
+.lv-bp{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);pointer-events:none}
 html[lang=ar] .lv-bp{font-family:var(--f-ar);letter-spacing:0;text-transform:none;font-size:13px}
-.lv-bp::before{content:"";width:9px;height:9px;border:1px solid currentColor;border-radius:50%;flex:none}
-.lv-bp::after{content:"";width:clamp(24px,5vw,64px);height:1px;background:currentColor;opacity:.8;order:-1}
+.lv-bp i{font-style:normal;background:rgba(251,249,246,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px;box-shadow:var(--sh-1)}
+.lv-bp::before{content:"";width:9px;height:9px;border:1.5px solid #fff;border-radius:50%;flex:none;order:-2;box-shadow:0 0 0 3px rgba(43,36,33,.18)}
+.lv-bp::after{content:"";width:clamp(24px,5vw,64px);height:1px;background:#fff;box-shadow:0 0 4px rgba(43,36,33,.4);order:-1}
 .lv-bp.a{bottom:14%;inset-inline-start:6%}.lv-bp.b{bottom:26%;inset-inline-end:8%}.lv-bp.c{bottom:7%;inset-inline-end:22%}
 @media(max-width:700px){.lv-bp.c{display:none}.lv-bp.b{bottom:22%}}
 

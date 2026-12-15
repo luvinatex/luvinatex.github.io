@@ -9,7 +9,7 @@
     var m=document.querySelector('main>section.mod:first-child .hero-media');
     if(!m)return;
     var labels=AR?['تل سويسري · Since 2001','عرض ١٦٠ سم و٣ متر','١٠٠ لون']:['Swiss tulle · Since 2001','160 cm & 3 m wide','100 colours'];
-    ['a','b','c'].forEach(function(k,i){var s=document.createElement('span');s.className='lv-bp '+k;s.setAttribute('aria-hidden','true');s.textContent=labels[i];m.appendChild(s);});
+    ['a','b','c'].forEach(function(k,i){var s=document.createElement('span');s.className='lv-bp '+k;s.setAttribute('aria-hidden','true');var it=document.createElement('i');it.textContent=labels[i];s.appendChild(it);m.appendChild(s);});
     var c=document.createElement('canvas');c.className='lv-veil';c.setAttribute('aria-hidden','true');c.style.inset='0 0 auto';c.style.height='62%';c.style.width='100%';m.appendChild(c);
     var x=c.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
     function size(){W=m.clientWidth;H=Math.round(m.clientHeight*.62);c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
