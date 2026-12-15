@@ -12,3 +12,17 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+/* Tap ripple on buttons: soft feedback where the finger lands; off for reduced motion */
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel='.pill,.btn,.cta';
+  document.addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest(sel); if(!b) return;
+    b.classList.add('lv-rip');
+    var r=b.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.2, s=document.createElement('span');
+    s.className='lv-rip-dot'; s.setAttribute('aria-hidden','true');
+    s.style.width=s.style.height=d+'px'; s.style.left=(e.clientX-r.left-d/2)+'px'; s.style.top=(e.clientY-r.top-d/2)+'px';
+    b.appendChild(s); setTimeout(function(){s.remove();},700);
+  },{passive:true});
+})();

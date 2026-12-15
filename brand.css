@@ -44,3 +44,15 @@ html[lang=en] main>section.mod:first-child h1.mast{padding-inline-start:0}
   .lv-veil{transform:none!important}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Soft tactile buttons (video: motion trends 2027): matte, soft shadow, press-in on tap */
+.pill,.btn,.cta{box-shadow:0 1px 2px rgba(61,51,48,.06),0 6px 16px -12px rgba(61,51,48,.35)}
+.pill:active,.btn:active,.cta:active,.door a:active{transform:translateY(0) scale(.98);box-shadow:0 1px 2px rgba(61,51,48,.08)}
+/* Tap ripple (video: click effects), one soft champagne circle */
+.lv-rip{position:relative;overflow:hidden;isolation:isolate}
+.lv-rip-dot{position:absolute;border-radius:50%;pointer-events:none;background:rgba(184,156,128,.35);transform:scale(0);animation:lv-rip .6s var(--lv-ease) forwards;z-index:-1}
+@keyframes lv-rip{to{transform:scale(1);opacity:0}}
+/* Proof of hand: a faint paper grain on the page, real texture, no colour change */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .2 0 0 0 0 .19 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.lv-rip-dot{display:none}}
