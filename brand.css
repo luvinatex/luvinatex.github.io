@@ -35,9 +35,7 @@ html[lang=en] main>section.mod:first-child h1.mast{padding-inline-start:0}
 /* 4. One motion only: a sheer tulle net over the first picture that drifts as you scroll.
    No looping animations anywhere else, so the catalogue and contact details stay still. */
 .lace-hero .ph img.kb{animation:none}
-.lv-veil{position:absolute;inset:-12% 0 auto;height:70%;z-index:1;pointer-events:none;opacity:.32;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='17' viewBox='0 0 14 24'%3E%3Cpath d='M7 0l7 4v8l-7 4-7-4V4zM7 16v8' fill='none' stroke='%23ffffff' stroke-width='.6' stroke-opacity='.85'/%3E%3C/svg%3E");
-  background-size:10px 17px;
+.lv-veil{position:absolute;inset:0 0 auto;height:62%;z-index:1;pointer-events:none;opacity:.32;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);
   will-change:transform}
 @media (prefers-reduced-motion:reduce){
@@ -56,3 +54,73 @@ html[lang=en] main>section.mod:first-child h1.mast{padding-inline-start:0}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;opacity:.035;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .2 0 0 0 0 .19 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){.lv-rip-dot{display:none}}
+
+/* ===== v4: editorial atelier (all the videos of 15 Dec as one brief) =====
+   Barely-there canvas, big quiet type at the reading start, real tulle up front,
+   one scroll story in the first picture, technical "blueprint" labels for facts,
+   tactile buttons and paper grain for a human touch. */
+:root{--bg:#FBF9F6;--ink:#2B2421;--soft:#6B5D55;--line:#E6DCD2;--champ:#B89C80;--champ-d:#8A6C50;--link:#7A5E43;
+  --sh-1:0 1px 2px rgba(43,36,33,.06);--sh-2:0 1px 2px rgba(43,36,33,.05),0 18px 40px -24px rgba(43,36,33,.35);--r:22px}
+body{background:var(--bg);color:var(--ink)}
+
+/* Section heads: editorial, at the reading start, larger and lighter */
+.sec .wrap{max-width:1180px}
+.sec-head{align-items:flex-start;text-align:start;max-width:1180px;margin-inline:auto;gap:14px}
+.sec-head h2{font-size:clamp(40px,6.2vw,84px);font-weight:300;line-height:1.08;letter-spacing:-.025em}
+html[lang=ar] .sec-head h2{font-weight:300;letter-spacing:0;line-height:1.28}
+.sec-head .sub{max-width:46ch;margin-inline:0}
+.sec-head .kicker{font-family:var(--f-en);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--champ-d);display:flex;align-items:center;gap:12px}
+.sec-head .kicker::before{content:"";width:32px;height:1px;background:currentColor;opacity:.7}
+.steps-cta,.k-cta{justify-content:flex-start}
+.steps-alt{text-align:start}
+
+/* First screen: wordmark bigger and lighter; picture opens up as you scroll (set by brand.js) */
+.hero-media{--p:1;height:clamp(420px,72vw,860px);clip-path:inset(0 calc((1 - var(--p))*4vw) round calc((1 - var(--p))*28px));will-change:clip-path}
+.hero-media img.hero-img{transform:scale(calc(1.08 - .08*var(--p)));transform-origin:50% 40%}
+@media(max-width:700px){.hero-media{height:clamp(380px,112vw,620px)}}
+.mod h1.mast,html[lang=ar] .mod h1.mast{font-weight:200;font-size:clamp(60px,13vw,184px)}
+
+/* Blueprint labels: small technical callouts with a thin leader line */
+.lv-bp{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(43,36,33,.45);pointer-events:none}
+html[lang=ar] .lv-bp{font-family:var(--f-ar);letter-spacing:0;text-transform:none;font-size:13px}
+.lv-bp::before{content:"";width:9px;height:9px;border:1px solid currentColor;border-radius:50%;flex:none}
+.lv-bp::after{content:"";width:clamp(24px,5vw,64px);height:1px;background:currentColor;opacity:.8;order:-1}
+.lv-bp.a{bottom:14%;inset-inline-start:6%}.lv-bp.b{bottom:26%;inset-inline-end:8%}.lv-bp.c{bottom:7%;inset-inline-end:22%}
+@media(max-width:700px){.lv-bp.c{display:none}.lv-bp.b{bottom:22%}}
+
+/* Tulle kinds: editorial rows (big picture, quiet text) instead of three cards */
+.kinds,.kinds:has(.kind){grid-template-columns:1fr!important;gap:clamp(44px,7vw,104px)!important;max-width:1180px}
+.kind,.kind.ombre{display:grid!important;grid-template-columns:1.3fr 1fr;align-items:center;column-gap:clamp(24px,5vw,80px);row-gap:20px;background:transparent;box-shadow:none;border-radius:0;text-align:start;overflow:visible;flex-direction:initial}
+.kind:nth-child(even){grid-template-columns:1fr 1.3fr}
+.kind:nth-child(even) .ph{order:2}
+.kind .ph,.kind.ombre .ph{aspect-ratio:5/4;border-radius:var(--r);flex:none;box-shadow:var(--sh-2)}
+.kind .tx,.kind.ombre .tx{align-items:flex-start;padding:0!important;gap:10px}
+.kind b{font-size:clamp(30px,3.8vw,52px);font-weight:300;line-height:1.15;letter-spacing:-.02em}
+html[lang=ar] .kind b{letter-spacing:0;line-height:1.35;font-weight:300}
+.kind .d{font-size:13px!important;line-height:1}
+.kind .d .pt{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin:0 0 8px;margin-inline-end:8px;color:var(--soft);font-size:13px}
+.kind .d .sp{display:none}
+.kind .go{font-size:15px;color:var(--champ-d);margin-top:10px;padding-bottom:3px;border-bottom:1px solid currentColor}
+@media(max-width:760px){
+  .kind,.kind.ombre,.kind:nth-child(even){grid-template-columns:1fr}
+  .kind:nth-child(even) .ph{order:0}
+  .kind .ph,.kind.ombre .ph{aspect-ratio:4/5}
+}
+
+/* Pictures enter with a soft curtain as they scroll in (brand.js adds the classes) */
+.lv-cur{clip-path:inset(14% 0 0 0 round var(--r));transition:clip-path 1.3s var(--lv-ease)}
+.lv-cur img{transform:scale(1.12);transition:transform 1.6s var(--lv-ease)}
+.lv-cur.in{clip-path:inset(0 0 0 0 round var(--r))}
+.lv-cur.in img{transform:none}
+
+/* Lists: a touch more air and lighter headings */
+.why .card h3{font-weight:400}
+.steps .st .n{font-family:var(--f-en);font-size:13px;letter-spacing:.18em;color:var(--champ-d)}
+
+/* One elevation system */
+.lace-grid article,.stk-card{box-shadow:var(--sh-1)}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-media{clip-path:none}.hero-media img.hero-img{transform:none}
+  .lv-cur,.lv-cur.in{clip-path:none}.lv-cur img{transform:none}
+}
