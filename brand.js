@@ -31,6 +31,15 @@
       c.style.transform='translate3d(0,'+(-Math.min(y,900)*.12).toFixed(1)+'px,0)';
       c.style.opacity=(.34-Math.min(y/2400,.22)).toFixed(3);
       if(y<1400)draw(y*.012);}
+    /* Real tulle film over the still: only with motion allowed and a decent connection */
+    var v=m.querySelector('video.hero-film');
+    if(v&&!RM){var cn=navigator.connection||{};
+      if(!(cn.saveData||/(^|-)2g$|3g/.test(cn.effectiveType||''))){
+        v.muted=true;v.src=(window.matchMedia&&matchMedia('(max-width:700px)').matches&&v.dataset.srcM)||v.dataset.src;
+        v.addEventListener('playing',function(){m.classList.add('film-on');},{once:true});
+        var pl=function(){var q=v.play();if(q&&q.catch)q.catch(function(){});};pl();
+        if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting?pl():v.pause();}).observe(m);
+      }}
     if(RM){draw(0);return;}
     window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f);}},{passive:true});
     window.addEventListener('resize',function(){vh=window.innerHeight||800;size();f();});

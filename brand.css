@@ -121,7 +121,14 @@ html[lang=ar] .kind b{letter-spacing:0;line-height:1.35;font-weight:300}
 /* One elevation system */
 .lace-grid article,.stk-card{box-shadow:var(--sh-1)}
 
+/* Hero film: real tulle in a soft breeze fades in over the still once it plays */
+.hero-media video.hero-film{opacity:0;transition:opacity 1.2s ease;transform:scale(calc(1.08 - .08*var(--p)));transform-origin:50% 40%;object-position:50% 50%;pointer-events:none}
+.hero-media.film-on video.hero-film{opacity:1}
+.hero-media.film-on .lv-veil{opacity:0!important;transition:opacity 1s ease}
+@media(max-width:700px){.hero-media img.hero-img,.hero-media video.hero-film{object-position:50% 50%}}
+
 @media (prefers-reduced-motion:reduce){
   .hero-media{clip-path:none}.hero-media img.hero-img{transform:none}
+  .hero-media video.hero-film{display:none}
   .lv-cur,.lv-cur.in{clip-path:none}.lv-cur img{transform:none}
 }
