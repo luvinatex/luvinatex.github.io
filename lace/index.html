@@ -627,10 +627,10 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
   var direct=function(u){var m=String(u).match(/[?&]url=([^&]+)/);return m?'https://'+decodeURIComponent(m[1]):u;};
   var guard=function(el){if(!el)return;var done=0;var swap=function(){if(done)return;done=1;var s=el.getAttribute('src')||'',d=direct(s);if(d&&d!==s)el.src=d;};el.onerror=swap;setTimeout(function(){if(!(el.complete&&el.naturalWidth>0))swap();},6000);};
   var LACE=[
-    {id:'no1',name:'Cordonnet No.1',ar:'كوردونيه No.1',out:false,a:'/lace/cord1-close.webp?v=3',b:'/lace/cord1-far.webp?v=3'},
-    {id:'no2',name:'Cordonnet No.2',ar:'كوردونيه No.2',out:false,a:'/lace/cord2-close.webp?v=3',b:'/lace/cord2-far.webp?v=3'},
-    {id:'no3',name:'Cordonnet No.3',ar:'كوردونيه No.3',out:false,a:'/lace/cord3-close.webp?v=3',b:'/lace/cord3-far.webp?v=3'},
-    {id:'no4',name:'Cordonnet No.4',ar:'كوردونيه No.4',out:false,a:'/lace/cord4-close.webp?v=3',b:'/lace/cord4-far.webp?v=3'},
+    {id:'no1',name:'Cordonnet No.1',ar:'كوردونيه No.1',out:true,a:'/lace/cord1-close.webp?v=3',b:'/lace/cord1-far.webp?v=3'},
+    {id:'no2',name:'Cordonnet No.2',ar:'كوردونيه No.2',out:true,a:'/lace/cord2-close.webp?v=3',b:'/lace/cord2-far.webp?v=3'},
+    {id:'no3',name:'Cordonnet No.3',ar:'كوردونيه No.3',out:true,a:'/lace/cord3-close.webp?v=3',b:'/lace/cord3-far.webp?v=3'},
+    {id:'no4',name:'Cordonnet No.4',ar:'كوردونيه No.4',out:true,a:'/lace/cord4-close.webp?v=3',b:'/lace/cord4-far.webp?v=3'},
     {id:'emb2',name:'Embroidered No.2',ar:'مطرز No.2',out:false,a:'/lace/lace2-close.webp?v=3',b:'/lace/lace2-far.webp?v=3'},
     {id:'emb3',name:'Embroidered No.3',ar:'مطرز No.3',out:false,a:'/lace/lace3-close.webp?v=3',b:'/lace/lace3-far.webp?v=3'},
     {id:'emb4',name:'Embroidered No.4',ar:'مطرز No.4',out:false,a:'/lace/lace4-close.webp?v=3',b:'/lace/lace4-far.webp?v=3'},
@@ -641,17 +641,17 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
   var $=function(id){return document.getElementById(id);};
 
   function renderLace(){
-    var list=LACE.filter(function(l){return !l.out;});
+    var list=LACE.slice().sort(function(a,b){return (a.out?1:0)-(b.out?1:0);});if(!LACE.some(function(l){return !l.out;}))list=[];
     var lim=+($('laceGrid').getAttribute('data-limit')||0);if(lim)list=list.slice(0,lim);
     if(!list.length){$('laceGrid').innerHTML='<p class="fine">'+T('نفدت التصاميم الحالية، والجديد في الطريق. اسأل على واتساب.','The current designs are sold out and new ones are on their way. Ask on WhatsApp.')+'</p>';return;}
     $('laceGrid').innerHTML=list.map(function(l,i){
       var msg=encodeURIComponent(T('أهلاً لوفينا 👋\nعايز أطلب الدانتيل الفرنسي '+l.ar+' (الكوب ٣ م × ١.٥ م).\nالعدد:','Hello LUVINA, I would like to order French Lace '+l.name+' (piece 3 m × 1.5 m).\nQty:'));
-      return '<article class="piece rv in">'+
+      return '<article class="piece rv in'+(l.out?' out':'')+'">'+
         '<div class="ph" role="button" tabindex="0" data-id="'+l.id+'" aria-label="'+T('عرض الصورة من بعيد ومن قريب','View full and close-up')+'"><img src="'+l.b+'" alt="LUVINA French Lace '+l.name+'"'+(i<4?' fetchpriority="'+(i?'auto':'high')+'"':' loading="lazy"')+' decoding="async"><span class="zm">'+T('من بعيد ومن قريب +','Full view &amp; close-up +')+'</span></div>'+
-        '<div class="body"><span class="st">'+T('متاح الآن','Available now')+'</span>'+
+        '<div class="body"><span class="st">'+(l.out?T('نفدت الكمية','Sold out'):T('متاح الآن','Available now'))+'</span>'+
         '<span class="name">'+l.name+'</span>'+
         '<span class="p">'+T('الكوب ٣ م × ١.٥ م','3 m × 1.5 m per piece')+'</span>'+
-        '<div class="act"><a class="pill sm" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">'+T('اطلب ده على واتساب','Order this on WhatsApp')+'</a></div>'+
+        (l.out?'':'<div class="act"><a class="pill sm" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">'+T('اطلب ده على واتساب','Order this on WhatsApp')+'</a></div>')+
       '</div></article>';
     }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('.piece .ph'),function(ph){
