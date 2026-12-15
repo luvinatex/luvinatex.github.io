@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Amiri:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f7f2ec;--bg2:#efe6db;--card:#fffdfa;--ink:#2b211d;--soft:#6f625a;--line:#e8ddd0;
-  --gold:#b38b55;--gold2:#d9bb8a;--wine:#7a2e36;--wine2:#9b4a52;--nude:#e9d3c3;--ok:#6f8f69;
+  --gold:#b38b55;--gold2:#d9bb8a;--wine:#6E5440;--wine2:#8A6C50;--nude:#e9d3c3;--ok:#6f8f69;
   --sh:0 1px 2px rgba(60,40,30,.05),0 8px 24px -12px rgba(60,40,30,.18);
-  --serif:"Amiri",Georgia,serif;--sans:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --serif:"Alexandria",system-ui,sans-serif;--sans:"Alexandria","IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans)}
@@ -64,7 +64,7 @@ main{flex:1;overflow:auto;padding:6px 18px 18px;scroll-behavior:smooth}
 
 /* ---------- home / chat ---------- */
 .tip{position:relative;border-radius:20px;padding:20px 20px 18px;margin:6px 0 16px;color:#fbf5ee;overflow:hidden;
-  background:linear-gradient(135deg,#2b211d 0%,#4b2a2e 60%,#7a2e36 100%);box-shadow:var(--sh);animation:up .5s ease}
+  background:linear-gradient(135deg,#2b211d 0%,#4b2a2e 60%,#6E5440 100%);box-shadow:var(--sh);animation:up .5s ease}
 .tip:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1px,transparent 1.5px) 0 0/10px 10px;pointer-events:none}
 .tip .k{font-size:11px;letter-spacing:.2em;color:var(--gold2)}
 .tip .h{font-family:var(--serif);font-size:22px;margin:6px 0 6px}
@@ -144,6 +144,8 @@ main{flex:1;overflow:auto;padding:6px 18px 18px;scroll-behavior:smooth}
 a.chip{text-decoration:none;color:inherit;display:inline-block}
 </style>
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="/brand.css">
+<script src="/brand.js" defer></script>
 </head>
 <body>
 <header class="gn-mini"><a href="/" class="logo">LUVINA</a><a href="/" class="back">الموقع ←</a></header>
