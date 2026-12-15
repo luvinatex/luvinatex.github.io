@@ -89,14 +89,17 @@ html[lang=ar] .lv-bp{font-family:var(--f-ar);letter-spacing:0;text-transform:non
 .lv-bp.a{bottom:14%;inset-inline-start:6%}.lv-bp.b{bottom:26%;inset-inline-end:8%}.lv-bp.c{bottom:7%;inset-inline-end:22%}
 @media(max-width:700px){.lv-bp.c{display:none}.lv-bp.b{bottom:22%}}
 
-/* Tulle kinds: editorial rows (big picture, quiet text) instead of three cards */
-.kinds,.kinds:has(.kind){grid-template-columns:1fr!important;gap:clamp(44px,7vw,104px)!important;max-width:1180px}
-.kind,.kind.ombre{display:grid!important;grid-template-columns:1.3fr 1fr;align-items:center;column-gap:clamp(24px,5vw,80px);row-gap:20px;background:transparent;box-shadow:none;border-radius:0;text-align:start;overflow:visible;flex-direction:initial}
-.kind:nth-child(even){grid-template-columns:1fr 1.3fr}
+/* Tulle kinds: editorial rows; the whole dress always shows and each row fits the screen */
+.kinds,.kinds:has(.kind){grid-template-columns:1fr!important;gap:clamp(36px,5vw,72px)!important;max-width:980px}
+.kind,.kind.ombre{display:grid!important;grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(28px,6vw,96px);row-gap:20px;background:transparent;box-shadow:none;border-radius:0;text-align:start;overflow:visible;flex-direction:initial}
+.kind:nth-child(even){grid-template-columns:1fr auto}
 .kind:nth-child(even) .ph{order:2}
-.kind .ph,.kind.ombre .ph{aspect-ratio:5/4;border-radius:var(--r);flex:none;box-shadow:var(--sh-2)}
+.kind .ph,.kind.ombre .ph{width:min(50svh,440px);aspect-ratio:4/5;border-radius:var(--r);flex:none;box-shadow:var(--sh-2);background:#E6D8CF}
+.kind.ombre .ph{aspect-ratio:3/4;background:#9D807C}
+.kind .ph img,.kind.ombre .ph img{object-fit:contain;object-position:50% 50%}
+.kind:hover .ph img{transform:none}
 .kind .tx,.kind.ombre .tx{align-items:flex-start;padding:0!important;gap:10px}
-.kind b{font-size:clamp(30px,3.8vw,52px);font-weight:300;line-height:1.15;letter-spacing:-.02em}
+.kind b{font-size:clamp(28px,3.2vw,44px);font-weight:300;line-height:1.15;letter-spacing:-.02em}
 html[lang=ar] .kind b{letter-spacing:0;line-height:1.35;font-weight:300}
 .kind .d{font-size:13px!important;line-height:1}
 .kind .d .pt{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin:0 0 8px;margin-inline-end:8px;color:var(--soft);font-size:13px}
@@ -105,7 +108,8 @@ html[lang=ar] .kind b{letter-spacing:0;line-height:1.35;font-weight:300}
 @media(max-width:760px){
   .kind,.kind.ombre,.kind:nth-child(even){grid-template-columns:1fr}
   .kind:nth-child(even) .ph{order:0}
-  .kind .ph,.kind.ombre .ph{aspect-ratio:4/5}
+  .kind .ph,.kind.ombre .ph{width:min(100%,62svh);margin-inline:auto}
+  .kind .tx,.kind.ombre .tx{align-items:center;text-align:center}
 }
 
 /* Pictures enter with a soft curtain as they scroll in (brand.js adds the classes) */
