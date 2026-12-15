@@ -265,7 +265,7 @@ const fmt=n=>n.toLocaleString("en-US");
 function calc(q){const n=norm(q);
   const m=n.match(/(\d+)\s*(توب|اتواب|تواب|رول|رولات|كوب|كوبات|roll)/)||n.match(/(?:عايز|طالب|هياخد|ياخد|اخد|جاب|جايب|يجيب)\s*(\d+)/);
   if(!m)return null;const qty=+m[1];if(!qty||qty>100000)return null;
-  if(/كوب|فرنش|ليس|دانتيل|كوردونيه|مطرز/.test(n)){const t=qty*PRICES.lace;return `<span class="ttl">حساب الدانتيل الفرنسي</span><table class="calc"><tr><td>${qty} كوب × ${fmt(PRICES.lace)} (كوردونيه)</td><td>${fmt(t)} ج</td></tr><tr class="tot"><td>الإجمالي</td><td>${fmt(t)} ج</td></tr></table>⚠️ الفرنش ليس مش داخل في خصم الشركاء.\nالمطرز سعره حسب التصميم: 2,750 · 3,000 · 3,000 · 3,700، والأوف وايت المطرز 3,300 للكوب.`}
+  if(/كوب|فرنش|ليس|دانتيل|كوردونيه|مطرز/.test(n)){const EMB=[["مطرز No.2",3000],["مطرز No.3",3000],["مطرز No.4",3700],["مطرز أوف وايت (Ivory)",3300]];return `<span class="ttl">حساب الدانتيل الفرنسي (المطرز)</span><table class="calc">${EMB.map(e=>`<tr><td>${qty} كوب × ${fmt(e[1])} (${e[0]})</td><td>${fmt(qty*e[1])} ج</td></tr>`).join("")}</table>⚠️ الكوردونيه SOLD OUT (نفدت الكمية)، مش متاح للبيع.\n⚠️ الفرنش ليس مش داخل في خصم الشركاء.`}
   const str=/استرتش|ستريتش|ستراتش|stretch/.test(n);
   const wide=!str&&/(\b3\s*م|\b3 متر|تلاته متر|تلات متر|عرض 3|300)/.test(n);
   const price=str?PRICES.str:wide?PRICES.w3:PRICES.w160,tiers=str?STR_TIERS:TIERS,lbl=str?"استرتش · عرض ١٥٠ سم":wide?"عرض ٣ متر":"عرض ١٦٠ سم";
