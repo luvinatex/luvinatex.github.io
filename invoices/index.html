@@ -106,6 +106,30 @@ table.t tr.click:hover td{background:#fcfaf7}
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#f8f5f1;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif">
+  <form id="gateF" style="background:#fff;border:1px solid #ebe4dc;border-radius:16px;padding:32px 28px;width:min(340px,90vw);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.06)">
+    <div style="font-family:'Amiri',serif;font-weight:700;font-size:28px;letter-spacing:4px;color:#7f6149">LUVINA</div>
+    <div style="color:#8b8079;font-size:13px;margin:6px 0 20px">برنامج الفواتير — للفريق فقط</div>
+    <input id="gateP" type="password" placeholder="كلمة السر" autocomplete="current-password" style="width:100%;padding:12px 14px;border:1px solid #ebe4dc;border-radius:12px;font:inherit;text-align:center">
+    <div id="gateE" style="color:#b5623f;font-size:13px;min-height:20px;margin-top:8px"></div>
+    <button style="width:100%;padding:12px;border:0;border-radius:12px;background:#a07e62;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:4px">دخول</button>
+  </form>
+</div>
+<script>
+(function(){
+  var H='ce9ec3a1ba6ddb511394396c82c6e4ea0f15db41e9107e1d7e41ae0687d2576f', K='luvina_inv_gate';
+  var g=document.getElementById('gate');
+  try{ if(localStorage.getItem(K)===H){ g.remove(); return; } }catch(e){}
+  document.documentElement.style.overflow='hidden';
+  async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+  document.getElementById('gateF').addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var v=document.getElementById('gateP').value;
+    if(await sha(v)===H){ try{localStorage.setItem(K,H)}catch(e){} document.documentElement.style.overflow=''; g.remove(); }
+    else { document.getElementById('gateE').textContent='كلمة السر غلط'; }
+  });
+})();
+</script>
 <header class="top"><div class="topin">
   <div class="brand">LUVINA<small>برنامج الفواتير</small></div>
   <nav id="nav"></nav>
