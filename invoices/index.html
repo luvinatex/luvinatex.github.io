@@ -117,7 +117,8 @@ table.t tr.click:hover td{background:#fcfaf7}
 </div>
 <script>
 (function(){
-  var H='ce9ec3a1ba6ddb511394396c82c6e4ea0f15db41e9107e1d7e41ae0687d2576f', K='luvina_inv_gate';
+  var HS=["b3a1ffcee2933a8ce42499f431072604f2670152da2c1472dac201af30fe705d", "660a2a886035afb34d4d4c6713eb6a503a39452a453ed8ce8ef7e7caf04b1496", "2582e4cb913d48c96305d2cf86a3f734ff847d72bb06ca4de075d7e2f4d86fa8", "b248a96ae49015d8c086dde12bcf34498de876f20f1cc76242fdbd0ae74c37c7"], H=HS[0], K='luvina_inv_gate';
+  function norm(t){return String(t).replace(/\s+/g,'').toLowerCase().replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))})}
   var g=document.getElementById('gate');
   try{ if(localStorage.getItem(K)===H){ g.remove(); return; } }catch(e){}
   document.documentElement.style.overflow='hidden';
@@ -125,7 +126,7 @@ table.t tr.click:hover td{background:#fcfaf7}
   document.getElementById('gateF').addEventListener('submit',async function(ev){
     ev.preventDefault();
     var v=document.getElementById('gateP').value;
-    if(await sha(v)===H){ try{localStorage.setItem(K,H)}catch(e){} document.documentElement.style.overflow=''; g.remove(); }
+    if(HS.indexOf(await sha(norm(v)))>-1){ try{localStorage.setItem(K,H)}catch(e){} document.documentElement.style.overflow=''; g.remove(); }
     else { document.getElementById('gateE').textContent='كلمة السر غلط'; }
   });
 })();
