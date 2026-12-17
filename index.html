@@ -602,6 +602,87 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
 <link rel="stylesheet" href="/contact-bar.css?v=2">
 <script src="/contact-bar.js?v=2" defer></script>
 <link rel="stylesheet" href="/brand.css?v=9">
+<style id="lv-lower">
+/* ===== v10 (17 Dec): calm lower half of the home page, from "Why LUVINA" to the footer =====
+   One heading size, one text size, tight even spacing, and on wide screens the heading sits
+   in a side column next to its content so nothing floats in empty space. */
+#maison,#partners,#how,#faq,#contact{padding-block:clamp(56px,7vw,96px)}
+#maison{background:var(--alt)}#partners{background:var(--bg)}#how{background:var(--alt)}#faq{background:var(--bg)}#contact{background:var(--alt)}
+#maison .sec-head,#partners .sec-head,#how .sec-head,#faq .sec-head,#contact .sec-head{gap:10px;margin-bottom:28px}
+#maison .sec-head h2,#partners .sec-head h2,#how .sec-head h2,#faq .sec-head h2,#contact .sec-head h2{font-size:clamp(30px,3.4vw,44px);line-height:1.25;font-weight:300}
+#partners .sec-head .sub{font-size:16px;line-height:1.7;max-width:40ch}
+@media(min-width:900px){
+  #maison .wrap,#partners .wrap,#how .wrap,#faq .wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:start}
+  #maison .sec-head,#partners .sec-head,#how .sec-head,#faq .sec-head{grid-column:1;grid-row:1/span 4;margin:0;max-width:none;position:sticky;top:84px}
+  #maison .wrap>:not(.sec-head),#partners .wrap>:not(.sec-head),#how .wrap>:not(.sec-head),#faq .wrap>:not(.sec-head){grid-column:2}
+}
+/* lists with thin lines, same size everywhere */
+#maison .why,#partners .why{gap:0 40px}
+#maison .why .card,#partners .why .card{padding:18px 0;gap:4px}
+#maison .why .card h3,#partners .why .card h3,#how .steps h3{font-size:18px;line-height:1.4;font-weight:500;margin:0}
+html[lang=ar] #maison .why .card h3,html[lang=ar] #partners .why .card h3,html[lang=ar] #how .steps h3{font-weight:500}
+#maison .why .card p,#partners .why .card p,#how .steps p{font-size:15px;line-height:1.6;color:var(--soft)}
+#maison .why .card .more{font-size:15px;color:var(--ink)}
+#partners .why{grid-template-columns:repeat(3,minmax(0,1fr))}
+#partners .k-cta{margin-top:24px!important}
+/* steps: three side by side on wide screens */
+#how .steps{max-width:none;margin:0}
+#how .steps .st{padding:18px 0;column-gap:14px}
+#how .steps .n{font-size:12px}
+@media(min-width:900px){
+  #how .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+  #how .steps .st{display:flex!important;flex-direction:column;gap:6px}
+  #how .steps .st .n{padding-top:0}
+}
+#how .steps-cta{margin-top:24px}
+#how .steps-alt{margin-top:12px}
+/* FAQ: clean lines instead of floating boxes */
+#faq .faq{max-width:none;margin:0;gap:0}
+#faq .faq details{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0}
+#faq .faq details:first-child{border-top:1px solid var(--line)}
+#faq .faq summary{min-height:58px;font-size:16px;font-weight:500}
+html[lang=ar] #faq .faq summary{font-weight:400}
+#faq .faq details p{font-size:15px;padding-bottom:16px}
+/* contact: three even cards, then the stockists */
+#contact .info{gap:14px}
+#contact .info .blk{background:#fff;border-radius:18px;padding:24px;gap:6px}
+#contact .info .k{font-size:13px;font-weight:500}
+#contact .info .val{font-size:20px;font-weight:500;line-height:1.35}
+html[lang=ar] #contact .info .val{font-weight:400}
+#contact .info p{font-size:14px;line-height:1.6}
+#contact .info .links{gap:6px 16px;margin-top:auto;padding-top:6px}
+#contact .lnk{font-size:14px}
+#contact .info .stk{background:#fff;border:0;padding:clamp(22px,3vw,32px);gap:20px}
+#contact .info .stk .val{font-size:clamp(22px,2.4vw,28px)}
+#contact .stk-grid{gap:12px}
+#contact .stk-card{background:var(--bg);border-radius:16px;padding:20px;gap:6px}
+#contact .stk-card.feat{padding:20px}
+#contact .stk-area,html[lang=ar] #contact .stk-area{font-size:19px;font-weight:500}
+#contact .stk-bigs{gap:8px;margin-top:6px}
+#contact .stk-big{min-height:0;padding:14px 10px;border-radius:12px;background:var(--alt);border:0;gap:2px}
+#contact .stk-big-n,html[lang=ar] #contact .stk-big-n{font-size:17px;font-weight:500}
+#contact .stk-big-t{font-size:11.5px;font-weight:400;color:var(--soft);letter-spacing:0}
+#contact .stk-shops li{background:var(--alt);border:0;font-size:13px;padding:6px 12px}
+#contact .stk-more{margin-top:6px;font-size:12px}
+#contact .stk-maps{padding-top:6px}
+#contact .stk-map{font-size:13px}
+#contact .stk-foot{font-size:14px;color:var(--soft)}
+/* footer: tidy columns, small print under them, room for the floating button */
+footer{background:var(--bg);border-top:1px solid var(--line);font-size:13px;padding-block:40px calc(104px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-direction:column;max-width:1180px}
+footer .cols{order:1;padding-block:0 28px;gap:28px 24px}
+footer .cols b{font-size:13px;margin-bottom:10px}
+footer .cols a{padding:4px 0}
+footer .notes{order:2;border-bottom:1px solid var(--line);border-top:1px solid var(--line);padding:16px 0;font-size:12px;gap:4px}
+footer .legal{order:3}
+@media(max-width:899px){
+  #maison .sec-head,#partners .sec-head,#how .sec-head,#faq .sec-head,#contact .sec-head{margin-bottom:20px}
+  #partners .why{grid-template-columns:1fr}
+  #maison .why{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  #contact .info .blk{padding:20px}
+}
+@media(max-width:640px){#contact .info .stk{padding:20px 14px}#contact .stk-card,#contact .stk-card.feat{padding:16px}#contact .stk-bigs{grid-template-columns:repeat(3,minmax(0,1fr))}#contact .stk-big{padding:12px 6px}#contact .stk-big-n,html[lang=ar] #contact .stk-big-n{font-size:14px}#contact .stk-big-t{font-size:10.5px}}
+</style>
 <script src="/brand.js?v=9" defer></script>
 </head>
 <body class="no-js">
@@ -707,6 +788,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
 <section class="sec alt" id="maison">
   <div class="wrap">
     <div class="sec-head rv">
+      <div class="kicker">Why LUVINA</div>
       <h2><span class="ar">ليه لوفينا.</span><span class="en">Why LUVINA.</span></h2>
     </div>
     <div class="why">
@@ -723,6 +805,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
 <section class="sec alt" id="partners">
   <div class="wrap">
     <div class="sec-head rv">
+      <div class="kicker">Partners</div>
       <h2><span class="ar">كن جزءاً من لوفينا.</span><span class="en">Be part of LUVINA.</span></h2>
       <p class="sub"><span class="ar">لوفينا ليست مجرد مورّد. نعمل مع نخبة من التجار والأتيليهات ودور الأزياء كشركاء، بخامة حصرية وأولوية في التوريد وشروط خاصة.</span><span class="en">LUVINA is more than a supplier. We work with a select circle of traders, ateliers and fashion houses as partners, with an exclusive fabric, supply priority and special terms.</span></p>
     </div>
@@ -738,6 +821,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
 <section class="sec" id="how">
   <div class="wrap">
     <div class="sec-head rv">
+      <div class="kicker">How to order</div>
       <h2><span class="ar">اطلب في ثلاث خطوات.</span><span class="en">Order in three steps.</span></h2>
     </div>
     <div class="steps rv">
@@ -753,6 +837,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
 <section class="sec alt" id="faq">
   <div class="wrap">
     <div class="sec-head rv">
+      <div class="kicker">Questions</div>
       <h2><span class="ar">أسئلة شائعة.</span><span class="en">FAQ.</span></h2>
     </div>
     <div class="faq rv">
@@ -769,6 +854,7 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
 <section class="sec alt" id="contact">
   <div class="wrap">
     <div class="sec-head rv">
+      <div class="kicker">Contact</div>
       <h2><span class="ar">تواصل معنا.</span><span class="en">Get in touch.</span></h2>
     </div>
     <div class="info">
@@ -839,9 +925,9 @@ section.sec:not(.alt) .steps .st{background:var(--alt)}
     </div>
     <div class="cols">
       <div><b><span class="ar">تسوّق</span><span class="en">Shop</span></b><a href="#tulle"><span class="ar">التل السويسري</span><span class="en">Swiss Tulle</span></a><a href="#lace"><span class="ar">الدانتيل الفرنسي</span><span class="en">French Lace</span></a><a href="colors.html"><span class="ar">الألوان المئة</span><span class="en">The 100 Colours</span></a><a href="ombre/"><span class="ar">تل ديجراديه</span><span class="en">Ombré Tulle</span></a></div>
-      <div><b><span class="ar">للأعمال</span><span class="en">For Business</span></b><a href="order.html"><span class="ar">طلب بالتفصيل</span><span class="en">Detailed order</span></a><a href="lace/"><span class="ar">تصميمات الدانتيل الفرنسي</span><span class="en">French lace designs</span></a><a href="about/"><span class="ar">عن لوفينا</span><span class="en">About LUVINA</span></a><a href="faq/"><span class="ar">أسئلة شائعة</span><span class="en">FAQ</span></a><a href="specs/"><span class="ar">مواصفات الخامات</span><span class="en">Fabric specifications</span></a><a href="best-tulle-fabric/"><span class="ar">أفضل نوع تل</span><span class="en">Choosing the best tulle</span></a><a href="wholesale-tulle/"><span class="ar">تل بالجملة في مصر</span><span class="en">Wholesale tulle in Egypt</span></a><a href="swiss-tulle-ateliers/"><span class="ar">تل سويسري للأتيليهات</span><span class="en">Swiss tulle for ateliers</span></a><a href="corsage-tulle/"><span class="ar">تل كورساجات</span><span class="en">Corsage tulle</span></a><a href="stretch-tulle/"><span class="ar">تل ستريتش</span><span class="en">Stretch tulle</span></a><a href="nylon-tulle/"><span class="ar">تل نايلون</span><span class="en">Nylon tulle</span></a><a href="strong-tulle/"><span class="ar">تل بيستحمل</span><span class="en">Durable tulle</span></a></div>
-      <div><b><span class="ar">عن لوفينا</span><span class="en">About LUVINA</span></b><a href="#maison"><span class="ar">ليه لوفينا</span><span class="en">Why LUVINA</span></a><a href="https://instagram.com/luvinatex" target="_blank" rel="noopener">Instagram</a><a href="team/"><span class="ar">فريق لوفينا</span><span class="en">LUVINA Team</span></a></div>
-      <div><b><span class="ar">تواصل</span><span class="en">Contact</span></b><a href="https://wa.me/201270455444" target="_blank" rel="noopener">WhatsApp</a><a href="#contact"><span class="ar">المقر والتوصيل</span><span class="en">Showroom &amp; Delivery</span></a><a href="order.html#intl"><span class="ar">الشحن الدولي</span><span class="en">International Shipping</span></a></div>
+      <div><b><span class="ar">للأعمال</span><span class="en">For Business</span></b><a href="order.html"><span class="ar">طلب بالتفصيل</span><span class="en">Detailed order</span></a><a href="lace/"><span class="ar">تصميمات الدانتيل الفرنسي</span><span class="en">French lace designs</span></a><a href="specs/"><span class="ar">مواصفات الخامات</span><span class="en">Fabric specifications</span></a><a href="faq/"><span class="ar">أسئلة شائعة</span><span class="en">FAQ</span></a></div>
+      <div><b><span class="ar">دليل التل</span><span class="en">Tulle Guide</span></b><a href="best-tulle-fabric/"><span class="ar">أفضل نوع تل</span><span class="en">Choosing the best tulle</span></a><a href="wholesale-tulle/"><span class="ar">تل بالجملة في مصر</span><span class="en">Wholesale tulle in Egypt</span></a><a href="swiss-tulle-ateliers/"><span class="ar">تل سويسري للأتيليهات</span><span class="en">Swiss tulle for ateliers</span></a><a href="corsage-tulle/"><span class="ar">تل كورساجات</span><span class="en">Corsage tulle</span></a><a href="stretch-tulle/"><span class="ar">تل ستريتش</span><span class="en">Stretch tulle</span></a><a href="nylon-tulle/"><span class="ar">تل نايلون</span><span class="en">Nylon tulle</span></a><a href="strong-tulle/"><span class="ar">تل بيستحمل</span><span class="en">Durable tulle</span></a></div>
+      <div><b><span class="ar">عن لوفينا وتواصل</span><span class="en">About &amp; Contact</span></b><a href="#maison"><span class="ar">ليه لوفينا</span><span class="en">Why LUVINA</span></a><a href="about/"><span class="ar">عن لوفينا</span><span class="en">About LUVINA</span></a><a href="team/"><span class="ar">فريق لوفينا</span><span class="en">LUVINA Team</span></a><a href="https://instagram.com/luvinatex" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/201270455444" target="_blank" rel="noopener">WhatsApp</a><a href="#contact"><span class="ar">المقر والتوصيل</span><span class="en">Showroom &amp; Delivery</span></a><a href="order.html#intl"><span class="ar">الشحن الدولي</span><span class="en">International Shipping</span></a></div>
     </div>
     <div class="legal">
       <span>© 2026 <img class="mk" src="/logo/luvina-wordmark-black.svg" alt="LUVINA" width="50" height="11"> · <span class="ar">التل السويسري · الدانتيل الفرنسي</span><span class="en">Swiss Tulle · French Lace</span></span>
