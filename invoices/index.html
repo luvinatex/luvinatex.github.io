@@ -178,7 +178,8 @@ function arDate(s){if(!s)return'';const[y,m,d]=s.split('-');return `${+d}/${+m}/
 function colorMap(){const m={};(S().colors||'').split('\n').forEach(l=>{const[k,...r]=l.split('=');if(k&&r.length)m[k.trim()]=r.join('=').trim()});return m}
 function tierPct(tiers,q){let p=0;(tiers||[]).forEach(t=>{if(q>=n(t.min))p=Math.max(p,n(t.pct))});return p}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
-function active(){return Object.values(DB.invoices).filter(i=>!i.deleted)}
+function seen(x){return !!x&&(!x.priv||!!(DEV&&DEV.letter===x.priv))} // priv:'A' = يظهر على جهاز A بس
+function active(){return Object.values(DB.invoices).filter(i=>!i.deleted&&seen(i))}
 function paidOf(i){return (i.payments||[]).reduce((a,p)=>a+n(p.amount),0)}
 function remOf(i){return n(i.total)-paidOf(i)}
 function itemWidth(it){return it.width||((it.name||'').includes('3 متر')?'3m':'160')}
@@ -187,7 +188,7 @@ function tulleName(w,c){const nm=colorMap()[c];return `تل كورساج عرض 
 function lineOf(i){if(i.line)return i.line;const k=new Set((i.items||[]).map(x=>x.kind));if(k.size===1){const v=[...k][0];if(LINES[v])return v}if(k.has('tulle'))return'tulle';return'other'}
 function custOfInv(i){
   if(i.custId&&DB.customers[i.custId])return DB.customers[i.custId];
-  const cs=Object.values(DB.customers).filter(c=>!c.deleted);
+  const cs=Object.values(DB.customers).filter(c=>!c.deleted&&seen(c));
   return (i.phone&&cs.find(c=>c.phone&&c.phone===i.phone))||cs.find(c=>c.name===i.customer)||null}
 function invsOf(c){return active().filter(i=>{const x=custOfInv(i);return x&&x.id===c.id}).sort(byDate)}
 function byDate(a,b){return (a.date||'').localeCompare(b.date||'')||(a.createdAt||'').localeCompare(b.createdAt||'')}
@@ -229,7 +230,7 @@ function vHome(el){
   const allRem=A.reduce((a,i)=>a+remOf(i),0);
   const reps={};A.forEach(i=>{const r=i.rep||'';if(!r)return;const o=reps[r]=reps[r]||{mc:0,ac:0,mt:0,mp:0,at:0,ap:0};
     o.ac++;o.at+=n(i.total);o.ap+=paidOf(i);if((i.date||'').startsWith(m)){o.mc++;o.mt+=n(i.total);o.mp+=paidOf(i)}});
-  const debt=Object.values(DB.customers).map(c=>{const iv=invsOf(c);return{c,r:iv.reduce((a,i)=>a+remOf(i),0)}}).filter(x=>x.r>0).sort((a,b)=>b.r-a.r).slice(0,8);
+  const debt=Object.values(DB.customers).filter(seen).map(c=>{const iv=invsOf(c);return{c,r:iv.reduce((a,i)=>a+remOf(i),0)}}).filter(x=>x.r>0).sort((a,b)=>b.r-a.r).slice(0,8);
   const mName=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
   el.innerHTML=`<h1>أهلاً${DEV?' يا '+esc(DEV.name):''}</h1><p class="sub">${mName}</p>
   <div class="grid g4">
@@ -275,7 +276,7 @@ function formInv(){const inv={items:F.items.map(it=>{const x=Object.assign({},it
 function vNew(el){
   if(!F)F=blankForm({items:[newItem('tulle')]});
   const s=S(),reps=s.reps,cm=colorMap();
-  const custList=Object.values(DB.customers).filter(c=>!c.deleted).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  const custList=Object.values(DB.customers).filter(c=>!c.deleted&&seen(c)).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
   el.innerHTML=`<h1>${F.id?'تعديل فاتورة '+esc(DB.invoices[F.id].no):'فاتورة جديدة'}</h1><p class="sub">${F.id?'':'اختار نوع العميل وابدأ'}</p>
   <div class="card">
     <div class="row" style="margin-bottom:16px"><div class="seg">
@@ -326,7 +327,7 @@ function vNew(el){
    </div>
   </div>`;
   refreshTotals()}
-function onCustName(v){F.customer=v;const c=Object.values(DB.customers).find(c=>!c.deleted&&c.name===v);
+function onCustName(v){F.customer=v;const c=Object.values(DB.customers).find(c=>!c.deleted&&seen(c)&&c.name===v);
   if(c){F.custId=c.id;F.phone=c.phone||'';F.address=c.address||'';F.ctype=c.type||F.ctype;vNew(view);const e=document.getElementById('fName');e.focus();e.setSelectionRange(v.length,v.length)}
   else if(F.custId){F.custId=null}}
 function setKind(ix,k){F.items[ix]=newItem(k);vNew(view)}
@@ -344,7 +345,7 @@ function saveForm(print){
   if(isPayOnly&&F.ctype!=='trader')return toast('ضيف صنف واحد على الأقل');
   if(isPayOnly&&F.id==null&&!(n(F.payNow)>0))return toast('مفيش أصناف ولا دفعة');
   // customer upsert
-  let c=F.custId?DB.customers[F.custId]:Object.values(DB.customers).find(x=>!x.deleted&&((F.phone&&x.phone===F.phone)||x.name===F.customer.trim()));
+  let c=F.custId?DB.customers[F.custId]:Object.values(DB.customers).find(x=>!x.deleted&&seen(x)&&((F.phone&&x.phone===F.phone)||x.name===F.customer.trim()));
   if(!c){c={id:uid(),name:F.customer.trim(),phone:F.phone.trim(),address:F.address.trim(),type:F.ctype}}
   else{c=Object.assign({},c,{name:F.customer.trim(),phone:F.phone.trim()||c.phone,address:F.address.trim()||c.address,type:F.ctype==='trader'?'trader':c.type})}
   put('customers',c);
@@ -358,6 +359,7 @@ function saveForm(print){
   if(!old&&n(F.payNow)>0)inv.payments=[{id:uid(),date:F.date,amount:n(F.payNow),method:F.payMethod,by:DEV?DEV.name:''}];
   inv.method=(inv.payments[0]&&inv.payments[0].method)||F.payMethod;
   if(isPayOnly&&!inv.opening){inv.note=inv.note||'دفعة'}
+  if(c.priv)inv.priv=c.priv;
   calc(inv,c);put('invoices',inv);F=null;toast('اتحفظت ✓');go('inv',inv.id);if(print==='pdf')pdfInvoice(inv.id);else if(print)printInvoice(inv.id)}
 
 /* ================= invoices list ================= */
@@ -377,7 +379,7 @@ function listBody(){const q=LQ.trim();
 /* ================= single invoice ================= */
 function itemsSummary(i){if(!(i.items||[]).length)return i.opening?(i.note||'رصيد سابق'):(i.note||'دفعة');
   return i.items.map(it=>`${it.name||LINES[it.kind]} × ${it.qty}`).join('، ')}
-function vInv(el){const i=DB.invoices[ARG];if(!i){go('list');return}
+function vInv(el){const i=DB.invoices[ARG];if(!i||!seen(i)){go('list');return}
   const c=custOfInv(i),r=remOf(i);
   el.innerHTML=`<div class="row"><div><h1>${esc(i.customer)}</h1><p class="sub">${esc(i.no)} · ${arDate(i.date)} · ${i.ctype==='trader'?'تاجر — حساب '+LINES[lineOf(i)]:'عميل'} ${i.deleted?'· <b style="color:var(--warn)">في سلة المحذوفات</b>':''}</p></div>
    <div class="row right">${c?`<button class="btn" onclick="go('cust','${c.id}')">صفحة العميل</button>`:''}<button class="btn" onclick="editInvoice('${i.id}')">تعديل</button><button class="btn" onclick="printInvoice('${i.id}')">طباعة</button><button class="btn p" onclick="pdfInvoice('${i.id}')">تحميل PDF</button></div></div>
@@ -424,7 +426,7 @@ function vCustomers(el){
   <div class="seg">${[['','الكل'],['retail','عملاء'],['trader','تجار']].map(([k,t])=>`<button class="${CT===k?'on':''}" onclick="CT='${k}';vCustomers(view)">${t}</button>`).join('')}</div>
   <button class="btn right" onclick="custModal()">+ عميل</button></div><div class="card" id="cb"></div>`;custBody()}
 function custBody(){const q=CQ.trim();
-  const cs=Object.values(DB.customers).filter(c=>!c.deleted&&(!CT||(c.type||'retail')===CT)&&(!q||[c.name,c.phone].some(x=>(x||'').includes(q))))
+  const cs=Object.values(DB.customers).filter(c=>!c.deleted&&seen(c)&&(!CT||(c.type||'retail')===CT)&&(!q||[c.name,c.phone].some(x=>(x||'').includes(q))))
    .map(c=>({c,iv:invsOf(c)})).sort((a,b)=>((b.iv.at(-1)||{}).date||'').localeCompare((a.iv.at(-1)||{}).date||''));
   document.getElementById('cb').innerHTML=cs.length?`<table class="t"><tr><th>العميل</th><th>الموبايل</th><th>الفواتير</th><th>إجمالي</th><th>عليه</th></tr>
   ${cs.map(({c,iv})=>{const r=iv.reduce((a,i)=>a+remOf(i),0);return `<tr class="click" onclick="go('cust','${c.id}')"><td><b>${esc(c.name)}</b> ${c.type==='trader'?'<span class="tag">تاجر</span>':''}</td><td class="num">${esc(c.phone||'')}</td>
@@ -443,7 +445,7 @@ function stmtLines(c){ // returns [{line, rows, debit, credit}]
 function contractInfo(c){if(c.type!=='trader'||!n(c.contractRolls))return null;
   const took=invsOf(c).filter(i=>lineOf(i)==='tulle').reduce((a,i)=>a+(i.items||[]).filter(x=>x.kind==='tulle').reduce((s,x)=>s+n(x.qty),0),0);
   return{rolls:n(c.contractRolls),disc:n(c.contractDisc),took,left:n(c.contractRolls)-took}}
-function vCust(el){const c=DB.customers[ARG];if(!c){go('customers');return}
+function vCust(el){const c=DB.customers[ARG];if(!c||!seen(c)){go('customers');return}
   const L=stmtLines(c),tot=L.reduce((a,x)=>a+x.debit-x.credit,0),ci=contractInfo(c);
   el.innerHTML=`<div class="row"><div><h1>${esc(c.name)}</h1><p class="sub">${c.type==='trader'?'تاجر':'عميل'} · <span class="num">${esc(c.phone||'')}</span> · ${esc(c.address||'')}</p></div>
    <div class="row right"><button class="btn" onclick="custModal('${c.id}')">تعديل البيانات</button><button class="btn" onclick="printStatement('${c.id}')">طباعة كشف الحساب</button><button class="btn p" onclick="pdfStatement('${c.id}')">تحميل PDF</button></div></div>
@@ -472,6 +474,7 @@ function saveTraderPay(cid){const c=DB.customers[cid],a=n(document.getElementByI
   const inv={id:uid(),no:nextNo(),date:d,customer:c.name,phone:c.phone,address:c.address,custId:c.id,ctype:'trader',line,rep:'',items:[],
     discType:'none',discValue:0,payments:[{id:uid(),date:d,amount:a,method:m,by:DEV?DEV.name:''}],method:m,notes:'',note:'دفعة',
     seller:DEV?DEV.name:'',device:DEV?DEV.letter:'',createdAt:new Date().toISOString(),deleted:false};
+  if(c.priv)inv.priv=c.priv;
   calc(inv,c);put('invoices',inv);closeModal();toast('اتسجلت الدفعة ✓');render()}
 function custModal(id){const c=id?DB.customers[id]:{type:'retail'};
   openModal(`<h2>${id?'تعديل عميل':'عميل جديد'}</h2>
@@ -479,17 +482,21 @@ function custModal(id){const c=id?DB.customers[id]:{type:'retail'};
   <div style="margin-top:12px"><label class="f">العنوان</label><input class="i" id="cA" value="${esc(c.address||'')}"></div>
   <div style="margin-top:12px"><label class="f">النوع</label><select class="i" id="cT" onchange="document.getElementById('cK').style.display=this.value==='trader'?'':'none'"><option value="retail" ${c.type!=='trader'?'selected':''}>عميل / أتيليه</option><option value="trader" ${c.type==='trader'?'selected':''}>تاجر</option></select></div>
   <div class="grid g2" id="cK" style="margin-top:12px;${c.type==='trader'?'':'display:none'}"><div><label class="f">متعاقد على كام توب</label><input class="i num" type="number" id="cR" value="${esc(c.contractRolls||'')}"></div><div><label class="f">خصم التعاقد %</label><input class="i num" type="number" id="cD" value="${esc(c.contractDisc||'')}"></div></div>
+  ${DEV&&DEV.letter==='A'?`<label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="cV" ${c.priv==='A'?'checked':''}> يظهر على جهازي بس (مخفي عن باقي اللابات)</label>`:''}
   <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" onclick="closeModal()">إلغاء</button><button class="btn p" onclick="saveCust('${id||''}')">حفظ</button></div>`)}
 function saveCust(id){const name=document.getElementById('cN').value.trim();if(!name)return toast('اكتب الاسم');
   const old=id?DB.customers[id]:null;const c=Object.assign(old?clone(old):{id:uid()},{name,phone:document.getElementById('cP').value.trim(),address:document.getElementById('cA').value.trim(),
    type:document.getElementById('cT').value,contractRolls:n(document.getElementById('cR').value),contractDisc:n(document.getElementById('cD').value)});
   // keep old invoices linked if name/phone changed
   if(old)active().forEach(i=>{const x=custOfInv(i);if(x&&x.id===old.id&&!i.custId){const j=clone(i);j.custId=old.id;put('invoices',j)}});
+  const cv=document.getElementById('cV');
+  if(cv){const pv=cv.checked?'A':undefined;if(pv)c.priv=pv;else delete c.priv;
+    Object.values(DB.invoices).forEach(i=>{const x=custOfInv(i);if(x&&x.id===c.id&&(i.priv||undefined)!==pv){const j=clone(i);if(pv)j.priv=pv;else delete j.priv;put('invoices',j)}})}
   put('customers',c);closeModal();toast('اتحفظ ✓');id?render():go('cust',c.id)}
 
 /* ================= more / settings ================= */
 function vMore(el){const s=S(),cfg=lsGet(LS_SYNC)||{};
-  const trashN=Object.values(DB.invoices).filter(i=>i.deleted).length;
+  const trashN=Object.values(DB.invoices).filter(i=>i.deleted&&seen(i)).length;
   el.innerHTML=`<h1>المزيد</h1><p class="sub">الجهاز ده: ${DEV?esc(DEV.name)+' ('+esc(DEV.letter)+')':'—'} · <a href="#" onclick="setupDevice(true);return false">تغيير</a></p>
   <div class="grid g2">
   <div class="card"><h2>الأسعار</h2>
@@ -518,7 +525,7 @@ function vMore(el){const s=S(),cfg=lsGet(LS_SYNC)||{};
 function parseTiers(t){return t.split('\n').map(l=>l.split(/[=:\s]+/).map(Number)).filter(a=>a.length>=2&&a[0]>0).map(([min,pct])=>({min,pct})).sort((a,b)=>a.min-b.min)}
 function saveSet(){saveSettings({price160:n(sP1.value),price3m:n(sP3.value),stretchPrice:n(sPs.value),tiers:parseTiers(sT.value),stretchTiers:parseTiers(sTs.value),
   reps:sR.value.split('\n').map(x=>x.trim()).filter(Boolean),repsV2:1,repsV3:1,colors:sC.value.trim()});toast('اتحفظت الإعدادات ✓')}
-function vTrash(el){const t=Object.values(DB.invoices).filter(i=>i.deleted).sort(byDate).reverse();
+function vTrash(el){const t=Object.values(DB.invoices).filter(i=>i.deleted&&seen(i)).sort(byDate).reverse();
   el.innerHTML=`<div class="row"><h1>سلة المحذوفات</h1><button class="btn right" onclick="go('more')">رجوع</button></div><p class="sub">افتح أي فاتورة وتقدر ترجّعها</p><div class="card">${invTable(t)}</div>`}
 function exportBackup(){const blob=new Blob([JSON.stringify({db:DB},null,0)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luvina-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function importBackup(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);const d=j.db||j;if(!d.invoices)throw 0;
