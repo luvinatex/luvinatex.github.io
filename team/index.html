@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Luvina Team</title>
-<meta name="theme-color" content="#f7f2ec">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="icon" href="icon-192.png">
@@ -15,16 +15,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f2ec;--bg2:#efe6db;--card:#fffdfa;--ink:#2b211d;--soft:#6f625a;--line:#e8ddd0;
-  --gold:#b38b55;--gold2:#d9bb8a;--wine:#6E5440;--wine2:#8A6C50;--nude:#e9d3c3;--ok:#6f8f69;
-  --sh:0 1px 2px rgba(60,40,30,.05),0 8px 24px -12px rgba(60,40,30,.18);
+  --bg:#ffffff;--bg2:#f5f5f5;--card:#ffffff;--ink:#000000;--soft:#6b6b6b;--line:#e5e5e5;
+  --gold:#000000;--gold2:#c9b091;--wine:#000000;--wine2:#333333;--nude:#f0f0f0;--ok:#6f8f69;
+  --sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.18);
   --serif:"Alexandria",system-ui,sans-serif;--sans:"Alexandria","IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans)}
 body{background:
-  radial-gradient(circle at 1px 1px,rgba(179,139,85,.10) 1px,transparent 1.4px) 0 0/14px 14px,
-  linear-gradient(180deg,#fbf7f2 0%,var(--bg) 40%,var(--bg2) 100%)}
+  var(--bg)}
 button,input,select{font:inherit;color:inherit}
 .hide{display:none!important}
 .serif{font-family:var(--serif)}
@@ -34,15 +33,15 @@ button,input,select{font:inherit;color:inherit}
 
 /* ---------- login ---------- */
 #login{min-height:100%;display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}
-#login:before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 70% 20%,rgba(217,187,138,.35),transparent 70%),radial-gradient(35% 30% at 20% 85%,rgba(122,46,54,.12),transparent 70%)}
+#login:before{content:"";position:absolute;inset:-20%;background:radial-gradient(45% 40% at 50% 10%,#f5f5f5,transparent 70%)}
 .lbox{position:relative;width:100%;max-width:380px;text-align:center;animation:up .6s ease}
-.mono{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold2);font-family:var(--serif);font-size:30px;letter-spacing:.04em;box-shadow:0 10px 30px -10px rgba(43,33,29,.6)}
+.mono{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold2);font-family:var(--serif);font-size:30px;letter-spacing:.04em;box-shadow:none}
 .lbox h1{font-family:var(--serif);font-weight:700;font-size:46px;letter-spacing:.14em;margin:0}
 .lbox .sub{color:var(--soft);font-size:14px;margin:6px 0 30px}
 .field{position:relative;margin-bottom:12px}
-.field input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,253,250,.9);outline:none;font-size:16px;transition:.2s}
-.field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(179,139,85,.15)}
-.cta{width:100%;padding:15px;border:0;border-radius:14px;cursor:pointer;font-weight:600;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--ink),#4a3830);box-shadow:var(--sh);transition:.15s}
+.field input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;outline:none;font-size:16px;transition:.2s}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(0,0,0,.08)}
+.cta{width:100%;padding:15px;border:0;border-radius:14px;cursor:pointer;font-weight:600;font-size:16px;color:#fff;background:var(--ink);box-shadow:var(--sh);transition:.15s}
 .cta:active{transform:scale(.98)}
 .err{color:var(--wine);font-size:14px;min-height:22px;margin-top:12px}
 .lfoot{margin-top:26px;font-size:11px;letter-spacing:.25em;color:var(--gold)}
@@ -63,13 +62,13 @@ header .mono{width:42px;height:42px;font-size:17px;margin:0;box-shadow:none}
 main{flex:1;overflow:auto;padding:6px 18px 18px;scroll-behavior:smooth}
 
 /* ---------- home / chat ---------- */
-.tip{position:relative;border-radius:20px;padding:20px 20px 18px;margin:6px 0 16px;color:#fbf5ee;overflow:hidden;
-  background:linear-gradient(135deg,#2b211d 0%,#4b2a2e 60%,#6E5440 100%);box-shadow:var(--sh);animation:up .5s ease}
+.tip{position:relative;border-radius:20px;padding:20px 20px 18px;margin:6px 0 16px;color:var(--ink);overflow:hidden;
+  background:#f5f5f5;box-shadow:var(--sh);animation:up .5s ease}
 .tip:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1px,transparent 1.5px) 0 0/10px 10px;pointer-events:none}
 .tip .k{font-size:11px;letter-spacing:.2em;color:var(--gold2)}
 .tip .h{font-family:var(--serif);font-size:22px;margin:6px 0 6px}
 .tip .b{font-size:14px;line-height:1.8;opacity:.9}
-.tip button{margin-top:12px;border:1px solid rgba(217,187,138,.5);background:rgba(255,255,255,.06);color:var(--gold2);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+.tip button{margin-top:12px;border:1px solid #000;background:#000;color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:right;box-shadow:var(--sh);transition:.15s;animation:up .5s ease both}
@@ -84,7 +83,7 @@ main{flex:1;overflow:auto;padding:6px 18px 18px;scroll-behavior:smooth}
 .me .av{display:none}
 .bub{max-width:86%;padding:13px 16px;border-radius:18px;line-height:1.85;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
 .bot .bub{background:var(--card);border:1px solid var(--line);border-top-right-radius:6px;box-shadow:var(--sh)}
-.me .bub{background:var(--ink);color:#fbf5ee;border-top-left-radius:6px}
+.me .bub{background:var(--ink);color:#fff;border-top-left-radius:6px}
 .bub b{color:var(--wine);font-weight:600}
 .bub .lead{color:var(--soft);font-size:14px;display:block;margin-bottom:2px}
 .bub .ttl{font-family:var(--serif);font-size:20px;font-weight:700;display:block;margin-bottom:4px;color:var(--ink)}
@@ -105,9 +104,9 @@ main{flex:1;overflow:auto;padding:6px 18px 18px;scroll-behavior:smooth}
 .quick{display:flex;gap:6px;overflow-x:auto;padding:4px 18px 8px;scrollbar-width:none}
 .quick::-webkit-scrollbar{display:none}
 .quick .chip{white-space:nowrap;background:var(--card)}
-.bar{display:flex;gap:8px;padding:10px 14px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:rgba(255,253,250,.85);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar{display:flex;gap:8px;padding:10px 14px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 .bar input{flex:1;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;outline:none;font-size:16px;transition:.2s}
-.bar input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(179,139,85,.12)}
+.bar input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(0,0,0,.08)}
 .send{width:52px;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(135deg,var(--wine),var(--wine2));color:#fff;font-size:20px;display:grid;place-items:center}
 .send:active{transform:scale(.95)}
 
@@ -116,7 +115,7 @@ main{flex:1;overflow:auto;padding:6px 18px 18px;scroll-behavior:smooth}
 .cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cats .chip{white-space:nowrap;background:var(--card)}
-.cats .chip.on{background:var(--ink);color:#fbf5ee;border-color:var(--ink)}
+.cats .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cat{font-family:var(--serif);font-size:24px;margin:20px 0 10px;color:var(--wine)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;box-shadow:var(--sh);overflow:hidden}
 .card .h{padding:15px 16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
@@ -131,7 +130,7 @@ main{flex:1;overflow:auto;padding:6px 18px 18px;scroll-behavior:smooth}
 .sec h3{margin:0 0 12px;font-family:var(--serif);font-size:22px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .row input,.row select{flex:1;min-width:130px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px}
-.btn{padding:11px 16px;border-radius:12px;border:0;background:var(--ink);color:#fbf5ee;cursor:pointer}
+.btn{padding:11px 16px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
 .btn.danger{background:var(--wine)}
 .u{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -139,21 +138,21 @@ main{flex:1;overflow:auto;padding:6px 18px 18px;scroll-behavior:smooth}
 .u small{color:var(--soft)}
 .note{font-size:13px;color:var(--soft);line-height:1.8}
 .tag{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--bg2)}
-.tag.off{background:#f3dcdc;color:var(--wine)}
+.tag.off{background:#fbeceb;color:#b3261e}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 a.chip{text-decoration:none;color:inherit;display:inline-block}
 </style>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="/brand.css?v=8">
-<script src="/brand.js?v=8" defer></script>
+<link rel="stylesheet" href="/brand.css?v=9">
+<script src="/brand.js?v=9" defer></script>
 </head>
 <body>
-<header class="gn-mini"><a href="/" class="logo">LUVINA</a><a href="/" class="back">الموقع ←</a></header>
+<header class="gn-mini"><a href="/" class="logo"><img src="/logo/luvina-wordmark-black.svg" alt="LUVINA" width="77" height="17"></a><a href="/" class="back">الموقع ←</a></header>
 
 <section id="login">
   <div class="lbox">
-    <div class="mono">LV</div>
-    <h1>LUVINA</h1>
+    <div class="mono"><svg viewBox="0 0 561.61 709" aria-hidden="true"><path d="M80.19,709 L272.40,208.75 L464.61,709 L561.61,709 L288.64,0 L272.97,0 L0,709Z" fill="#fff"/></svg></div>
+    <h1><img src="/logo/luvina-wordmark-black.svg" alt="LUVINA" width="127" height="28"></h1>
     <div class="sub">فريق لوفينا</div><div class="sub2">مساعدك الشخصي في البيع</div>
     <div class="field"><input id="lu" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
     <div class="field"><input id="lp" type="password" placeholder="الباسورد" autocomplete="current-password"></div>
@@ -165,7 +164,7 @@ a.chip{text-decoration:none;color:inherit;display:inline-block}
 
 <section id="app" class="hide">
   <header>
-    <div class="mono">LV</div>
+    <div class="mono"><svg viewBox="0 0 561.61 709" aria-hidden="true"><path d="M80.19,709 L272.40,208.75 L464.61,709 L561.61,709 L288.64,0 L272.97,0 L0,709Z" fill="#fff"/></svg></div>
     <div class="hi"><div class="t" id="greet"></div><div class="s"><span class="dot" id="net"></span><span id="netTxt"></span></div></div>
     <button class="icon-btn" id="logout">خروج</button>
   </header>
@@ -290,7 +289,7 @@ const lead=()=>`<span class="lead">${esc(pick(LEADS).replace("{n}",first()))}</s
 
 /* ---------- chat ---------- */
 const msgs=$("#msgs"),chatEl=$("#chat");
-function bubble(html,who){const d=document.createElement("div");d.className="msg "+who;d.innerHTML=`<div class="av">LV</div><div class="bub">${html}</div>`;msgs.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight;return d}
+function bubble(html,who){const d=document.createElement("div");d.className="msg "+who;d.innerHTML=`<div class="av"><svg viewBox="0 0 561.61 709" aria-hidden="true"><path d="M80.19,709 L272.40,208.75 L464.61,709 L561.61,709 L288.64,0 L272.97,0 L0,709Z" fill="#fff"/></svg></div><div class="bub">${html}</div>`;msgs.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight;return d}
 function bot(html){$("#home").classList.add("hide");const t=bubble("<i></i><i></i><i></i>","bot typing");
   setTimeout(()=>{t.remove();bubble(html,"bot")},350+Math.random()*350)}
 function rel(list,label){return list.length?`<div class="rel"><div class="lbl">${label||"ممكن كمان يفيدك:"}</div><div class="chips">${list.map(o=>`<button class="chip" data-id="${o.id}">${esc(o.t)}</button>`).join("")}</div></div>`:""}
