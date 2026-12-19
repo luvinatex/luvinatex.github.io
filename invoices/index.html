@@ -168,6 +168,7 @@ function saveSettings(patch){const m=Object.assign({id:'main'},DB.settings.main|
 
 /* ================= helpers ================= */
 const METHODS=['كاش','إنستاباي','محفظة إلكترونية'];
+const SOURCES=['موقع','ليدز إعلانات','تاجر','زيارة سيلز','عميل قديم'];
 const LINES={tulle:'التل',stretch:'التل الاسترتش',lace:'الفرنش ليس',other:'منتجات تانية'};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function n(v){v=Number(v);return isFinite(v)?v:0}
@@ -230,6 +231,9 @@ function vHome(el){
   const allRem=A.reduce((a,i)=>a+remOf(i),0);
   const reps={};A.forEach(i=>{const r=i.rep||'';if(!r)return;const o=reps[r]=reps[r]||{mc:0,ac:0,mt:0,mp:0,at:0,ap:0};
     o.ac++;o.at+=n(i.total);o.ap+=paidOf(i);if((i.date||'').startsWith(m)){o.mc++;o.mt+=n(i.total);o.mp+=paidOf(i)}});
+  const srcs={};A.filter(i=>(i.items||[]).length&&!i.opening).forEach(i=>{const r=i.src||'من غير مصدر';const o=srcs[r]=srcs[r]||{mc:0,mt:0,ac:0,at:0};
+    o.ac++;o.at+=n(i.total);if((i.date||'').startsWith(m)){o.mc++;o.mt+=n(i.total)}});
+  const srcM=Object.values(srcs).reduce((a,o)=>a+o.mt,0);
   const debt=Object.values(DB.customers).filter(seen).map(c=>{const iv=invsOf(c);return{c,r:iv.reduce((a,i)=>a+remOf(i),0)}}).filter(x=>x.r>0).sort((a,b)=>b.r-a.r).slice(0,8);
   const mName=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
   el.innerHTML=`<h1>أهلاً${DEV?' يا '+esc(DEV.name):''}</h1><p class="sub">${mName}</p>
@@ -244,6 +248,8 @@ function vHome(el){
     ${Object.entries(reps).sort((a,b)=>b[1].at-a[1].at).map(([r,o])=>`<tr><td><b>${esc(r)}</b></td><td class="num">${money(o.mt)} <span class="muted">· ${o.mc} فاتورة</span></td><td class="num">${money(o.at)} <span class="muted">· ${o.ac}</span></td><td class="num">${money(o.ap)}</td></tr>`).join('')}</table>`:'<div class="empty">لسه مفيش فواتير عليها اسم سيلز</div>'}</div>
    <div class="card"><h2>عليهم فلوس</h2>${debt.length?`<table class="t">${debt.map(x=>`<tr class="click" onclick="go('cust','${x.c.id}')"><td>${esc(x.c.name)} ${x.c.type==='trader'?'<span class="tag">تاجر</span>':''}</td><td class="num bal" style="color:var(--warn)">${money(x.r)}</td></tr>`).join('')}</table>`:'<div class="empty">كله مدفوع 👌</div>'}</div>
   </div>
+  <div class="card"><h2>مبيعات كل منفذ</h2>${Object.keys(srcs).length?`<table class="t"><tr><th>المنفذ</th><th>الشهر ده</th><th>نسبته</th><th>الإجمالي</th></tr>
+    ${Object.entries(srcs).sort((a,b)=>b[1].mt-a[1].mt||b[1].at-a[1].at).map(([r,o])=>`<tr><td><b>${esc(r)}</b></td><td class="num">${money(o.mt)} <span class="muted">· ${o.mc} فاتورة</span></td><td class="num">${srcM?Math.round(o.mt/srcM*100):0}%</td><td class="num">${money(o.at)} <span class="muted">· ${o.ac}</span></td></tr>`).join('')}</table>`:'<div class="empty">لسه مفيش فواتير</div>'}</div>
   <div class="card"><div class="row"><h2 style="margin:0">آخر الفواتير</h2><button class="btn sm right" onclick="go('list')">كل الفواتير</button></div>
   ${invTable(A.sort(byDate).reverse().slice(0,8))}</div>`}
 
@@ -257,7 +263,7 @@ function invTable(rows){
 /* ================= invoice form ================= */
 let F=null;
 function blankForm(o){return Object.assign({id:null,ctype:'retail',line:'tulle',custId:null,customer:'',phone:'',address:'',date:today(),
-  items:[],discType:'auto',discValue:0,rep:'',notes:'',payNow:null,payMethod:'كاش',payTouched:false},o||{})}
+  items:[],discType:'auto',discValue:0,rep:'',src:'',notes:'',payNow:null,payMethod:'كاش',payTouched:false},o||{})}
 function newInvoice(pre){F=blankForm(pre);if(!F.items.length&&!(pre&&pre.noItem))F.items.push(newItem(F.ctype==='trader'&&F.line!=='tulle'?F.line:'tulle'));go('new','keep')}
 function newItem(kind){const s=S();
   if(kind==='stretch')return{kind:'stretch',qty:1,price:s.stretchPrice,unit:'توب'};
@@ -268,7 +274,7 @@ function editInvoice(id){const i=DB.invoices[id];const c=custOfInv(i);
   F=blankForm({id,ctype:i.ctype||'retail',line:lineOf(i),custId:c?c.id:null,customer:i.customer,phone:i.phone,address:i.address,date:i.date,
    items:clone(i.items||[]).map(it=>it.kind==='tulle'?Object.assign(it,{width:itemWidth(it),color:itemColor(it)}):it),
    discType:i.discType==='none'?'none':(i.discType||'auto'),discValue:i.discType==='pct'?parseFloat(i.discLabel)||n(i.discValue):(i.discType==='amt'?n(i.discount):n(i.discValue)),
-   rep:i.rep||'',notes:i.notes||''});go('new','keep')}
+   rep:i.rep||'',src:i.src||'',notes:i.notes||''});go('new','keep')}
 function formCust(){if(F.custId&&DB.customers[F.custId])return DB.customers[F.custId];return{type:F.ctype}}
 function formInv(){const inv={items:F.items.map(it=>{const x=Object.assign({},it);if(x.kind==='tulle')x.name=tulleName(x.width,x.color);if(x.kind==='stretch')x.name=x.name||'تل استرتش';return x}),discType:F.discType,discValue:F.discValue,payments:[]};
   const c=formCust();return calc(inv,F.custId?c:{type:F.ctype})}
@@ -280,8 +286,8 @@ function vNew(el){
   el.innerHTML=`<h1>${F.id?'تعديل فاتورة '+esc(DB.invoices[F.id].no):'فاتورة جديدة'}</h1><p class="sub">${F.id?'':'اختار نوع العميل وابدأ'}</p>
   <div class="card">
     <div class="row" style="margin-bottom:16px"><div class="seg">
-      <button class="${F.ctype==='retail'?'on':''}" onclick="F.ctype='retail';vNew(view)">عميل / أتيليه</button>
-      <button class="${F.ctype==='trader'?'on':''}" onclick="F.ctype='trader';vNew(view)">تاجر</button></div>
+      <button class="${F.ctype==='retail'?'on':''}" onclick="F.ctype='retail';if(F.src==='تاجر')F.src='';vNew(view)">عميل / أتيليه</button>
+      <button class="${F.ctype==='trader'?'on':''}" onclick="F.ctype='trader';F.src='تاجر';vNew(view)">تاجر</button></div>
       ${F.ctype==='trader'?`<div class="seg">${['tulle','stretch','lace'].map(l=>`<button class="${F.line===l?'on':''}" onclick="F.line='${l}';vNew(view)">حساب ${LINES[l]}</button>`).join('')}</div>`:''}
     </div>
     <div class="grid g4">
@@ -319,6 +325,7 @@ function vNew(el){
     <p class="muted" style="font-size:12px;margin:-4px 0 14px">الخصم على التل والاسترتش بس. الفرنش ليس والمنتجات التانية برّه الخصم.</p>
     ${F.id?'<p class="muted">الدفعات بتتعدل من صفحة الفاتورة.</p>':`<div class="grid g2"><div><label class="f">المدفوع دلوقتي</label><input class="i num" type="number" id="payNow" oninput="F.payNow=this.value;F.payTouched=true"></div>
      <div><label class="f">طريقة الدفع</label><select class="i" onchange="F.payMethod=this.value">${METHODS.map(m=>`<option ${F.payMethod===m?'selected':''}>${m}</option>`).join('')}</select></div></div>`}
+    <div style="margin-top:12px"><label class="f">العميل جه منين؟ <span style="color:var(--warn)">*</span></label><div class="seg" style="flex-wrap:wrap">${SOURCES.map(x=>`<button type="button" class="${F.src===x?'on':''}" onclick="F.src='${x}';vNew(view)">${x}</button>`).join('')}</div></div>
     <div class="grid g2" style="margin-top:12px"><div><label class="f">السيلز المسئول (للكوميشن)</label><select class="i" onchange="F.rep=this.value"><option value="">—</option>${reps.map(r=>`<option ${F.rep===r?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
      <div><label class="f">ملاحظات</label><input class="i" value="${esc(F.notes)}" oninput="F.notes=this.value"></div></div>
    </div>
@@ -328,7 +335,7 @@ function vNew(el){
   </div>`;
   refreshTotals()}
 function onCustName(v){F.customer=v;const c=Object.values(DB.customers).find(c=>!c.deleted&&seen(c)&&c.name===v);
-  if(c){F.custId=c.id;F.phone=c.phone||'';F.address=c.address||'';F.ctype=c.type||F.ctype;vNew(view);const e=document.getElementById('fName');e.focus();e.setSelectionRange(v.length,v.length)}
+  if(c){F.custId=c.id;F.phone=c.phone||'';F.address=c.address||'';F.ctype=c.type||F.ctype;if(!F.src)F.src=F.ctype==='trader'?'تاجر':(invsOf(c).length?'عميل قديم':'');vNew(view);const e=document.getElementById('fName');e.focus();e.setSelectionRange(v.length,v.length)}
   else if(F.custId){F.custId=null}}
 function setKind(ix,k){F.items[ix]=newItem(k);vNew(view)}
 function setW(ix,w){const it=F.items[ix];it.width=w;it.price=w==='3m'?S().price3m:S().price160;vNew(view)}
@@ -343,6 +350,8 @@ function saveForm(print){
   const items=F.items.filter(it=>n(it.qty)>0);
   const isPayOnly=!items.length;
   if(isPayOnly&&F.ctype!=='trader')return toast('ضيف صنف واحد على الأقل');
+  if(F.ctype==='trader'&&!F.src)F.src='تاجر';
+  if(!isPayOnly&&!F.src)return toast('اختار العميل جه منين');
   if(isPayOnly&&F.id==null&&!(n(F.payNow)>0))return toast('مفيش أصناف ولا دفعة');
   // customer upsert
   let c=F.custId?DB.customers[F.custId]:Object.values(DB.customers).find(x=>!x.deleted&&seen(x)&&((F.phone&&x.phone===F.phone)||x.name===F.customer.trim()));
@@ -353,7 +362,7 @@ function saveForm(print){
   const inv=Object.assign(old?clone(old):{id:uid(),no:nextNo(),createdAt:new Date().toISOString(),payments:[],deleted:false,
      seller:DEV?DEV.name:'',device:DEV?DEV.letter:''},
     {date:F.date,customer:c.name,phone:c.phone,address:c.address,custId:c.id,ctype:F.ctype,line:F.ctype==='trader'?F.line:undefined,
-     rep:F.rep,notes:F.notes,discType:F.discType,discValue:n(F.discValue),
+     rep:F.rep,src:F.src||undefined,notes:F.notes,discType:F.discType,discValue:n(F.discValue),
      items:items.map(it=>{const x=Object.assign({},it);if(x.kind==='tulle')x.name=tulleName(x.width,x.color);if(x.kind==='stretch')x.name=x.name||'تل استرتش';x.qty=n(x.qty);x.price=n(x.price);return x})});
   if(old&&old.opening&&!items.length){inv.opening=true}else delete inv.opening;
   if(!old&&n(F.payNow)>0)inv.payments=[{id:uid(),date:F.date,amount:n(F.payNow),method:F.payMethod,by:DEV?DEV.name:''}];
@@ -395,7 +404,7 @@ function vInv(el){const i=DB.invoices[ARG];if(!i||!seen(i)){go('list');return}
    ${(i.payments||[]).length?`<table class="t">${i.payments.map(p=>`<tr><td class="num">${arDate(p.date)}</td><td class="num credit">${money(p.amount)}</td><td>${esc(p.method)}</td><td class="muted">${esc(p.by||'')}</td>
      <td style="text-align:left"><button class="btn sm ghost" onclick="payModal('${i.id}','${p.id}')">تعديل</button></td></tr>`).join('')}</table>`:'<div class="empty">مفيش دفعات</div>'}
    <div class="muted" style="font-size:13px;margin-top:14px;line-height:2">
-    السيلز: ${esc(i.rep||'—')} · سجّلها: ${esc(i.seller||'—')} · الجهاز: ${esc(i.device||'—')}${i.notes?'<br>ملاحظات: '+esc(i.notes):''}</div>
+    المصدر: ${esc(i.src||'—')} · السيلز: ${esc(i.rep||'—')} · سجّلها: ${esc(i.seller||'—')} · الجهاز: ${esc(i.device||'—')}${i.notes?'<br>ملاحظات: '+esc(i.notes):''}</div>
    <div class="row" style="margin-top:14px">${i.deleted?`<button class="btn" onclick="restoreInv('${i.id}')">رجّعها من السلة</button>`:`<button class="btn sm danger" onclick="delInv('${i.id}')">حذف الفاتورة</button>`}</div>
   </div></div>`}
 function delInv(id){if(!confirm('تحذف الفاتورة؟ هتروح سلة المحذوفات وتقدر ترجّعها.'))return;const i=clone(DB.invoices[id]);i.deleted=true;put('invoices',i);toast('اتنقلت للسلة');go('list')}
