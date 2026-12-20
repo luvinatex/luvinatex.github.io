@@ -1,5 +1,5 @@
 // Luvina Inbox service worker: app shell cache + WhatsApp-style notifications.
-const C = "luvina-inbox-v2";
+const C = "luvina-inbox-v3";
 const CORE = ["./", "index.html", "manifest.json", "icon-192.png", "vendor/recorder.min.js", "vendor/encoderWorker.min.js"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())) });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== C && x.startsWith("luvina-inbox")).map((x) => caches.delete(x)))).then(() => self.clients.claim())) });
