@@ -222,6 +222,7 @@ async function start(){
   $("#who").textContent = ME.name || ME.u;
   $("#cus").innerHTML = '<div class="loading">بيحمّل…</div>';
   try { DATA = await erp("overview"); } catch(e){ if(ME) $("#cus").innerHTML = '<div class="empty">حصلت مشكلة في التحميل. اضغط تحديث.</div>'; return; }
+  if(DATA.token && ME){ ME.token = DATA.token; LS.set("lv_me", ME); delete DATA.token; }
   renderKpis(); renderCus(); renderChats();
 }
 function renderKpis(){
