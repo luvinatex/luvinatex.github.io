@@ -193,7 +193,8 @@ function when(d) {
   return `${x.getDate()}/${x.getMonth() + 1}`;
 }
 function dayLabel(d) { const x = cairo(d), now = cairo(new Date()); const days = Math.floor((new Date(now.toDateString()) - new Date(x.toDateString())) / 864e5); if (days === 0) return "النهارده"; if (days === 1) return "امبارح"; return `${x.getDate()}/${x.getMonth() + 1}/${x.getFullYear()}` }
-const initial = (n) => { const s = String(n || "").replace(/[^\p{L}\p{N}]/gu, ""); return s ? s[0].toUpperCase() : "•" };
+const initial = (n) => { const s = String(n || "").replace(/[^\p{L}]/gu, ""); return s ? s[0].toUpperCase() : "•" };
+const invLabel = (n) => n === 0 ? "مفيش فواتير" : n === 1 ? "فاتورة واحدة" : n === 2 ? "فاتورتين" : n <= 10 ? `${n} فواتير` : `${n} فاتورة`;
 const isNote = (t) => /^\[[^\]]+\]$/.test(String(t || "").trim());
 
 /* ---------- login ---------- */
@@ -310,7 +311,7 @@ function renderMsgs(first) {
     const out = m.s !== "customer";
     const cls = "m " + (out ? "o" : "c") + (m.s === "bot" ? " bot" : "") + (isNote(m.t) ? " note" : "");
     const w = m.s === "bot" ? "البوت" : m.s === "team" ? (m.who || "الفريق") : "";
-    h += `<div class="${cls}">${w ? `<span class="w">${esc(w)}</span>` : ""}${esc(m.t)}<span class="t num">${esc(hm(m.at))}</span></div>`;
+    h += `<div class="${cls}">${w ? `<span class="w">${esc(w)}</span>` : ""}${esc(m.t)}<span class="t">${esc(hm(m.at))}</span></div>`;
   }
   if (!TH.msgs.length) h += `<div class="day">مفيش رسايل لسه</div>`;
   box.innerHTML = h;
@@ -398,7 +399,7 @@ async function loadBoard() {
       <div class="st ${r.waiting ? "warn" : ""}"><b>${r.waiting}</b><span>مستنيين رد</span></div>
       <div class="st"><b>${r.owned}</b><span>كل عملاؤه</span></div>
       <div class="st"><b>${r.avg_first_reply_min ?? "—"}</b><span>دقايق لأول رد</span></div>
-      <div class="st"><b>${Number(r.sales_30d || 0).toLocaleString("en-US")}</b><span>${r.invoices_30d} فاتورة</span></div>
+      <div class="st"><b>${Number(r.sales_30d || 0).toLocaleString("en-US")}</b><span>${invLabel(r.invoices_30d)}</span></div>
     </div>
     ${INFO.me.admin ? `<div class="ctl">
       <label><span class="sw ${r.in_rotation ? "on" : ""}" data-u="${esc(r.u)}" data-f="in_rotation"></span>بياخد عملاء جداد</label>
