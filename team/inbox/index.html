@@ -110,7 +110,8 @@ svg{display:block}
 #chat .hd .who{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:start}
 #chat .hd .who b{display:block;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #chat .hd .who small{display:block;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#wall{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 12px 10px;display:flex;flex-direction:column;background-color:var(--wall);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d9d2c5' stroke-width='1.1' opacity='.55'%3E%3Cpath d='M10 20c8-6 16 6 24 0s16 6 24 0'/%3E%3Ccircle cx='92' cy='22' r='5'/%3E%3Cpath d='M70 60l8 8m0-8l-8 8'/%3E%3Cpath d='M18 78c6 0 6 10 12 10s6-10 12-10'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3Cpath d='M60 104c4-8 12-8 16 0'/%3E%3C/g%3E%3C/svg%3E")}
+#wall{flex:1;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:8px 12px 10px;display:flex;flex-direction:column;background-color:var(--wall);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d9d2c5' stroke-width='1.1' opacity='.55'%3E%3Cpath d='M10 20c8-6 16 6 24 0s16 6 24 0'/%3E%3Ccircle cx='92' cy='22' r='5'/%3E%3Cpath d='M70 60l8 8m0-8l-8 8'/%3E%3Cpath d='M18 78c6 0 6 10 12 10s6-10 12-10'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3Cpath d='M60 104c4-8 12-8 16 0'/%3E%3C/g%3E%3C/svg%3E")}
+#wall::-webkit-scrollbar{display:none}
 .day{align-self:center;background:#fff;color:#54656f;font-size:12.5px;padding:5px 12px;border-radius:8px;margin:10px 0 6px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
 .note{align-self:center;max-width:88%;background:#ffeecd;color:#54656f;font-size:12.5px;line-height:1.55;padding:6px 12px;border-radius:8px;margin:6px 0 8px;text-align:center;box-shadow:0 1px .5px rgba(11,20,26,.13)}
 .note.ok{background:#e7fce3;color:#15603e}
@@ -133,7 +134,7 @@ svg{display:block}
 .q b{display:block;color:#06a77d;font-size:12.5px}
 .q.c{border-inline-start-color:#a5b337}
 .q.c b{color:#8b9a1f}
-.img{display:block;width:260px;max-width:100%;border-radius:6px;background:#e9edef;min-height:160px;object-fit:cover}
+.img{display:block;width:260px;max-width:100%;border-radius:6px;background:#e9edef;height:300px;object-fit:cover}
 .m.media{padding:3px 3px 6px}
 .m.media .cap{padding:4px 6px 0}
 .m.media .tm{margin-left:6px}
@@ -608,7 +609,7 @@ function voiceHtml(m, has) {
   return `<div class="vn" ${has ? `data-voice="${m.id}"` : ""}><span class="vav">${I.person}<span class="mic">${I.mic}</span></span><button class="pb">${I.play}</button><span class="tr">${bars}<span class="dur num">${has ? "" : "مش متاح"}</span></span></div>`;
 }
 function hydrate(box) {
-  box.querySelectorAll("img[data-img]").forEach(async (im) => { try { im.src = await mediaUrl(+im.dataset.img); im.onclick = () => viewer(im.src) } catch (e) { const d = document.createElement("div"); d.className = "dl"; d.textContent = "الصورة مش متاحة"; im.replaceWith(d) } });
+  box.querySelectorAll("img[data-img]").forEach(async (im) => { try { const stick = box.scrollHeight - box.scrollTop - box.clientHeight < 140; im.onload = () => { if (stick) box.scrollTop = box.scrollHeight }; im.src = await mediaUrl(+im.dataset.img); im.onclick = () => viewer(im.src) } catch (e) { const d = document.createElement("div"); d.className = "dl"; d.textContent = "الصورة مش متاحة"; im.replaceWith(d) } });
   box.querySelectorAll("[data-vid]").forEach((b) => b.onclick = async () => { b.innerHTML = `<div class="spin"></div>`; try { const u = await mediaUrl(+b.dataset.vid); const v = document.createElement("video"); v.src = u; v.controls = true; v.autoplay = true; v.playsInline = true; v.className = "img"; b.replaceWith(v) } catch (e) { b.textContent = "الفيديو مش متاح" } });
   box.querySelectorAll("[data-doc]").forEach((b) => b.onclick = async () => { const small = b.querySelector("small"); small.textContent = "بيفتح…"; try { const u = await mediaUrl(+b.dataset.doc); const a = document.createElement("a"); a.href = u; a.download = b.dataset.name; a.target = "_blank"; document.body.appendChild(a); a.click(); a.remove(); small.textContent = "دوس عشان تفتحه" } catch (e) { small.textContent = "الملف مش متاح" } });
   box.querySelectorAll("[data-voice]").forEach((v) => { v.querySelector(".pb").onclick = () => playVoice(v); if (AUD.id === +v.dataset.voice) attachAudioUI(v) });
