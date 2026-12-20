@@ -26,7 +26,7 @@ button{cursor:pointer;background:none;border:0}
 .hide{display:none!important}
 .num{font-family:var(--n);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 /* login */
-#login{min-height:100%;display:grid;place-items:center;padding:28px}
+#login,#reset{min-height:100%;display:grid;place-items:center;padding:28px}
 .lbox{width:100%;max-width:360px;text-align:center}
 .lbox img{height:30px;margin-bottom:10px}
 .lbox .sub{color:var(--soft);font-size:13px;margin-bottom:28px;letter-spacing:.02em}
@@ -133,6 +133,17 @@ main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
     <input class="in" id="lp" type="password" placeholder="الباسورد" autocomplete="current-password">
     <button class="cta" id="lbtn">دخول</button>
     <div class="err" id="lerr"></div>
+  </div>
+</section>
+
+<section id="reset" class="hide">
+  <div class="lbox">
+    <img src="../../logo/luvina-wordmark-black.svg" alt="LUVINA">
+    <div class="sub">اختار باسورد جديد لحسابك</div>
+    <input class="in" id="rp1" type="password" placeholder="الباسورد الجديد (8 حروف على الأقل)" autocomplete="new-password">
+    <input class="in" id="rp2" type="password" placeholder="اكتبه تاني" autocomplete="new-password">
+    <button class="cta" id="rbtn">حفظ ودخول</button>
+    <div class="err" id="rerr"></div>
   </div>
 </section>
 
@@ -463,12 +474,39 @@ function sheet(h) { $("#sheetBox").innerHTML = h; $("#sheet").classList.remove("
 function closeSheet() { $("#sheet").classList.add("hide") }
 $("#sheet").onclick = (e) => { if (e.target.id === "sheet") closeSheet() };
 
+/* ---------- set your own password (one-time link #reset=...) ---------- */
+const RESET = (location.hash.match(/reset=([0-9a-f]{48})/) || [])[1] || null;
+async function doReset() {
+  const p1 = $("#rp1").value, p2 = $("#rp2").value;
+  $("#rerr").textContent = "";
+  if (p1.trim().length < 8) { $("#rerr").textContent = "الباسورد لازم يكون 8 حروف أو أكتر."; return }
+  if (p1 !== p2) { $("#rerr").textContent = "الباسوردين مش زي بعض."; return }
+  $("#rbtn").disabled = true;
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "reset", code: RESET, p: p1 }) });
+    const j = await r.json();
+    if (j.error === "short") $("#rerr").textContent = "الباسورد لازم يكون 8 حروف أو أكتر.";
+    else if (!j.ok) $("#rerr").textContent = "اللينك ده خلص أو اتستخدم قبل كده.";
+    else {
+      history.replaceState(null, "", location.pathname);
+      const lr = await fetch(TEAM_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "login", u: j.u, p: p1.trim() }) });
+      const lj = await lr.json();
+      $("#rp1").value = ""; $("#rp2").value = ""; $("#reset").classList.add("hide");
+      if (lj.token) { ME = { ...lj.me, token: lj.token }; LS.set("lv_me", ME); toast("الباسورد اتحفظ. اسم المستخدم بتاعك: " + j.u, 5000); start() }
+      else { $("#lu").value = j.u; $("#login").classList.remove("hide"); toast("الباسورد اتحفظ، ادخل بيه دلوقتي") }
+    }
+  } catch (e) { $("#rerr").textContent = "مفيش اتصال، جرّب تاني." }
+  $("#rbtn").disabled = false;
+}
+$("#rbtn").onclick = doReset; $("#rp2").addEventListener("keydown", (e) => { if (e.key === "Enter") doReset() });
+
 $("#lbtn").onclick = login; $("#lp").addEventListener("keydown", (e) => { if (e.key === "Enter") login() });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && ME) { if (OPEN) loadThread(false); else if (INFO) loadList(true) } });
 navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.k) openChat(e.data.k) });
 (async () => {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
-  if (ME && ME.token) start(); else $("#login").classList.remove("hide");
+  if (RESET) { ME = null; try { localStorage.removeItem("lv_me") } catch (e) {} $("#reset").classList.remove("hide") }
+  else if (ME && ME.token) start(); else $("#login").classList.remove("hide");
 })();
 </script>
 </body>
