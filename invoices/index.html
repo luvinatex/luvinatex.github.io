@@ -610,7 +610,7 @@ function pdfPainter(){
     P.y=Math.max(top+34+6+17,y-15)+12;P.rect(L,P.y,W,2,'#000000');P.y+=2+16};
   P.footer=()=>{const y=Math.min(P.y+28+11,PG.h-24);P.text('شكراً لثقتكم في لوفينا · LUVINA',PG.w/2,y,{size:11,color:'#555',align:'center'});P.y=y+7};   // never alone on a new page
   P.page();return P}
-function pdfBytes(canvases,title){
+function pdfBytes(canvases,title,meta){
   const enc=new TextEncoder(),parts=[],offs=[];let len=0;
   const push=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length};
   const obj=(k,body,stream)=>{offs[k]=len;push(`${k} 0 obj\n${body}\n`);if(stream){push('stream\n');push(stream);push('\nendstream\n')}push('endobj\n')};
@@ -619,7 +619,7 @@ function pdfBytes(canvases,title){
   push('%PDF-1.4\n%âãÏÓ\n');
   obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
   obj(2,`<< /Type /Pages /Count ${N} /Kids [${canvases.map((c,k)=>(4+3*k)+' 0 R').join(' ')}] >>`);
-  obj(3,`<< /Title ${hex(title)} /Author ${hex('LUVINA')} /Producer ${hex('LUVINA Invoices')} >>`);
+  obj(3,`<< /Title ${hex(title)} /Author ${hex('LUVINA')} /Producer ${hex('LUVINA Invoices')}${meta&&meta.keywords?` /Subject ${hex(meta.subject||'')} /Keywords ${hex(meta.keywords)}`:''} >>`);
   canvases.forEach((c,k)=>{const a=4+3*k,bin=atob(c.toDataURL('image/jpeg',0.93).split(',')[1]),jpg=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
     const cs=enc.encode(`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`);
     obj(a,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${a+2} 0 R >> >> /Contents ${a+1} 0 R >>`);
@@ -652,7 +652,8 @@ async function invoicePdfBlob(id){const i=DB.invoices[id],r=remOf(i);await pdfFo
   if((i.payments||[]).length>1){P.heading('المدفوعات');
     P.table([{t:'التاريخ',w:.34},{t:'المبلغ',w:.33},{t:'الطريقة',w:.33}],i.payments.map(p=>({c:[arDate(p.date),money(p.amount),p.method||'']})))}
   P.footer();
-  return pdfBytes(P.pages,pdfName(i).replace(/\.pdf$/,''))}
+  // invoice number + id inside the file's details, so the sales inbox can match a sent invoice to its record
+  return pdfBytes(P.pages,pdfName(i).replace(/\.pdf$/,''),{subject:'LUVINA invoice '+(i.no||''),keywords:'lv-invoice;no='+(i.no||'')+';id='+i.id})}
 let pdfBusy=false;
 async function pdfInvoice(id){const i=DB.invoices[id];if(!i||pdfBusy)return;pdfBusy=true;
   try{const blob=await invoicePdfBlob(id),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pdfName(i);
