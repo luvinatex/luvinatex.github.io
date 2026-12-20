@@ -216,6 +216,8 @@ svg{display:block}
   .shade{align-items:center}
   .m{max-width:65%}
 }
+#sidePrompt{display:none}
+@media (min-width:900px){#sidePrompt{display:flex}}
 </style>
 </head>
 <body>
@@ -247,6 +249,7 @@ svg{display:block}
 <section id="home" class="hide">
   <div class="top">
     <h1 id="title">لوفينا</h1>
+    <button class="ib hide" id="sideBtn" aria-label="افتحه جنب الشاشة" title="افتحه في شباك صغير جنب الشاشة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
     <button class="ib" id="newBtnTop" aria-label="محادثة جديدة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H9l-5 3z"/><path d="M12 8v6M9 11h6"/></svg></button>
     <button class="ib" id="menuBtn" aria-label="القايمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
   </div>
@@ -475,6 +478,7 @@ function renderTab() {
   list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || new Date(b.last_at) - new Date(a.last_at));
   let h = "";
   if ("Notification" in window && Notification.permission !== "granted" && !SHOW_ARCH) h += `<div class="banner">${I.bell}<span>فعّل التنبيهات عشان يوصلك كل عميل ورسالة جديدة</span><button id="pushOn">تفعيل</button></div>`;
+  if (innerWidth >= 900 && !window.opener && !SHOW_ARCH) h += `<div class="banner" id="sidePrompt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>افتحه في شباك صغير جنب الشاشة زي الموبايل</span><button id="sideGo">افتح</button></div>`;
   if (SHOW_ARCH) h += `<button class="arch" id="archBack">${I.arch}<span>مؤرشفة</span><span class="c">رجوع</span></button>`;
   else if (archived.length && FILTER === "all") h += `<button class="arch" id="archOpen">${I.arch}<span>مؤرشفة</span><span class="c">${archived.length}</span></button>`;
   h += list.map(rowHtml).join("");
@@ -482,6 +486,7 @@ function renderTab() {
   $("#pane").innerHTML = h;
   bindRows();
   $("#pushOn") && ($("#pushOn").onclick = enablePush);
+  $("#sideGo") && ($("#sideGo").onclick = openSide);
   $("#archOpen") && ($("#archOpen").onclick = () => { SHOW_ARCH = true; renderTab() });
   $("#archBack") && ($("#archBack").onclick = () => { SHOW_ARCH = false; renderTab() });
 }
@@ -957,6 +962,18 @@ async function enablePush() {
   } catch (e) { toast("التنبيهات ماتفعّلتش على الموبايل ده") }
 }
 
+
+/* computer: open the app as a phone-sized window on the right edge of the screen */
+function openSide() {
+  const w = 440, h = screen.availHeight, l = (screen.availLeft || 0) + screen.availWidth - w, t = screen.availTop || 0;
+  const win = window.open(location.origin + location.pathname, "luvina_inbox", `popup=yes,width=${w},height=${h},left=${l},top=${t}`);
+  if (!win) { toast("المتصفح منع الشباك. اسمح بالـ pop-ups للموقع ده وجرّب تاني", 5000); return }
+  try { win.moveTo(l, t); win.resizeTo(w, h) } catch (e) {}
+  LS.set("lv_side", 1);
+  setTimeout(() => { try { window.close() } catch (e) {} }, 600);
+}
+$("#sideBtn").onclick = openSide;
+if (innerWidth >= 900 && !window.opener) $("#sideBtn").classList.remove("hide");
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && OPEN && !$("#layer").innerHTML) closeChat() });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && ME && INFO) { if (OPEN) loadThread(false); else if (TAB === "chats" || TAB === "customers") loadList(true) } });
 navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.k) openChat(e.data.k) });
