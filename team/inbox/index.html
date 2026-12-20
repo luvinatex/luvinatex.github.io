@@ -132,6 +132,11 @@ svg{display:block}
 .m .tm{float:left;margin:8px 10px -4px 0;font-size:11px;color:var(--soft);display:inline-flex;align-items:center;gap:3px;direction:ltr;white-space:nowrap}
 .m .tm svg{color:#8696a0}
 .m.hl{background:#fff7c2!important}
+.m.fail{background:#ffe5ea}
+.m.fail.first:before{background:#ffe5ea}
+.fl{clear:both;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px;font-size:12.5px;color:#8a0022;white-space:normal}
+.fl span{flex:1 1 100%}
+.fl button{padding:7px 14px;border-radius:16px;background:#fff;color:#8a0022;font-weight:600}
 .q{display:block;background:rgba(11,20,26,.05);border-radius:6px;padding:5px 8px;margin:0 0 4px;border-inline-start:4px solid #06cf9c;font-size:13.5px;color:var(--soft);max-height:62px;overflow:hidden;white-space:normal}
 .q b{display:block;color:#06a77d;font-size:12.5px}
 .q.c{border-inline-start-color:#a5b337}
@@ -342,9 +347,50 @@ async function api(b) {
   try { return await api0(b) } finally { if (w) BUSY-- }
 }
 async function api0(b) {
-  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store" });
-  const j = await r.json().catch(() => ({ error: "net" }));
+  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), b.a === "upload" ? 150000 : 30000);
+  let j;
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store", signal: ac.signal });
+    j = await r.json().catch(() => ({ error: "net" }));
+  } finally { clearTimeout(tm) }
   if (j.error === "revoked") { logout(); throw new Error("revoked") }
+  return j;
+}
+/* ---------- outbox: a message stays on screen until the server confirms it ----------
+   Every send has its own ref, so pressing retry after a dropped connection never sends it twice.
+   Unsent text also survives closing the app; photos, voice notes and files stay until it is closed. */
+let OUT = LS.get("lv_out", []).map((x) => ({ ...x, state: "failed", why: "الرسالة دي ماتأكدتش قبل ما الأبلكيشن يتقفل" })), OUTN = 0;
+const saveOut = () => LS.set("lv_out", OUT.filter((x) => x.b.a === "send" && x.state !== "sent").map(({ u, k, id, t, re, at, ref, b }) => ({ u, k, id, t, re, at, ref, b })));
+const outOf = (k) => OUT.filter((x) => x.k === k && x.u === ME?.u);
+const drawOut = (k, down) => { if (OPEN === k && TH) renderMsgs(!!down) };
+function whyNot(j) {
+  const r = j?.result || j?.error;
+  if (!j || r === "net") return "النت قطع، الرسالة لسه محفوظة هنا";
+  if (r === "window_closed" || r === "no_customer_message") return "عدّت 24 ساعة على آخر رسالة من العميل";
+  if (r === "same_text_sent_recently") return "نفس الكلام ده اتبعت للعميل من أقل من نص ساعة";
+  if (r === "in_progress") return "مش متأكدين إنها وصلت. بص على واتساب الشركة قبل ما تكتبها تاني";
+  if (r === "bad_type") return "نوع الملف ده مش مسموح";
+  if (r === "too_big") return "الملف كبير زيادة";
+  if (r === "not_yours") return "المحادثة دي مابقتش معاك";
+  return "ماتبعتتش";
+}
+function queue(k, t, b, blob) {
+  const it = { u: ME.u, k, id: -(Date.now() * 100 + (OUTN++ % 100)), t, re: b.reply_to || null, at: new Date().toISOString(), ref: crypto.randomUUID(), b, blob: blob || null, state: "sending" };
+  OUT.push(it); drawOut(k, true);
+  return deliver(it);
+}
+async function deliver(it, again) {
+  it.state = "sending"; it.why = ""; saveOut(); drawOut(it.k);
+  let j = null;
+  try { const b = { ...it.b, k: it.k, ref: it.ref }; if (it.blob) b.data = await b64(it.blob); j = await api(b) } catch (e) {}
+  if (j?.ok) {
+    it.state = "sent"; it.sentAt = Date.now(); it.blob = null;
+    if (OPEN === it.k) { drawOut(it.k); loadThread(false) } else OUT = OUT.filter((x) => x !== it);
+    saveOut(); return j;
+  }
+  if (j?.status === "refused" || j?.status === "error") it.ref = crypto.randomUUID(); // it surely did not go out
+  if (j?.result === "prev_failed" && !again) return deliver(it, true);
+  it.state = "failed"; it.why = whyNot(j); saveOut(); drawOut(it.k); toast(it.why, 4000);
   return j;
 }
 const MEDIA = new Map();
@@ -445,7 +491,7 @@ async function start() {
   if (INFO.error) { toast("حصلت مشكلة، جرّب تاني"); return }
   renderNav(); await loadList();
   if (TAB === "board" || TAB === "settings") renderTab();
-  clearInterval(listTimer); listTimer = setInterval(() => { if (!document.hidden && $("#chat").classList.contains("hide") && (TAB === "chats" || TAB === "customers")) loadList(true) }, 10000);
+  clearInterval(listTimer); listTimer = setInterval(() => { if (!document.hidden && ($("#chat").classList.contains("hide") || innerWidth >= 900) && (TAB === "chats" || TAB === "customers")) loadList(true) }, 10000);
   const k = new URLSearchParams(location.hash.slice(1)).get("k"); if (k) openChat(k);
 }
 function renderNav() {
@@ -467,10 +513,14 @@ function renderChips() {
   $("#chips").innerHTML = c.map(([k, l]) => `<button class="chip ${FILTER === k ? "on" : ""}" data-f="${k}">${l}${n[k] ? `<span class="n">${n[k]}</span>` : ""}</button>`).join("");
   $("#chips").querySelectorAll(".chip").forEach((b) => b.onclick = () => { FILTER = b.dataset.f; const sc = FILTER === "team" ? "all" : FILTER === "unassigned" ? "unassigned" : "mine"; const re = sc !== SCOPE; SCOPE = sc; renderChips(); re ? loadList() : renderTab() });
 }
+let LSEQ = 0;
 async function loadList(quiet) {
+  const my = ++LSEQ;
   if (!quiet && (TAB === "chats" || TAB === "customers")) $("#pane").innerHTML = `<div class="empty"><div class="spin" style="margin:0 auto"></div></div>`;
-  const j = await api({ a: "list", scope: TAB === "customers" ? "mine" : SCOPE });
-  if (j.error) { if (!quiet) $("#pane").innerHTML = `<div class="empty">حصلت مشكلة في التحميل</div>`; return }
+  let j;
+  try { j = await api({ a: "list", scope: TAB === "customers" ? "mine" : SCOPE }) } catch (e) { j = { error: "net" } }
+  if (my !== LSEQ) return; // a newer request is on its way
+  if (j.error) { if ((TAB === "chats" || TAB === "customers") && (!quiet || $("#pane .spin"))) $("#pane").innerHTML = `<div class="empty">حصلت مشكلة في التحميل</div>`; return }
   CHATS = j.chats || [];
   renderNav(); if (TAB === "chats" || TAB === "customers") renderTab();
 }
@@ -579,12 +629,13 @@ async function openChat(k) {
 function closeChat() { OPEN = null; TH = null; clearInterval(thTimer); stopAudio(); closeLayer(); $("#chat").classList.add("hide"); history.replaceState(null, "", location.pathname + location.search); loadList(true) }
 $("#back").onclick = closeChat;
 async function loadThread(first) {
-  const k = OPEN; let j;
+  const k = OPEN, t0 = Date.now(); let j;
   try { j = await api({ a: "thread", k }) } catch (e) { return }
   if (k !== OPEN) return;
   if (j.error) { $("#wall").innerHTML = `<div class="empty" style="margin:auto">المحادثة دي مش معاك</div>`; return }
   const sig = JSON.stringify([j.msgs.length, j.msgs.at(-1)?.id, j.window_min > 0, j.claim, j.bot_off]);
-  if (!first && TH && TH._sig === sig) return;
+  const had = OUT.length; OUT = OUT.filter((x) => !(x.k === k && x.state === "sent" && x.sentAt <= t0));
+  if (!first && TH && TH._sig === sig && had === OUT.length) return;
   TH = j; TH._sig = sig;
   $("#cName").textContent = j.name;
   $("#cSub").textContent = subLine(j);
@@ -611,7 +662,8 @@ function renderMsgs(first) {
   const byId = new Map(TH.msgs.map((m) => [m.id, m]));
   let h = claimNote(TH), lastDay = "", prev = null;
   if (TH.ad) h += `<div class="note">جه من إعلان: ${esc(String(TH.ad).slice(0, 120))}</div>`;
-  for (const m of TH.msgs) {
+  const all = TH.msgs.concat(outOf(OPEN).map((x) => ({ id: x.id, s: "team", t: x.t, at: x.at, who: INFO.me.name, re: x.re, media: null, out: x })));
+  for (const m of all) {
     const d = dayLabel(m.at); if (d !== lastDay) { h += `<div class="day">${d}</div>`; lastDay = d; prev = null }
     const out = m.s !== "customer", side = out ? "o" : "c";
     const first = !prev || (prev.s === "customer") !== (m.s === "customer") || (out && (prev.s !== m.s || prev.who !== m.who));
@@ -630,11 +682,12 @@ function renderMsgs(first) {
     else if (p.kind === "loc") body += `📍 ${esc(p.text)}`;
     else if (p.kind === "note") body += `<i style="color:var(--soft)">${esc(p.text)}</i>`;
     else body += esc(m.t);
-    const tick = out ? `<span>${m.id < 0 ? I.clock : I.tick2}</span>` : "";
-    h += `<div class="${cls}" data-id="${m.id}">${w ? `<span class="w">${esc(w)}</span>` : ""}${body}<span class="tm">${tick}${esc(hm(m.at))}</span></div>`;
+    const bad = m.out?.state === "failed"; if (bad) cls += " fail";
+    const tick = out && !bad ? `<span>${m.out?.state === "sending" ? I.clock : I.tick2}</span>` : "";
+    h += `<div class="${cls}" data-id="${m.id}">${w ? `<span class="w">${esc(w)}</span>` : ""}${body}<span class="tm">${tick}${esc(hm(m.at))}</span>${bad ? `<div class="fl"><span>${esc(m.out.why)}</span><button data-rt="${m.id}">ابعت تاني</button><button data-rx="${m.id}">امسح</button></div>` : ""}</div>`;
     prev = m;
   }
-  if (!TH.msgs.length) h += `<div class="day">مفيش رسايل لسه</div>`;
+  if (!all.length) h += `<div class="day">مفيش رسايل لسه</div>`;
   box.innerHTML = h;
   hydrate(box);
   if (first || atBottom) box.scrollTop = box.scrollHeight;
@@ -644,6 +697,8 @@ function voiceHtml(m, has) {
   return `<div class="vn" ${has ? `data-voice="${m.id}"` : ""}><span class="vav">${I.person}<span class="mic">${I.mic}</span></span><button class="pb">${I.play}</button><span class="tr">${bars}<span class="dur num">${has ? "" : "مش متاح"}</span></span></div>`;
 }
 function hydrate(box) {
+  box.querySelectorAll("[data-rt]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); const it = OUT.find((x) => x.id === +b.dataset.rt); if (it && it.state === "failed") deliver(it) });
+  box.querySelectorAll("[data-rx]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); OUT = OUT.filter((x) => x.id !== +b.dataset.rx); saveOut(); drawOut(OPEN) });
   box.querySelectorAll("img[data-img]").forEach(async (im) => { try { const stick = box.scrollHeight - box.scrollTop - box.clientHeight < 140; im.onload = () => { if (stick) box.scrollTop = box.scrollHeight }; im.src = await mediaUrl(+im.dataset.img); im.onclick = () => viewer(im.src) } catch (e) { const d = document.createElement("div"); d.className = "dl"; d.textContent = "الصورة مش متاحة"; im.replaceWith(d) } });
   box.querySelectorAll("[data-vid]").forEach((b) => b.onclick = async () => { b.innerHTML = `<div class="spin"></div>`; try { const u = await mediaUrl(+b.dataset.vid); const v = document.createElement("video"); v.src = u; v.controls = true; v.autoplay = true; v.playsInline = true; v.className = "img"; b.replaceWith(v) } catch (e) { b.textContent = "الفيديو مش متاح" } });
   box.querySelectorAll("[data-doc]").forEach((b) => b.onclick = async () => { const small = b.querySelector("small"); small.textContent = "بيفتح…"; try { const u = await mediaUrl(+b.dataset.doc); const a = document.createElement("a"); a.href = u; a.download = b.dataset.name; a.target = "_blank"; document.body.appendChild(a); a.click(); a.remove(); small.textContent = "دوس عشان تفتحه" } catch (e) { small.textContent = "الملف مش متاح" } });
@@ -732,19 +787,11 @@ function renderComposer() {
 function setSendIcon() { const has = txt.value.trim().length > 0; $("#sendBtn").innerHTML = has ? I.sendBig : I.micBig; $("#sendBtn").dataset.mode = has ? "send" : "mic"; $("#camBtn").classList.toggle("hide", has) }
 txt.addEventListener("input", () => { txt.style.height = "auto"; txt.style.height = Math.min(txt.scrollHeight, 132) + "px"; setSendIcon() });
 txt.addEventListener("focus", () => { $("#emo").classList.add("hide"); $("#emoBtn").innerHTML = EMO_ICON });
-async function sendText() {
+function sendText() {
   const t = txt.value.trim(); if (!t || !OPEN) return;
-  const k = OPEN, re = REPLY;
+  const re = REPLY;
   txt.value = ""; txt.style.height = "auto"; setSendIcon(); REPLY = null; $("#replyBar").classList.add("hide");
-  pending({ s: "team", t, re });
-  const j = await api({ a: "send", k, text: t, reply_to: re || undefined });
-  if (!j.ok) { toast(j.result === "window_closed" ? "عدّت 24 ساعة على آخر رسالة من العميل" : "الرسالة ماتبعتتش"); if (OPEN === k) { txt.value = t; setSendIcon() } }
-  loadThread(false);
-}
-function pending(m) {
-  if (!TH) return;
-  TH.msgs.push({ id: -Date.now(), s: m.s, t: m.t, at: new Date().toISOString(), who: INFO.me.name, re: m.re || null, media: null });
-  TH._sig = "x"; renderMsgs(true);
+  queue(OPEN, t, { a: "send", text: t, reply_to: re || undefined });
 }
 function sendTemplate(name) {
   const t = (INFO.templates || []).find((x) => x.name === name);
@@ -772,9 +819,9 @@ $("#attBtn").onclick = () => {
   $("#aCam").onclick = () => { closeLayer(); $("#fCam").click() };
   $("#aImg").onclick = () => { closeLayer(); $("#fImg").click() };
   $("#aCat").onclick = () => {
-    const files = INFO.files || [];
+    const files = INFO.files || [], k = OPEN;
     sheet(`<h3>كتالوجات لوفينا</h3><div class="lst">${files.map((f) => `<button class="it" data-f="${esc(f.key)}">${big(I.doc, 22)}<span>${esc(f.label)}</span></button>`).join("") || `<div class="txt">مفيش ملفات</div>`}</div>`);
-    $("#layer").querySelectorAll("[data-f]").forEach((b) => b.onclick = async () => { closeLayer(); pending({ s: "team", t: `[ملف مبعوت: ${b.textContent.trim()}]` }); const j = await api({ a: "file", k: OPEN, key: b.dataset.f }); if (!j.ok) toast(j.result === "window_closed" ? "عدّت 24 ساعة على آخر رسالة من العميل" : "الملف ماتبعتش"); loadThread(false) });
+    $("#layer").querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { closeLayer(); queue(k, `[ملف مبعوت: ${b.textContent.trim()}]`, { a: "file", key: b.dataset.f }) });
   };
 };
 $("#camBtn").onclick = () => $("#fCam").click();
@@ -787,34 +834,30 @@ async function shrink(file) {
   return await new Promise((r) => c.toBlob((b) => r(b || file), "image/jpeg", 0.85));
 }
 async function pickImage(e) {
-  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const f = e.target.files[0], k = OPEN; e.target.value = ""; if (!f || !k) return;
   const blob = await shrink(f), url = URL.createObjectURL(blob);
   layer(`<div class="pre"><div class="vh"><button class="ib" id="pX">${I.x}</button></div><img src="${url}" alt=""><div class="pc"><input id="pCap" placeholder="اكتب تعليق"><button class="send" id="pGo">${I.sendBig}</button></div></div>`);
   $("#pX").onclick = closeLayer;
-  $("#pGo").onclick = async () => {
+  $("#pGo").onclick = () => {
     const cap = $("#pCap").value.trim(); closeLayer();
-    pending({ s: "team", t: "[صورة مبعوتة] " + cap });
-    const j = await api({ a: "upload", k: OPEN, kind: "image", mime: "image/jpeg", name: "photo.jpg", data: await b64(blob), caption: cap });
-    if (!j.ok) toast(j.result === "window_closed" ? "عدّت 24 ساعة على آخر رسالة من العميل" : "الصورة ماتبعتتش");
-    loadThread(false);
+    queue(k, "[صورة مبعوتة] " + cap, { a: "upload", kind: "image", mime: "image/jpeg", name: "photo.jpg", caption: cap }, blob);
   };
 }
 $("#fImg").onchange = pickImage; $("#fCam").onchange = pickImage;
 $("#fDoc").onchange = async (e) => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const f = e.target.files[0], k = OPEN; e.target.value = ""; if (!f || !k) return;
   if (f.size > 15 * 1024 * 1024) { toast("الملف أكبر من 15 ميجا"); return }
   const mime = f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : "application/octet-stream");
   const isPdf = mime === "application/pdf";
   sheet(`<h3>تبعت الملف ده؟</h3><div class="txt"><div class="doc" style="pointer-events:none"><span class="di">${esc((f.name.split(".").pop() || "").toUpperCase().slice(0, 4))}</span><span class="dn">${esc(f.name)}<small>${(f.size / 1024 / 1024).toFixed(1)} ميجا</small></span></div>${isPdf ? `<div style="margin-top:10px;font-size:13.5px">لو دي فاتورة العميل من برنامج الفواتير، هنراجعها ونثبّت العميل معاك.</div>` : ""}</div><div class="row2"><button class="cta" id="dGo">ابعت</button><button class="ghost" id="dNo">رجوع</button></div>`);
   $("#dNo").onclick = closeLayer;
   $("#dGo").onclick = async () => {
-    closeLayer(); pending({ s: "team", t: `[ملف مبعوت: ${f.name}]` });
-    const j = await api({ a: "upload", k: OPEN, kind: "document", mime, name: f.name, data: await b64(f) });
-    if (!j.ok) toast(j.error === "bad_type" ? "نوع الملف ده مش مسموح" : j.result === "window_closed" ? "عدّت 24 ساعة على آخر رسالة من العميل" : "الملف ماتبعتش");
-    else if (j.proof?.status === "ok") toast(j.proof.already ? "العميل ده ثابت معاك أصلا" : `العميل بقى بتاعك ✓ فاتورة ${j.proof.invoice}`, 4500);
+    closeLayer();
+    const j = await queue(k, `[ملف مبعوت: ${f.name}]`, { a: "upload", kind: "document", mime, name: f.name }, f);
+    if (!j?.ok) return;
+    if (j.proof?.status === "ok") toast(j.proof.already ? "العميل ده ثابت معاك أصلا" : `العميل بقى بتاعك ✓ فاتورة ${j.proof.invoice}`, 4500);
     else if (j.proof?.status === "pending") toast("الفاتورة اتبعتت. لسه مش ظاهرة في برنامج الفواتير، هنراجعها لوحدها أول ما تظهر.", 5000);
     else if (j.proof?.status === "mismatch") toast("الفاتورة مش مطابقة: " + j.proof.note, 6500);
-    loadThread(false);
   };
 };
 
@@ -853,7 +896,7 @@ async function startRec() {
   navigator.vibrate?.(30);
 }
 async function stopRec(send) {
-  const r = REC.r; if (!r) return; REC.r = null; clearInterval(REC.timer);
+  const r = REC.r, k = OPEN; if (!r) return; REC.r = null; clearInterval(REC.timer);
   sendBtn.classList.remove("rec"); $("#recbar").classList.add("hide"); $("#pillc").classList.remove("hide"); closeLayer(); setSendIcon(); $("#recT").textContent = "0:00";
   const done = new Promise((res) => { const prev = r.ondataavailable; r.ondataavailable = (buf) => { prev(buf); res() } });
   try { r.stop() } catch (e) {}
@@ -861,11 +904,7 @@ async function stopRec(send) {
   if (!send || REC.cancel || !REC.chunks) return;
   const blob = new Blob([REC.chunks], { type: "audio/ogg" });
   if (blob.size < 2000) return;
-  const k = OPEN;
-  pending({ s: "team", t: "[فويس مبعوت]" });
-  const j = await api({ a: "upload", k, kind: "audio", mime: "audio/ogg", name: "voice.ogg", data: await b64(blob) });
-  if (!j.ok) toast(j.result === "window_closed" ? "عدّت 24 ساعة على آخر رسالة من العميل" : "الفويس ماتبعتش");
-  loadThread(false);
+  if (k) queue(k, "[فويس مبعوت]", { a: "upload", kind: "audio", mime: "audio/ogg", name: "voice.ogg" }, blob);
 }
 
 /* chat menu */
@@ -1024,7 +1063,7 @@ async function tryUpd() {
   if (!UPD.need) return;
   const typing = ($("#txt")?.value || "").trim(), menu = $("#layer")?.innerHTML;
   const ae = document.activeElement, field = ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && ae.value;
-  if (REC.r || typing || menu || BUSY > 0 || field) return;
+  if (REC.r || typing || menu || BUSY > 0 || field || OUT.some((x) => x.blob)) return;
   UPD.need = false;
   try { const reg = await navigator.serviceWorker?.getRegistration(); await reg?.update() } catch (e) {}
   location.reload();
