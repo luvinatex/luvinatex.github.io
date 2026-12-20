@@ -720,8 +720,11 @@ function renderComposer() {
   if (closed) {
     $("#replyBar").classList.add("hide"); $("#emo").classList.add("hide");
     const tps = INFO.templates || [];
-    $("#closed").innerHTML = `عدّى أكتر من 24 ساعة على آخر رسالة من العميل، فواتساب مش بيسمح برسالة عادية. ابعت رسالة بداية، ولما يرد تقدر تكلمه عادي.` +
-      (tps.length ? `<div class="tp">${tps.map((t) => `<button data-t="${esc(t.name)}">${esc(t.label)}</button>`).join("")}</div>` : `<div style="margin-top:8px;font-size:13px">رسايل البداية لسه في مراجعة ميتا.</div>`);
+    const fresh = !(TH.msgs || []).some((m) => m.s === "customer");
+    $("#closed").innerHTML = (fresh
+      ? `<b>العميل ده محجوز باسمك.</b> ابعتله أول رسالة <b>ببلاش</b> من واتساب لوفينا على تليفون الشركة أو واتساب ويب بتاعها، وأول ما يرد هتلاقيه هنا وتكمل معاه عادي.`
+      : `عدّى أكتر من 24 ساعة على آخر رسالة من العميل، فواتساب مش بيسمح برسالة عادية. ابعتله رسالة <b>ببلاش</b> من واتساب لوفينا على تليفون الشركة، ولما يرد تكمل معاه من هنا.`) +
+      (tps.length ? `<div style="margin-top:10px;font-size:13px">أو ابعت رسالة بداية من هنا، والرسالة دي بتتحسب على الشركة بحوالي 3.6 جنيه:</div><div class="tp">${tps.map((t) => `<button data-t="${esc(t.name)}">${esc(t.label)}</button>`).join("")}</div>` : "");
     $("#closed").querySelectorAll("[data-t]").forEach((b) => b.onclick = () => sendTemplate(b.dataset.t));
   }
   setSendIcon();
