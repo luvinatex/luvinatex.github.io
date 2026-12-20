@@ -488,6 +488,7 @@ async function start() {
   $("#login").classList.add("hide"); $("#home").classList.remove("hide"); $("#deskEmpty").classList.remove("hide");
   $("#pane").innerHTML = `<div class="empty"><div class="spin" style="margin:0 auto"></div></div>`;
   try { INFO = await api({ a: "me" }) } catch (e) { return }
+  if (INFO.token && ME) { ME.token = INFO.token; LS.set("lv_me", ME) }
   if (INFO.error) { toast("حصلت مشكلة، جرّب تاني"); return }
   renderNav(); await loadList();
   if (TAB === "board" || TAB === "settings") renderTab();
