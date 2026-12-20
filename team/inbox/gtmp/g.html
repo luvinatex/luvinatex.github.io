@@ -237,7 +237,9 @@ b{font-weight:700}
 
 <script>
 const p = new URLSearchParams(location.search).get("p") || "1";
-document.getElementById("p" + p).classList.add("on");
+const el = document.getElementById("p" + p); el.classList.add("on");
+const Q = new URLSearchParams(location.search);
+if (Q.get("z") === "2") { document.documentElement.style.overflow = "hidden"; el.style.zoom = 2; if (Q.get("h") === "2") el.style.marginTop = "-495px" }
 </script>
 </body>
 </html>
