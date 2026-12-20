@@ -332,7 +332,13 @@ const I = {
 const big = (svg, n) => svg.replace(/width="\d+" height="\d+"/, `width="${n}" height="${n}"`);
 
 function toast(t, ms = 2800) { const el = $("#toast"); el.textContent = t; el.classList.remove("hide"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add("hide"), ms) }
+let BUSY = 0;
 async function api(b) {
+  const w = ["send", "upload", "file", "template", "transfer", "start"].includes(b.a);
+  if (w) BUSY++;
+  try { return await api0(b) } finally { if (w) BUSY-- }
+}
+async function api0(b) {
   const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store" });
   const j = await r.json().catch(() => ({ error: "net" }));
   if (j.error === "revoked") { logout(); throw new Error("revoked") }
@@ -977,6 +983,31 @@ if (innerWidth >= 900 && !window.opener) $("#sideBtn").classList.remove("hide");
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && OPEN && !$("#layer").innerHTML) closeChat() });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && ME && INFO) { if (OPEN) loadThread(false); else if (TAB === "chats" || TAB === "customers") loadList(true) } });
 navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.k) openChat(e.data.k) });
+// Auto-update: when a new version of the app is published, every open phone/computer picks it up
+// by itself within a couple of minutes (waits until nobody is typing, recording or in a menu).
+const UPD = { base: null, need: false };
+async function verTag() {
+  try { const r = await fetch("index.html?u=" + Date.now(), { method: "HEAD", cache: "no-store" }); return r.ok ? (r.headers.get("etag") || r.headers.get("last-modified")) : null } catch (e) { return null }
+}
+async function checkUpd() {
+  const t = await verTag(); if (!t) return;
+  if (!UPD.base) { UPD.base = t; return }
+  if (t !== UPD.base) UPD.need = true;
+  tryUpd();
+}
+async function tryUpd() {
+  if (!UPD.need) return;
+  const typing = ($("#txt")?.value || "").trim(), menu = $("#layer")?.innerHTML;
+  const ae = document.activeElement, field = ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && ae.value;
+  if (REC.r || typing || menu || BUSY > 0 || field) return;
+  UPD.need = false;
+  try { const reg = await navigator.serviceWorker?.getRegistration(); await reg?.update() } catch (e) {}
+  location.reload();
+}
+setInterval(checkUpd, 120000);
+setInterval(tryUpd, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpd() });
+checkUpd();
 (async () => {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
   if (RESET) { ME = null; try { localStorage.removeItem("lv_me") } catch (e) {} $("#reset").classList.remove("hide") }
