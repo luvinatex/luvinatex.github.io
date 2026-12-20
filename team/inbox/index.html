@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>لوفينا · المحادثات</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../icon-512.png">
+<link rel="icon" href="../icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Luvina Inbox">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--bg2:#f6f5f3;--ink:#000;--soft:#6b6b6b;--mute:#9a9a9a;--line:#e8e6e2;--champ:#c9b091;--bub:#f1efeb;--out:#111;--red:#b3261e;--ok:#2f7d4f;
+--f:'Alexandria','SF Arabic','Segoe UI',Tahoma,sans-serif;--n:'Inter','Helvetica Neue',Arial,sans-serif;--safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.hide{display:none!important}
+.num{font-family:var(--n);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+/* login */
+#login{min-height:100%;display:grid;place-items:center;padding:28px}
+.lbox{width:100%;max-width:360px;text-align:center}
+.lbox img{height:30px;margin-bottom:10px}
+.lbox .sub{color:var(--soft);font-size:13px;margin-bottom:28px;letter-spacing:.02em}
+.in{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;outline:none;font-size:16px;margin-bottom:10px}
+.in:focus{border-color:#000}
+.cta{width:100%;padding:14px;border-radius:14px;background:#000;color:#fff;font-weight:600;font-size:16px}
+.cta:disabled{opacity:.5}
+.err{color:var(--red);font-size:13px;min-height:20px;margin-top:10px}
+/* shell */
+#app{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:calc(10px + var(--safe-t)) 16px 10px;background:#000;color:#fff}
+header img{height:16px}
+header .sp{flex:1}
+.av{display:flex;align-items:center;gap:8px;font-size:12px;color:#ddd}
+.sw{width:38px;height:22px;border-radius:22px;background:#444;position:relative;transition:.2s}
+.sw:after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--champ)}
+.sw.on:after{right:19px}
+.ib{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.tabs{display:flex;gap:6px;padding:10px 12px 0;background:#000;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 14px 11px;color:#aaa;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.on{color:#fff;border-color:var(--champ)}
+.tab .c{font-family:var(--n);font-size:11px;background:var(--champ);color:#000;border-radius:10px;padding:1px 6px;margin-inline-start:4px}
+.search{padding:10px 12px;border-bottom:1px solid var(--line)}
+.search input{width:100%;padding:10px 14px;border-radius:12px;border:0;background:var(--bg2);outline:none;font-size:15px}
+main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.banner{margin:10px 12px 0;padding:10px 12px;border-radius:12px;background:var(--bg2);font-size:13px;color:#333;display:flex;gap:10px;align-items:center}
+.banner button{margin-inline-start:auto;background:#000;color:#fff;padding:6px 12px;border-radius:10px;font-size:13px;white-space:nowrap}
+.row{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center;width:100%;text-align:right}
+.row:active{background:var(--bg2)}
+.ava{width:46px;height:46px;border-radius:50%;background:#000;color:var(--champ);display:grid;place-items:center;font-weight:600;flex:0 0 46px;font-size:17px}
+.rmain{flex:1;min-width:0}
+.rtop{display:flex;gap:8px;align-items:baseline}
+.rname{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtime{font-size:12px;color:var(--mute)}
+.rtime.u{color:#000;font-weight:600}
+.rbot{display:flex;gap:8px;align-items:center;margin-top:2px}
+.rlast{flex:1;min-width:0;color:var(--soft);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{min-width:20px;height:20px;border-radius:10px;background:#000;color:#fff;font-family:var(--n);font-size:11px;display:grid;place-items:center;padding:0 6px}
+.tag{font-size:11px;padding:1px 8px;border-radius:8px;background:var(--bg2);color:#333;white-space:nowrap}
+.tag.red{background:#fbe9e7;color:var(--red)}
+.tag.gold{background:#f4ede3;color:#6d5532}
+.empty{padding:60px 30px;text-align:center;color:var(--soft);font-size:14px}
+.fab{position:fixed;left:18px;bottom:calc(20px + var(--safe-b));width:56px;height:56px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
+/* thread */
+#th{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;z-index:20}
+#th header{gap:8px}
+.tinfo{flex:1;min-width:0}
+.tinfo b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tinfo small{color:#bbb;font-size:12px}
+#msgs{flex:1;overflow:auto;padding:12px 10px;background:var(--bg2);display:flex;flex-direction:column;gap:4px}
+.day{align-self:center;font-size:11.5px;color:var(--soft);background:#fff;border-radius:8px;padding:2px 10px;margin:8px 0}
+.m{max-width:82%;padding:7px 10px 5px;border-radius:12px;font-size:14.5px;white-space:pre-wrap;word-wrap:break-word;position:relative}
+.m.c{align-self:flex-start;background:#fff;border-top-right-radius:4px}
+.m.o{align-self:flex-end;background:var(--out);color:#fff;border-top-left-radius:4px}
+.m.o.bot{background:#e9e6e1;color:#111}
+.m .w{display:block;font-size:11px;font-weight:600;color:var(--champ);margin-bottom:2px}
+.m.bot .w{color:#7a6446}
+.m .t{display:block;text-align:left;font-size:10.5px;opacity:.6;margin-top:2px}
+.m.note{font-style:italic;opacity:.85}
+.adbox{align-self:center;max-width:92%;font-size:12px;color:#5b4a33;background:#f4ede3;border-radius:10px;padding:6px 10px;margin-bottom:6px}
+.wclosed{padding:10px 12px;background:#fff8e6;border-top:1px solid #f0e2b8;font-size:13px;color:#5c4813}
+.wclosed .tp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wclosed .tp button{background:#000;color:#fff;border-radius:10px;padding:6px 12px;font-size:13px}
+.comp{display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + var(--safe-b));border-top:1px solid var(--line);background:#fff}
+.comp textarea{flex:1;resize:none;max-height:130px;min-height:42px;padding:10px 14px;border-radius:21px;border:1px solid var(--line);outline:none;font-size:16px;line-height:1.4;background:#fff}
+.cbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:0 0 42px}
+.cbtn.send{background:#000;color:#fff}
+.cbtn.att{color:#000;border:1px solid var(--line)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;display:flex;align-items:flex-end}
+.sheet .box{width:100%;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + var(--safe-b));max-height:80vh;overflow:auto}
+.sheet h3{font-size:16px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:right;padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:15px}
+.opt small{display:block;color:var(--soft);font-size:12px}
+.sheet .row2{display:flex;gap:8px;margin-top:6px}
+.sheet .row2 button{flex:1}
+.ghost{padding:13px;border-radius:14px;border:1px solid var(--line);font-weight:500}
+/* board */
+.cards{padding:12px;display:grid;gap:10px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h4{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:10px}
+.card h4 .dot{width:8px;height:8px;border-radius:50%;background:#ccc}
+.card h4 .dot.on{background:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{background:var(--bg2);border-radius:12px;padding:8px 10px}
+.st b{display:block;font-family:var(--n);font-size:18px}
+.st span{font-size:11.5px;color:var(--soft)}
+.st.warn b{color:var(--red)}
+.ctl{display:flex;gap:16px;align-items:center;margin-top:12px;font-size:13px;color:#333;flex-wrap:wrap}
+.ctl label{display:flex;align-items:center;gap:8px}
+.ctl .sw{background:#ccc}
+.ctl .sw.on{background:#000}
+.sec{padding:16px 14px 4px;font-size:13px;color:var(--soft)}
+.toast{position:fixed;bottom:calc(90px + var(--safe-b));left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<section id="login" class="hide">
+  <div class="lbox">
+    <img src="../../logo/luvina-wordmark-black.svg" alt="LUVINA">
+    <div class="sub">صندوق محادثات فريق المبيعات</div>
+    <input class="in" id="lu" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="off">
+    <input class="in" id="lp" type="password" placeholder="الباسورد" autocomplete="current-password">
+    <button class="cta" id="lbtn">دخول</button>
+    <div class="err" id="lerr"></div>
+  </div>
+</section>
+
+<section id="app" class="hide">
+  <header>
+    <img src="../../logo/luvina-wordmark-white.svg" alt="LUVINA">
+    <span class="sp"></span>
+    <button class="av" id="avBtn" title="متاح لعملاء جداد"><span id="avTxt">متاح</span><span class="sw" id="avSw"></span></button>
+    <button class="ib" id="menuBtn" aria-label="القايمة"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="search"><input id="q" placeholder="دوّر باسم العميل أو الرسالة"></div>
+  <main id="main"></main>
+  <button class="fab" id="fab" aria-label="محادثة جديدة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+</section>
+
+<section id="th" class="hide">
+  <header>
+    <button class="ib" id="back" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="ava" id="tAva" style="width:38px;height:38px;flex-basis:38px;font-size:15px"></div>
+    <div class="tinfo"><b id="tName"></b><small id="tSub"></small></div>
+    <button class="ib hide" id="tMore" aria-label="نقل العميل"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
+  </header>
+  <div id="msgs"></div>
+  <div class="wclosed hide" id="wclosed"></div>
+  <div class="comp" id="comp">
+    <button class="cbtn att" id="attBtn" aria-label="ملف"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5l-8.5 8.5a5 5 0 01-7-7L14 4.5a3.3 3.3 0 014.7 4.7L10.2 17.7a1.7 1.7 0 01-2.4-2.4L15.5 7.6"/></svg></button>
+    <textarea id="txt" rows="1" placeholder="اكتب رسالة"></textarea>
+    <button class="cbtn send" id="sendBtn" aria-label="إرسال"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.4-7.5a1 1 0 000-1.8L3.4 3.6a1 1 0 00-1.4 1.2L4.6 12l-2.6 7.2a1 1 0 001.4 1.2z" transform="scale(-1,1) translate(-24,0)"/></svg></button>
+  </div>
+</section>
+
+<div id="sheet" class="sheet hide"><div class="box" id="sheetBox"></div></div>
+<div id="toast" class="toast hide"></div>
+
+<script>
+const API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/inbox";
+const TEAM_API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/team";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch (e) { return d } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
+let ME = LS.get("lv_me", null), INFO = null, TAB = "mine", CHATS = [], OPEN = null, TH = null, listTimer = null, thTimer = null, sending = false;
+
+function toast(t, ms = 2600) { const el = $("#toast"); el.textContent = t; el.classList.remove("hide"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add("hide"), ms) }
+async function api(b) {
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store" });
+  const j = await r.json().catch(() => ({ error: "net" }));
+  if (j.error === "revoked") { logout(); throw new Error("revoked") }
+  return j;
+}
+const cairo = (d) => new Date(new Date(d).toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
+function hm(d) { const x = cairo(d); let h = x.getHours(), m = String(x.getMinutes()).padStart(2, "0"); const ap = h >= 12 ? "م" : "ص"; h = h % 12 || 12; return `${h}:${m} ${ap}` }
+function when(d) {
+  if (!d) return ""; const x = cairo(d), now = cairo(new Date());
+  const days = Math.floor((new Date(now.toDateString()) - new Date(x.toDateString())) / 864e5);
+  if (days === 0) return hm(d); if (days === 1) return "امبارح";
+  if (days < 7) return ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"][x.getDay()];
+  return `${x.getDate()}/${x.getMonth() + 1}`;
+}
+function dayLabel(d) { const x = cairo(d), now = cairo(new Date()); const days = Math.floor((new Date(now.toDateString()) - new Date(x.toDateString())) / 864e5); if (days === 0) return "النهارده"; if (days === 1) return "امبارح"; return `${x.getDate()}/${x.getMonth() + 1}/${x.getFullYear()}` }
+const initial = (n) => { const s = String(n || "").replace(/[^\p{L}\p{N}]/gu, ""); return s ? s[0].toUpperCase() : "•" };
+const isNote = (t) => /^\[[^\]]+\]$/.test(String(t || "").trim());
+
+/* ---------- login ---------- */
+async function login() {
+  const u = $("#lu").value.trim().toLowerCase(), p = $("#lp").value;
+  if (!u || !p) return;
+  $("#lbtn").disabled = true; $("#lerr").textContent = "";
+  try {
+    const r = await fetch(TEAM_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "login", u, p }) });
+    const j = await r.json();
+    if (j.error === "locked") $("#lerr").textContent = "محاولات كتير غلط، جرّب كمان ربع ساعة.";
+    else if (!j.token) $("#lerr").textContent = "اسم المستخدم أو الباسورد غلط.";
+    else { ME = { ...j.me, token: j.token }; LS.set("lv_me", ME); $("#lp").value = ""; start() }
+  } catch (e) { $("#lerr").textContent = "مفيش اتصال، جرّب تاني." }
+  $("#lbtn").disabled = false;
+}
+function logout() { ME = null; try { localStorage.removeItem("lv_me") } catch (e) {} clearInterval(listTimer); clearInterval(thTimer); $("#app").classList.add("hide"); $("#th").classList.add("hide"); $("#login").classList.remove("hide") }
+
+/* ---------- main ---------- */
+async function start() {
+  $("#login").classList.add("hide"); $("#app").classList.remove("hide");
+  try { INFO = await api({ a: "me" }) } catch (e) { return }
+  if (INFO.error) { toast("حصلت مشكلة، جرّب تاني"); return }
+  renderTabs(); setAv(INFO.me.available);
+  await loadList();
+  clearInterval(listTimer); listTimer = setInterval(() => { if (!document.hidden && $("#th").classList.contains("hide")) loadList(true) }, 15000);
+  const k = new URLSearchParams(location.hash.slice(1)).get("k"); if (k) openChat(k);
+}
+function renderTabs() {
+  const t = [["mine", "عملائي"]];
+  if (INFO.me.mgr) t.push(["all", "كل الفريق"], ["unassigned", "مش موزّعين"], ["board", "اللوحة"]);
+  $("#tabs").innerHTML = t.map(([k, l]) => `<button class="tab ${k === TAB ? "on" : ""}" data-t="${k}">${l}<span class="c hide" id="c_${k}"></span></button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach((b) => b.onclick = () => { TAB = b.dataset.t; renderTabs(); loadList() });
+}
+function setAv(on) { INFO.me.available = on; $("#avSw").classList.toggle("on", !!on); $("#avTxt").textContent = on ? "متاح" : "مش متاح" }
+$("#avBtn").onclick = async () => { const on = !INFO.me.available; setAv(on); const j = await api({ a: "available", on }); if (!j.ok) setAv(!on); else toast(on ? "هتوصلك عملاء جداد بالدور" : "مش هتوصلك عملاء جداد لحد ما ترجع متاح") };
+
+async function loadList(quiet) {
+  $("#fab").classList.toggle("hide", TAB === "board");
+  $(".search").classList.toggle("hide", TAB === "board");
+  if (TAB === "board") return loadBoard();
+  if (!quiet) $("#main").innerHTML = `<div class="empty">بيحمّل…</div>`;
+  const j = await api({ a: "list", scope: TAB });
+  if (j.error) { $("#main").innerHTML = `<div class="empty">حصلت مشكلة في التحميل</div>`; return }
+  CHATS = j.chats || []; renderList();
+}
+function pushBanner() {
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+    const ios = /iphone|ipad/i.test(navigator.userAgent);
+    return ios ? `<div class="banner">عشان التنبيهات توصلك: من سفاري دوس مشاركة ثم «إضافة للشاشة الرئيسية»، وافتح الصندوق من الأيقونة.</div>` : "";
+  }
+  if (Notification.permission === "granted") return "";
+  if (Notification.permission === "denied") return `<div class="banner">التنبيهات مقفولة من إعدادات الموبايل لموقع لوفينا.</div>`;
+  return `<div class="banner">فعّل التنبيهات عشان يوصلك كل عميل جديد ورسالة جديدة. <button id="pushBtn">فعّل</button></div>`;
+}
+function renderList() {
+  const q = $("#q").value.trim().toLowerCase();
+  let list = CHATS;
+  if (q) list = list.filter((c) => (c.name + " " + c.last + " " + (c.rep_name || "")).toLowerCase().includes(q));
+  const unread = CHATS.filter((c) => c.unread > 0).length;
+  const cEl = $("#c_" + TAB); if (cEl) { cEl.textContent = unread; cEl.classList.toggle("hide", !unread) }
+  let h = pushBanner();
+  if (INFO.settings.mode === "test" && INFO.me.admin) h += `<div class="banner">الصندوق على وضع التجربة: العملاء الجداد بيتوزعوا من أرقام التجربة بس.</div>`;
+  if (!list.length) h += `<div class="empty">${TAB === "mine" ? "مفيش عملاء ليك لسه. أول ما عميل جديد يكتب، هيظهر هنا." : "مفيش محادثات هنا."}</div>`;
+  h += list.map((c) => {
+    const tags = [];
+    if (c.waiting) tags.push(`<span class="tag red">مستني رد</span>`);
+    else if (c.handoff) tags.push(`<span class="tag red">البوت حوّله</span>`);
+    if (TAB !== "mine" && c.rep_name) tags.push(`<span class="tag">${esc(c.rep_name)}</span>`);
+    if (c.reason === "outreach") tags.push(`<span class="tag gold">بدأتها إنت</span>`);
+    const who = c.last_sender === "bot" ? "البوت: " : c.last_sender === "team" ? "الفريق: " : "";
+    return `<button class="row" data-k="${esc(c.k)}"><span class="ava">${esc(initial(c.name))}</span><span class="rmain">
+      <span class="rtop"><span class="rname">${esc(c.name)}</span><span class="rtime ${c.unread ? "u" : ""}">${esc(when(c.last_at))}</span></span>
+      <span class="rbot"><span class="rlast">${esc(who + c.last)}</span>${tags.join("")}${c.unread ? `<span class="badge">${c.unread}</span>` : ""}</span>
+    </span></button>`;
+  }).join("");
+  $("#main").innerHTML = h;
+  $("#main").querySelectorAll(".row").forEach((r) => r.onclick = () => openChat(r.dataset.k));
+  const pb = $("#pushBtn"); if (pb) pb.onclick = enablePush;
+}
+$("#q").oninput = renderList;
+
+/* ---------- thread ---------- */
+async function openChat(k) {
+  OPEN = k; history.replaceState(null, "", "#k=" + k);
+  $("#th").classList.remove("hide"); $("#msgs").innerHTML = `<div class="day">بيحمّل…</div>`;
+  $("#tName").textContent = ""; $("#tSub").textContent = ""; $("#wclosed").classList.add("hide");
+  await loadThread(true);
+  clearInterval(thTimer); thTimer = setInterval(() => { if (!document.hidden && OPEN) loadThread(false) }, 5000);
+}
+function closeChat() { OPEN = null; TH = null; clearInterval(thTimer); history.replaceState(null, "", location.pathname); $("#th").classList.add("hide"); loadList(true) }
+$("#back").onclick = closeChat;
+window.addEventListener("popstate", () => { if (OPEN) closeChat() });
+
+async function loadThread(first) {
+  const k = OPEN; const j = await api({ a: "thread", k });
+  if (k !== OPEN) return;
+  if (j.error) { $("#msgs").innerHTML = `<div class="day">${j.error === "not_yours" ? "العميل ده مش معاك" : "حصلت مشكلة"}</div>`; return }
+  const prevLast = TH?.msgs?.length ? TH.msgs[TH.msgs.length - 1].id : 0;
+  TH = j;
+  $("#tAva").textContent = initial(j.name); $("#tName").textContent = j.name;
+  $("#tSub").textContent = [j.phone !== j.name ? j.phone : "", INFO.me.mgr && j.rep_name ? "مع " + j.rep_name : ""].filter(Boolean).join(" · ");
+  $("#tMore").classList.toggle("hide", !INFO.me.mgr);
+  const newLast = j.msgs.length ? j.msgs[j.msgs.length - 1].id : 0;
+  if (first || newLast !== prevLast) renderMsgs(first);
+  renderWindow();
+}
+function renderMsgs(first) {
+  const box = $("#msgs"); const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  let h = "", lastDay = "";
+  if (TH.ad) h += `<div class="adbox">جه من إعلان: ${esc(String(TH.ad).slice(0, 140))}</div>`;
+  for (const m of TH.msgs) {
+    const d = dayLabel(m.at); if (d !== lastDay) { h += `<div class="day">${d}</div>`; lastDay = d }
+    const out = m.s !== "customer";
+    const cls = "m " + (out ? "o" : "c") + (m.s === "bot" ? " bot" : "") + (isNote(m.t) ? " note" : "");
+    const w = m.s === "bot" ? "البوت" : m.s === "team" ? (m.who || "الفريق") : "";
+    h += `<div class="${cls}">${w ? `<span class="w">${esc(w)}</span>` : ""}${esc(m.t)}<span class="t num">${esc(hm(m.at))}</span></div>`;
+  }
+  if (!TH.msgs.length) h += `<div class="day">مفيش رسايل لسه</div>`;
+  box.innerHTML = h;
+  if (first || atBottom) box.scrollTop = box.scrollHeight;
+}
+function renderWindow() {
+  const closed = TH.window_min <= 0;
+  $("#comp").classList.toggle("hide", closed);
+  const w = $("#wclosed");
+  if (!closed) { w.classList.add("hide"); return }
+  const tps = (INFO.templates || []);
+  w.innerHTML = `${TH.msgs.length ? "عدّت 24 ساعة من آخر رسالة من العميل، فواتساب مش بيسمح بكلام حر." : "دي محادثة جديدة، وواتساب بيسمح تبدأها برسالة بداية معتمدة بس."} أول ما العميل يرد، تقدر تكتب له عادي.
+    <div class="tp">${tps.length ? tps.map((t) => `<button data-n="${esc(t.name)}">${esc(t.label || t.name)}</button>`).join("") : `<span>رسايل البداية لسه مستنية موافقة ميتا.</span>`}</div>`;
+  w.classList.remove("hide");
+  w.querySelectorAll("button[data-n]").forEach((b) => b.onclick = () => confirmTemplate(b.dataset.n));
+}
+function confirmTemplate(name) {
+  const t = (INFO.templates || []).find((x) => x.name === name); if (!t) return;
+  sheet(`<h3>تبعت رسالة البداية دي؟</h3><div class="opt" style="white-space:pre-wrap">${esc(t.text || t.label)}</div>
+    <div class="row2"><button class="cta" id="tpGo">ابعت</button><button class="ghost" id="tpNo">رجوع</button></div>`);
+  $("#tpNo").onclick = closeSheet;
+  $("#tpGo").onclick = async () => { closeSheet(); const j = await api({ a: "template", k: OPEN, name }); toast(j.ok ? "اتبعتت" : "ماتبعتتش، جرّب تاني"); loadThread(false) };
+}
+const txt = $("#txt");
+txt.addEventListener("input", () => { txt.style.height = "auto"; txt.style.height = Math.min(130, txt.scrollHeight) + "px" });
+async function sendNow() {
+  const t = txt.value.trim(); if (!t || sending || !OPEN) return;
+  sending = true; $("#sendBtn").style.opacity = .5;
+  TH.msgs.push({ id: -1, s: "team", t, at: new Date().toISOString(), who: ME.name }); renderMsgs(true);
+  txt.value = ""; txt.style.height = "auto";
+  try {
+    const j = await api({ a: "send", k: OPEN, text: t });
+    if (!j.ok) {
+      const why = j.result === "window_closed" ? "عدّت 24 ساعة من آخر رسالة من العميل" : j.result === "same_text_sent_recently" ? "نفس الرسالة اتبعتت من شوية" : "الرسالة ماتبعتتش";
+      toast(why, 3500); txt.value = t;
+    }
+  } catch (e) { toast("مفيش اتصال، الرسالة ماتبعتتش"); txt.value = t }
+  sending = false; $("#sendBtn").style.opacity = 1; loadThread(false);
+}
+$("#sendBtn").onclick = sendNow;
+txt.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches) { e.preventDefault(); sendNow() } });
+$("#attBtn").onclick = () => {
+  const fs = INFO.files || [];
+  sheet(`<h3>ابعت ملف من ملفات لوفينا</h3>${fs.map((f) => `<button class="opt" data-k="${esc(f.key)}">${esc(f.label)}<small>PDF</small></button>`).join("")}<button class="ghost" style="width:100%" id="fNo">رجوع</button>`);
+  $("#fNo").onclick = closeSheet;
+  $("#sheetBox").querySelectorAll("button[data-k]").forEach((b) => b.onclick = async () => {
+    closeSheet(); toast("بيتبعت…"); const j = await api({ a: "file", k: OPEN, key: b.dataset.k });
+    toast(j.ok ? "الملف اتبعت" : j.result === "window_closed" ? "عدّت 24 ساعة من آخر رسالة من العميل" : "الملف ماتبعتش"); loadThread(false);
+  });
+};
+$("#tMore").onclick = () => {
+  const reps = (INFO.reps || []).filter((r) => r.active);
+  sheet(`<h3>انقل العميل لـ</h3>${reps.map((r) => `<button class="opt" data-u="${esc(r.u)}">${esc(r.name)}${r.u === TH.rep ? "<small>معاه دلوقتي</small>" : ""}</button>`).join("")}<button class="ghost" style="width:100%" id="trNo">رجوع</button>`);
+  $("#trNo").onclick = closeSheet;
+  $("#sheetBox").querySelectorAll("button[data-u]").forEach((b) => b.onclick = async () => {
+    closeSheet(); const j = await api({ a: "transfer", k: OPEN, to: b.dataset.u }); toast(j.ok ? "العميل اتنقل" : "مااتنقلش"); loadThread(false);
+  });
+};
+
+/* ---------- new chat ---------- */
+$("#fab").onclick = () => {
+  sheet(`<h3>محادثة جديدة برقم لوفينا</h3><input class="in num" id="np" inputmode="tel" placeholder="01xxxxxxxxx" style="text-align:left">
+    <div class="err" id="nerr"></div><div class="row2"><button class="cta" id="nGo">افتح المحادثة</button><button class="ghost" id="nNo">رجوع</button></div>`);
+  $("#np").focus(); $("#nNo").onclick = closeSheet;
+  $("#nGo").onclick = async () => {
+    const j = await api({ a: "start", phone: $("#np").value });
+    if (j.error === "bad_phone") return $("#nerr").textContent = "الرقم مش مظبوط";
+    if (j.error === "taken") return $("#nerr").textContent = `العميل ده مع ${j.rep_name}. لو محتاج تكلمه، اطلب من المديرة تنقله لك.`;
+    if (!j.ok) return $("#nerr").textContent = "حصلت مشكلة، جرّب تاني";
+    closeSheet(); openChat(j.k);
+  };
+};
+
+/* ---------- board ---------- */
+async function loadBoard() {
+  $("#main").innerHTML = `<div class="empty">بيحمّل…</div>`;
+  const j = await api({ a: "board" });
+  if (j.error) { $("#main").innerHTML = `<div class="empty">حصلت مشكلة</div>`; return }
+  const reps = j.reps || [];
+  let h = `<div class="sec">الأرقام من توزيع الصندوق، والمبيعات من برنامج الفواتير لعملاء كل سيلز (آخر 30 يوم).</div><div class="cards">`;
+  h += reps.map((r) => `<div class="card"><h4><span class="dot ${r.available && r.in_rotation ? "on" : ""}"></span>${esc(r.name)}${r.manager ? ` <span class="tag">مدير</span>` : ""}</h4>
+    <div class="stats">
+      <div class="st"><b>${r.new_today}</b><span>جداد النهارده</span></div>
+      <div class="st"><b>${r.new_7d}</b><span>جداد الأسبوع</span></div>
+      <div class="st ${r.waiting ? "warn" : ""}"><b>${r.waiting}</b><span>مستنيين رد</span></div>
+      <div class="st"><b>${r.owned}</b><span>كل عملاؤه</span></div>
+      <div class="st"><b>${r.avg_first_reply_min ?? "—"}</b><span>دقايق لأول رد</span></div>
+      <div class="st"><b>${Number(r.sales_30d || 0).toLocaleString("en-US")}</b><span>${r.invoices_30d} فاتورة</span></div>
+    </div>
+    ${INFO.me.admin ? `<div class="ctl">
+      <label><span class="sw ${r.in_rotation ? "on" : ""}" data-u="${esc(r.u)}" data-f="in_rotation"></span>بياخد عملاء جداد</label>
+      <label><span class="sw ${r.available ? "on" : ""}" data-u="${esc(r.u)}" data-f="available"></span>متاح</label>
+      <label><span class="sw ${r.manager ? "on" : ""}" data-u="${esc(r.u)}" data-f="manager"></span>يشوف الكل</label></div>` : ""}
+  </div>`).join("");
+  h += `</div>`;
+  if (INFO.me.admin) h += `<div class="sec">التشغيل</div><div class="cards"><div class="card">
+    <div class="ctl" style="margin-top:0"><label><span class="sw ${INFO.settings.mode === "live" ? "on" : ""}" id="liveSw"></span>توزيع كل العملاء الجداد</label></div>
+    <div style="font-size:12.5px;color:var(--soft);margin-top:8px">وهو مقفول، الصندوق بيوزع أرقام التجربة بس: <span class="num">${esc((INFO.settings.test_numbers || []).map((x) => "0" + String(x).slice(2)).join(", "))}</span></div>
+    <input class="in num" id="tnums" style="margin-top:10px;text-align:left" placeholder="أرقام التجربة، بينهم فاصلة" value="${esc((INFO.settings.test_numbers || []).map((x) => "0" + String(x).slice(2)).join(", "))}">
+    <button class="ghost" id="tnSave" style="width:100%">احفظ أرقام التجربة</button></div></div>`;
+  $("#main").innerHTML = h;
+  $("#main").querySelectorAll(".sw[data-u]").forEach((s) => s.onclick = async () => {
+    const on = !s.classList.contains("on"); s.classList.toggle("on", on);
+    const j = await api({ a: "rep", target: s.dataset.u, [s.dataset.f]: on }); if (!j.ok) { s.classList.toggle("on", !on); toast("ماتحفظش") }
+  });
+  const ls = $("#liveSw"); if (ls) ls.onclick = () => {
+    const on = INFO.settings.mode !== "live";
+    sheet(`<h3>${on ? "تشغّل التوزيع على كل العملاء الجداد؟" : "ترجّع الصندوق لوضع التجربة؟"}</h3><div style="font-size:14px;color:#333;margin-bottom:14px">${on ? "من اللحظة دي، كل عميل جديد يكتب على رقم لوفينا هيتسجل على سيلز بالدور، والسيلز هيوصله تنبيه. البوت هيكمل يرد زي ما هو." : "العملاء الجداد هيبطلوا يتوزعوا، واللي اتوزعوا قبل كده هيفضلوا مع أصحابهم."}</div>
+      <div class="row2"><button class="cta" id="mGo">${on ? "شغّل" : "رجّع للتجربة"}</button><button class="ghost" id="mNo">رجوع</button></div>`);
+    $("#mNo").onclick = closeSheet;
+    $("#mGo").onclick = async () => { closeSheet(); const j = await api({ a: "mode", mode: on ? "live" : "test" }); if (j.ok) { INFO.settings.mode = on ? "live" : "test"; toast(on ? "التوزيع شغال على كل العملاء" : "رجع لوضع التجربة") } loadBoard() };
+  };
+  const tn = $("#tnSave"); if (tn) tn.onclick = async () => {
+    const nums = $("#tnums").value.split(/[,،\s]+/).filter(Boolean);
+    const j = await api({ a: "mode", test_numbers: nums }); if (j.ok) { INFO = await api({ a: "me" }); toast("اتحفظت"); loadBoard() }
+  };
+}
+
+/* ---------- menu ---------- */
+$("#menuBtn").onclick = () => {
+  sheet(`<h3>${esc(ME.name)}</h3>
+    <button class="opt" id="mPush">التنبيهات<small>${("Notification" in window) ? (Notification.permission === "granted" ? "شغالة، دوس عشان تجرّبها" : "دوس عشان تفعّلها") : "افتح الصندوق من أيقونة الشاشة الرئيسية"}</small></button>
+    <button class="opt" id="mTeam">مساعد المبيعات<small>الأسعار والشرائح والسكريبتات</small></button>
+    <button class="opt" id="mOut">خروج</button>
+    <button class="ghost" style="width:100%" id="mNo">رجوع</button>`);
+  $("#mNo").onclick = closeSheet;
+  $("#mTeam").onclick = () => location.href = "../";
+  $("#mOut").onclick = () => { closeSheet(); logout() };
+  $("#mPush").onclick = async () => { closeSheet(); if (("Notification" in window) && Notification.permission === "granted") { await enablePush(); const j = await api({ a: "push_test" }); toast(j.ok ? "بعتنا تنبيه تجربة" : "التنبيه ماوصلش، جرّب تفعّلها تاني") } else enablePush() };
+};
+
+/* ---------- push ---------- */
+function b64(s) { const p = "=".repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map((c) => c.charCodeAt(0))) }
+async function enablePush() {
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) { toast("على الآيفون: ضيف الصندوق للشاشة الرئيسية من سفاري وافتحه من الأيقونة", 4500); return }
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { toast("التنبيهات لسه مقفولة"); renderList(); return }
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(INFO.vapid) });
+    const j = await api({ a: "push", sub: sub.toJSON() });
+    toast(j.ok ? "التنبيهات اتفعّلت" : "حصلت مشكلة في التنبيهات"); if (TAB !== "board") renderList();
+  } catch (e) { toast("التنبيهات ماتفعّلتش على الموبايل ده") }
+}
+
+/* ---------- sheet ---------- */
+function sheet(h) { $("#sheetBox").innerHTML = h; $("#sheet").classList.remove("hide") }
+function closeSheet() { $("#sheet").classList.add("hide") }
+$("#sheet").onclick = (e) => { if (e.target.id === "sheet") closeSheet() };
+
+$("#lbtn").onclick = login; $("#lp").addEventListener("keydown", (e) => { if (e.key === "Enter") login() });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && ME) { if (OPEN) loadThread(false); else if (INFO) loadList(true) } });
+navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.k) openChat(e.data.k) });
+(async () => {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+  if (ME && ME.token) start(); else $("#login").classList.remove("hide");
+})();
+</script>
+</body>
+</html>

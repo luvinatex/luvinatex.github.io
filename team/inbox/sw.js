@@ -1,0 +1,27 @@
+// Luvina Inbox service worker: app shell cache + WhatsApp-style notifications.
+const C = "luvina-inbox-v1";
+const CORE = ["./", "index.html", "manifest.json"];
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())) });
+self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== C && x.startsWith("luvina-inbox")).map((x) => caches.delete(x)))).then(() => self.clients.claim())) });
+self.addEventListener("fetch", (e) => {
+  const r = e.request; if (r.method !== "GET") return;
+  const u = new URL(r.url); if (u.origin !== location.origin) return;
+  // network first, cache when offline
+  e.respondWith(fetch(r).then((res) => { if (res && res.ok) { const cp = res.clone(); caches.open(C).then((c) => c.put(r, cp)) } return res }).catch(() => caches.match(r, { ignoreSearch: true })));
+});
+self.addEventListener("push", (e) => {
+  let d = {}; try { d = e.data ? e.data.json() : {} } catch (x) { d = { title: "لوفينا", body: e.data ? e.data.text() : "" } }
+  e.waitUntil(self.registration.showNotification(d.title || "لوفينا", {
+    body: d.body || "", tag: d.tag || "inbox", renotify: true, dir: "rtl", lang: "ar",
+    icon: "../icon-192.png", badge: "../icon-192.png", data: { k: d.k || null },
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const k = e.notification.data && e.notification.data.k;
+  const url = new URL(k ? "./#k=" + k : "./", self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then((ws) => {
+    for (const w of ws) { if (w.url.startsWith(self.registration.scope)) { w.focus(); if (k) w.postMessage({ k }); return } }
+    return clients.openWindow(url);
+  }));
+});
