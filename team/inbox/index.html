@@ -412,6 +412,7 @@ async function start() {
   try { INFO = await api({ a: "me" }) } catch (e) { return }
   if (INFO.error) { toast("حصلت مشكلة، جرّب تاني"); return }
   renderNav(); await loadList();
+  if (TAB === "board" || TAB === "settings") renderTab();
   clearInterval(listTimer); listTimer = setInterval(() => { if (!document.hidden && $("#chat").classList.contains("hide") && (TAB === "chats" || TAB === "customers")) loadList(true) }, 10000);
   const k = new URLSearchParams(location.hash.slice(1)).get("k"); if (k) openChat(k);
 }
@@ -501,7 +502,7 @@ $("#q").addEventListener("input", () => renderTab());
 
 function renderCustomers() {
   const q = $("#q").value.trim();
-  const mine = CHATS.filter((c) => (c.rep === ME.u) && (!q || c.name.includes(q)));
+  const mine = CHATS.filter((c) => (c.rep === INFO.me.u) && (!q || c.name.includes(q)));
   const locked = mine.filter((c) => c.locked), trial = mine.filter((c) => !c.locked).sort((a, b) => (a.days_left ?? 99) - (b.days_left ?? 99));
   let h = `<div class="sec">في فترة السبع أيام (${trial.length})</div>`;
   h += trial.length ? trial.map((c) => `<button class="row" data-k="${esc(c.k)}">${avatar()}<span class="rb"><span class="r1"><b>${esc(c.name)}</b><span class="tagd ${c.proof === "mismatch" ? "bad" : ""}">${c.proof === "mismatch" ? "فاتورة مش مطابقة" : c.proof === "pending" ? "الفاتورة بتتراجع" : daysTxt(c.days_left ?? 7)}</span></span><span class="r2"><span class="p"><span>ابعت فاتورته PDF في المحادثة عشان يفضل معاك</span></span></span></span></button>`).join("")
