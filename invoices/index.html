@@ -742,7 +742,7 @@ function b64d(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.
 async function gh(cfg,path,opt){const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},(opt||{}).headers||{})}));return r}
 async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:sessionStorage.getItem(LV_TOK)});
   if(!cfg.repo){syncState={s:'off',msg:'محفوظ على الجهاز بس'};paintSync();checkClaim();return}
-  if(!cfg.token){syncState={s:'bad',msg:cfg.enc?'المزامنة واقفة — ادخل كود المزامنة تاني من «المزيد»':'المزامنة محتاجة كود المزامنة'};paintSync();checkClaim();return}
+  if(!cfg.token){syncState={s:'bad',msg:cfg.enc?'الفواتير محفوظة على الجهاز — هتتزامن لما صاحب اللابتوب يفتح بكلمة سره':'المزامنة محتاجة كود المزامنة'};paintSync();checkClaim();return}
   if(!navigator.onLine){syncState={s:'wait',msg:'من غير نت — محفوظ على الجهاز'};paintSync();checkClaim();return}
   if(syncing){scheduleSync();return}syncing=true;syncState={s:'busy',msg:'بيتزامن...'};paintSync();
   try{for(let t=0;t<4;t++){
