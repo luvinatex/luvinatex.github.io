@@ -108,51 +108,29 @@ table.t tr.click:hover td{background:#fafafa}
 </style>
 </head>
 <body>
-<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif">
-  <form id="gateF" style="background:#fff;border:1px solid #e5e5e5;border-radius:16px;padding:32px 28px;width:min(340px,90vw);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.06)">
-    <img src="/logo/luvina-wordmark-black.svg" alt="LUVINA" width="109" height="24" style="display:block;height:24px;width:auto;margin:4px auto 0">
-    <div style="color:#767676;font-size:13px;margin:12px 0 20px">برنامج الفواتير — للفريق فقط</div>
-    <input id="gateP" type="password" placeholder="كلمة السر" autocomplete="current-password" style="width:100%;padding:12px 14px;border:1px solid #e5e5e5;border-radius:12px;font:inherit;text-align:center">
-    <div id="gateE" style="color:#b3261e;font-size:13px;min-height:20px;margin-top:8px"></div>
-    <button style="width:100%;padding:12px;border:0;border-radius:12px;background:#000000;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:4px">دخول</button>
-  </form>
-</div>
 <script>
-/* The sync code (GitHub key) is kept on the laptop only locked with the program's password.
-   While the program is open, the unlocked code lives in sessionStorage, which the browser wipes when the program closes. */
-var LV_SALT='luvina_inv_salt', LV_KEY='luvina_inv_k', LV_TOK='luvina_inv_tok';
+/* No password. The sync code (GitHub key) is kept locked with a key made on this laptop and held by the browser,
+   which the page can use but not read out, so the code is never stored in plain text. */
+var LV_TOK='luvina_inv_tok', LV_TOKEN=null;
 function lvB64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
 function lvUnb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-async function lvKey(){var r=sessionStorage.getItem(LV_KEY);return r?crypto.subtle.importKey('raw',lvUnb64(r),'AES-GCM',false,['encrypt','decrypt']):null}
-async function lvSeal(tok){var k=await lvKey();if(!k)throw new Error('locked');var iv=crypto.getRandomValues(new Uint8Array(12));
-  return{iv:lvB64(iv),ct:lvB64(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(tok)))}}
-async function lvOpen(enc){var k=await lvKey();if(!k||!enc)return null;try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:lvUnb64(enc.iv)},k,lvUnb64(enc.ct)))}catch(e){return null}}
-function lvCfg(){try{return JSON.parse(localStorage.getItem('luvina_inv_sync'))||{}}catch(e){return {}}}
-async function lvUnlock(pw){
-  var salt=localStorage.getItem(LV_SALT);if(!salt){salt=lvB64(crypto.getRandomValues(new Uint8Array(16)));localStorage.setItem(LV_SALT,salt)}
-  var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
-  var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:lvUnb64(salt),iterations:310000,hash:'SHA-256'},base,256);
-  sessionStorage.setItem(LV_KEY,lvB64(bits));
-  var cfg=lvCfg(),tok=null;
-  if(cfg.token){tok=cfg.token;cfg.enc=await lvSeal(tok);delete cfg.token;localStorage.setItem('luvina_inv_sync',JSON.stringify(cfg))} // old laptops: lock the plain code
-  else if(cfg.enc){tok=await lvOpen(cfg.enc)}
-  if(tok)sessionStorage.setItem(LV_TOK,tok);else sessionStorage.removeItem(LV_TOK)}
-</script><script>
-(function(){
-  var HS=["b3a1ffcee2933a8ce42499f431072604f2670152da2c1472dac201af30fe705d", "660a2a886035afb34d4d4c6713eb6a503a39452a453ed8ce8ef7e7caf04b1496", "2582e4cb913d48c96305d2cf86a3f734ff847d72bb06ca4de075d7e2f4d86fa8", "b248a96ae49015d8c086dde12bcf34498de876f20f1cc76242fdbd0ae74c37c7"], H=HS[0], K='luvina_inv_gate';
-  function norm(t){return String(t).replace(/\s+/g,'').toLowerCase().replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))})}
-  var g=document.getElementById('gate');
-  // the door opens once per browser session (closing the program locks it again), and the old 'remember forever' mark is removed
-  try{ localStorage.removeItem(K); if(sessionStorage.getItem(K)===H){ g.remove(); return; } }catch(e){}
-  document.documentElement.style.overflow='hidden';
-  async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
-  document.getElementById('gateF').addEventListener('submit',async function(ev){
-    ev.preventDefault();
-    var v=document.getElementById('gateP').value;
-    if(HS.indexOf(await sha(norm(v)))>-1){ try{ await lvUnlock(norm(v)); sessionStorage.setItem(K,H) }catch(e){ console.warn(e) } document.documentElement.style.overflow=''; g.remove(); if(window.syncNow)syncNow(); }
-    else { document.getElementById('gateE').textContent='كلمة السر غلط'; }
-  });
-})();
+function lvDb(){return new Promise(function(ok,no){var r=indexedDB.open('luvina_inv_keys',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}})}
+async function lvDevKey(){var db=await lvDb();
+  var k=await new Promise(function(ok){var q=db.transaction('k').objectStore('k').get('dev');q.onsuccess=function(){ok(q.result)};q.onerror=function(){ok(null)}});
+  if(!k){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    await new Promise(function(ok,no){var t=db.transaction('k','readwrite');t.objectStore('k').put(k,'dev');t.oncomplete=ok;t.onerror=function(){no(t.error)}})}
+  return k}
+async function lvSeal(tok){var k=await lvDevKey(),iv=crypto.getRandomValues(new Uint8Array(12));
+  return{v:2,iv:lvB64(iv),ct:lvB64(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(tok)))}}
+async function lvOpen(enc){if(!enc||enc.v!==2)return null;try{var k=await lvDevKey();return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:lvUnb64(enc.iv)},k,lvUnb64(enc.ct)))}catch(e){return null}}
+async function lvInit(){try{
+  var cfg=JSON.parse(localStorage.getItem('luvina_inv_sync'))||{},tok=null,save=false;
+  if(cfg.token){tok=cfg.token;delete cfg.token;save=true}                                   // plain code from before: lock it
+  else if(cfg.enc&&cfg.enc.v===2){tok=await lvOpen(cfg.enc)}
+  else if(cfg.enc){tok=sessionStorage.getItem(LV_TOK);if(tok)save=true}                      // locked with the old password and still open in this window
+  if(save&&tok){cfg.enc=await lvSeal(tok);localStorage.setItem('luvina_inv_sync',JSON.stringify(cfg))}
+  sessionStorage.removeItem(LV_TOK);['luvina_inv_gate','luvina_inv_salt'].forEach(function(x){localStorage.removeItem(x)});
+  LV_TOKEN=tok}catch(e){console.warn(e)}}
 </script>
 <header class="top"><div class="topin">
   <div class="brand"><img src="/logo/luvina-wordmark-black.svg" alt="LUVINA" width="77" height="17"><small>برنامج الفواتير</small></div>
@@ -561,7 +539,7 @@ function vMore(el){const s=S(),cfg=lsGet(LS_SYNC)||{};
    <div class="card"><h2>المزامنة بين اللابتوبات</h2>
     <p class="muted" style="font-size:13px">كل لابتوب بيحفظ فواتيره عنده وبيشتغل من غير نت. أول ما النت يكون موجود، اللابتوبات بتتزامن مع بعض لوحدها.</p>
     <label class="f">مكان البيانات</label><input class="i" id="yR" dir="ltr" placeholder="luvinatex/luvina-invoices-data" value="${esc(cfg.repo||'')}">
-    <label class="f" style="margin-top:10px">كود المزامنة</label><input class="i" id="yT" dir="ltr" type="password" autocomplete="off" placeholder="${cfg.enc?'محفوظ ومقفول بكلمة سر البرنامج — اكتبه بس لو عايز تغيّره':'github_pat_...'}" value="">
+    <label class="f" style="margin-top:10px">كود المزامنة</label><input class="i" id="yT" dir="ltr" type="password" autocomplete="off" placeholder="${cfg.enc?'محفوظ ومقفول على اللابتوب ده — اكتبه بس لو عايز تغيّره':'github_pat_...'}" value="">
     <div class="row" style="margin-top:12px"><button class="btn p" onclick="saveSync()">حفظ وتزامن دلوقتي</button><span class="muted" style="font-size:13px">${cfg.last?'آخر مزامنة: '+new Date(cfg.last).toLocaleString('ar-EG'):''}</span></div></div>
    <div class="card"><h2>نسخة احتياطية</h2><p class="muted" style="font-size:13px">نزّل نسخة من وقت للتاني واحتفظ بيها في مكان تاني. الاستيراد بيدمج النسخة مع اللي موجود من غير ما يمسح حاجة.</p>
     <div class="row"><button class="btn" onclick="exportBackup()">تنزيل نسخة</button><label class="btn">استيراد نسخة<input type="file" accept=".json" style="display:none" onchange="importBackup(this.files[0])"></label></div></div>
@@ -753,9 +731,9 @@ function mergePays(a,b,win){const m={},order=[];[a||[],b||[]].forEach(L=>L.forEa
 function b64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
 function b64d(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 async function gh(cfg,path,opt){const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},(opt||{}).headers||{})}));return r}
-async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:sessionStorage.getItem(LV_TOK)});
+async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:LV_TOKEN});
   if(!cfg.repo){syncState={s:'off',msg:'محفوظ على الجهاز بس'};paintSync();checkClaim();return}
-  if(!cfg.token){syncState={s:'bad',msg:cfg.enc?'الفواتير محفوظة على الجهاز — هتتزامن لما صاحب اللابتوب يفتح بكلمة سره':'المزامنة محتاجة كود المزامنة'};paintSync();checkClaim();return}
+  if(!cfg.token){syncState={s:'bad',msg:'المزامنة محتاجة كود المزامنة مرة واحدة من «المزيد»'};paintSync();checkClaim();return}
   if(!navigator.onLine){syncState={s:'wait',msg:'من غير نت — محفوظ على الجهاز'};paintSync();checkClaim();return}
   if(syncing){scheduleSync();return}syncing=true;syncState={s:'busy',msg:'بيتزامن...'};paintSync();
   try{for(let t=0;t<4;t++){
@@ -775,13 +753,13 @@ function paintSync(){const p=document.getElementById('syncPill');if(!p)return;p.
   p.className='pill '+(syncState.s==='ok'?'ok':syncState.s==='bad'?'bad':'');p.onclick=()=>{syncNow()}}
 async function saveSync(){const repo=yR.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),token=yT.value.trim();
   const cfg=Object.assign(lsGet(LS_SYNC)||{},{repo});delete cfg.token;
-  if(token){try{cfg.enc=await lvSeal(token)}catch(e){return toast('اقفل البرنامج وافتحه بكلمة السر الأول')}sessionStorage.setItem(LV_TOK,token)}
+  if(token){try{cfg.enc=await lvSeal(token)}catch(e){return toast('المتصفح ده مش قادر يحفظ الكود')}LV_TOKEN=token}
   lsSet(LS_SYNC,cfg);await syncNow();toast(syncState.msg);vMore(view)}
 window.addEventListener('online',syncNow);setInterval(syncNow,60000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 const view=document.getElementById('view');
-render();syncNow();
+render();lvInit().then(syncNow);
 </script>
 <script>
 /* install as app */
