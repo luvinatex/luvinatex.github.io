@@ -481,7 +481,7 @@ async function login() {
   $("#lbtn").disabled = false;
 }
 $("#lbtn").onclick = login; $("#lp").addEventListener("keydown", (e) => { if (e.key === "Enter") login() });
-function logout() { ME = null; try { localStorage.removeItem("lv_me") } catch (e) {} clearInterval(listTimer); clearInterval(thTimer); $("#home").classList.add("hide"); $("#chat").classList.add("hide"); $("#deskEmpty").classList.add("hide"); $("#login").classList.remove("hide") }
+function logout() { ME = null; PUSH = null; gateSkip = false; $("#pushGate")?.remove(); try { localStorage.removeItem("lv_me") } catch (e) {} clearInterval(listTimer); clearInterval(thTimer); $("#home").classList.add("hide"); $("#chat").classList.add("hide"); $("#deskEmpty").classList.add("hide"); $("#login").classList.remove("hide") }
 
 /* ---------- home ---------- */
 async function start() {
@@ -490,7 +490,7 @@ async function start() {
   try { INFO = await api({ a: "me" }) } catch (e) { return }
   if (INFO.token && ME) { ME.token = INFO.token; LS.set("lv_me", ME) }
   if (INFO.error) { toast("حصلت مشكلة، جرّب تاني"); return }
-  renderNav(); await loadList();
+  renderNav(); syncPush(); await loadList();
   if (TAB === "board" || TAB === "settings") renderTab();
   clearInterval(listTimer); listTimer = setInterval(() => { if (!document.hidden && ($("#chat").classList.contains("hide") || innerWidth >= 900) && (TAB === "chats" || TAB === "customers")) loadList(true) }, 10000);
   const k = new URLSearchParams(location.hash.slice(1)).get("k"); if (k) openChat(k);
@@ -538,7 +538,7 @@ function renderTab() {
   if (FILTER === "waiting") list = list.filter((c) => c.waiting);
   list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || new Date(b.last_at) - new Date(a.last_at));
   let h = "";
-  if ("Notification" in window && Notification.permission !== "granted" && !SHOW_ARCH) h += `<div class="banner">${I.bell}<span>فعّل التنبيهات عشان يوصلك كل عميل ورسالة جديدة</span><button id="pushOn">تفعيل</button></div>`;
+  if (PUSH && PUSH !== "on" && !SHOW_ARCH) h += `<div class="banner">${I.bell}<span>${PUSH_TXT[PUSH]}</span><button id="pushOn">${PUSH === "install" ? "إزاي؟" : "تفعيل"}</button></div>`;
   if (innerWidth >= 900 && !window.opener && !STANDALONE && !SHOW_ARCH) h += `<div class="banner" id="sidePrompt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>نزّل لوفينا على الكمبيوتر، يفتح في شباك بشكل الموبايل جنب الشاشة زي الحاسبة</span><button id="sideGo">نزّل</button></div>`;
   if (SHOW_ARCH) h += `<button class="arch" id="archBack">${I.arch}<span>مؤرشفة</span><span class="c">رجوع</span></button>`;
   else if (archived.length && FILTER === "all") h += `<button class="arch" id="archOpen">${I.arch}<span>مؤرشفة</span><span class="c">${archived.length}</span></button>`;
@@ -976,11 +976,11 @@ async function loadBoard() {
 /* ---------- settings ---------- */
 function renderSettings() {
   $("#chips").innerHTML = "";
-  const push = "Notification" in window && Notification.permission === "granted";
+  const push = PUSH === "on";
   $("#pane").innerHTML = `<div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)"><span class="av" style="width:64px;height:64px;flex-basis:64px">${I.person}</span><div><b style="font-size:19px;font-weight:500">${esc(INFO.me.name)}</b><div style="color:var(--soft);font-size:14px" dir="ltr">${esc(INFO.me.u)}</div></div></div>
   <div class="lst">
     <div class="it">${I.users}<span style="flex:1">متاح لعملاء جداد<small>${INFO.me.available ? "العملاء الجداد بيوصلولك بالدور" : "مش هيوصلك عملاء جداد لحد ما ترجع متاح"}</small></span><span class="sw ${INFO.me.available ? "on" : ""}" id="avSw"></span></div>
-    <button class="it" id="sPush">${I.bell}<span>التنبيهات<small>${push ? "شغالة على الموبايل ده. دوس عشان تجرّبها" : "مقفولة. دوس عشان تشغّلها"}</small></span></button>
+    <button class="it" id="sPush">${I.bell}<span>التنبيهات<small>${push ? "شغالة على الجهاز ده. دوس عشان تجرّبها" : PUSH ? PUSH_TXT[PUSH] : "بنتأكد من حالتها..."}</small></span></button>
     <button class="it" id="sInstall">${I.phone}<span>نزّل الأبلكيشن على الموبايل<small>عشان يفتح زي أي أبلكيشن وتوصلك التنبيهات</small></span></button>
     <button class="it" id="sOut" style="color:var(--red)">${I.out}<span>خروج</span></button>
   </div>`;
@@ -1002,18 +1002,80 @@ function installHelp() {
 
 /* ---------- notifications ---------- */
 function b64u(s) { const p = "=".repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, (c) => c.charCodeAt(0)) }
-async function enablePush() {
-  try {
-    if (!("serviceWorker" in navigator) || !("PushManager" in window)) { installHelp(); toast("على الآيفون، التنبيهات بتشتغل بعد ما تنزّل الأبلكيشن على الشاشة الرئيسية", 5000); return }
-    const perm = await Notification.requestPermission();
-    if (perm !== "granted") { toast("التنبيهات لسه مقفولة"); return }
-    const reg = await navigator.serviceWorker.ready;
-    let sub = await reg.pushManager.getSubscription();
-    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(INFO.vapid) });
-    const j = await api({ a: "push", sub: sub.toJSON() });
-    toast(j.ok ? "التنبيهات اتفعّلت" : "حصلت مشكلة في التنبيهات"); renderTab();
-  } catch (e) { toast("التنبيهات ماتفعّلتش على الموبايل ده") }
+// PUSH = the real state on this device: "on" only after the server confirmed it saved this device's subscription.
+// Notification.permission alone is not trusted: iPhone can report "default" after the app is reopened even when
+// notifications work, and "granted" when no subscription was ever saved.
+let PUSH = null, pushRun = null, pushAt = 0;
+const PUSH_TXT = {
+  off: "التنبيهات مقفولة على الجهاز ده. دوس عشان تشغّلها",
+  denied: "التنبيهات ممنوعة من إعدادات الموبايل",
+  install: "التنبيهات على الآيفون بتشتغل من أيقونة لوفينا على الشاشة الرئيسية، مش من Safari",
+};
+const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const within = (p, ms, name) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(name)), ms))]);
+// Full-screen, one-button step for any device without notifications. It comes back every time the app opens until
+// they are on. "Continue" appears only when this device cannot turn them on now, so nobody is locked out of customers.
+let gateSkip = false, gateTried = false;
+function pushGate() {
+  let el = $("#pushGate");
+  if (!ME || !PUSH || PUSH === "on" || gateSkip) { el?.remove(); return }
+  if (!el) { el = document.createElement("div"); el.id = "pushGate"; el.style.cssText = "position:fixed;inset:0;z-index:35;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;text-align:center"; document.body.appendChild(el) }
+  const how = PUSH === "install" ? "افتح الصفحة دي في Safari، دوس زرار المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية». بعدها افتح لوفينا من الأيقونة الجديدة."
+    : PUSH === "denied" ? (IOS ? "افتح إعدادات الآيفون، الإشعارات، لوفينا، وشغّل «السماح بالإشعارات». وبعدها ارجع هنا." : "دوس على أيقونة لوفينا دوسة طويلة، معلومات التطبيق، الإشعارات، وشغّلها. وبعدها ارجع هنا.")
+    : "عشان يوصلك كل عميل جديد وكل رسالة أول ما تيجي. دوس الزرار، وبعدين «سماح».";
+  el.innerHTML = `<span style="color:var(--green-d)">${big(I.bell, 64)}</span><b style="font-size:22px">شغّل الإشعارات</b><div style="font-size:16px;line-height:1.9;color:var(--soft);max-width:330px">${how}</div>${PUSH === "install" ? "" : `<button id="gateOn" style="background:var(--green-d);color:#fff;border-radius:28px;padding:15px 44px;font-size:18px">${PUSH === "denied" ? "شغّلتها، جرّب تاني" : "شغّل الإشعارات"}</button>`}${PUSH !== "off" || gateTried ? `<button id="gateSkip" style="color:var(--soft);font-size:14px;padding:8px">كمّل دلوقتي من غير إشعارات</button>` : ""}`;
+  $("#gateOn") && ($("#gateOn").onclick = async (e) => { e.currentTarget.disabled = true; await enablePush(); gateTried = true; pushGate() });
+  $("#gateSkip") && ($("#gateSkip").onclick = () => { gateSkip = true; pushGate() });
 }
+function setPush(v) {
+  if (PUSH === v) return;
+  PUSH = v; pushGate();
+  if (INFO && (TAB === "settings" || TAB === "chats") && !$("#home").classList.contains("hide")) TAB === "settings" ? renderSettings() : renderTab();
+}
+// leaves a short reason in the server's request log, so a phone that fails can be diagnosed
+function pushNote(stage, e) { try { fetch(API + "?pushlog=" + encodeURIComponent(`${ME?.u}|${stage}|${IOS ? "ios" : "other"}|${STANDALONE ? "app" : "tab"}|${window.Notification?.permission}|${e?.name || ""}|${String(e?.message || e || "").slice(0, 80)}`), { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(() => {}) } catch (x) {} }
+async function swReg() {
+  const reg = (await navigator.serviceWorker.getRegistration("./")) || (await navigator.serviceWorker.register("sw.js", { scope: "./" }));
+  if (reg.active) return reg;
+  return within(navigator.serviceWorker.ready, 12000, "sw_timeout");
+}
+async function savePush(sub) { const j = await api({ a: "push", sub: sub.toJSON() }); if (!j.ok) throw new Error("save_" + (j.error || "failed")); setPush("on") }
+// every time the app opens: check the subscription, and save it again so the server never loses this device
+function syncPush() {
+  if (pushRun) return pushRun;
+  pushAt = Date.now();
+  return pushRun = (async () => {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) { setPush(IOS && !STANDALONE ? "install" : "off"); return }
+    let sub = null;
+    try {
+      const reg = await swReg();
+      sub = await within(reg.pushManager.getSubscription(), 8000, "getsub_timeout");
+      if (!sub && Notification.permission === "granted") sub = await within(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(INFO.vapid) }), 12000, "sub_timeout");
+      if (sub) await savePush(sub); else setPush(Notification.permission === "denied" ? "denied" : "off");
+    } catch (e) { pushNote("sync", e); if (!sub) setPush("off") } // subscribed but the save failed (weak network): tried again next open
+  })().finally(() => { pushRun = null });
+}
+async function enablePush() {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) { installHelp(); toast("على الآيفون، التنبيهات بتشتغل بعد ما تنزّل الأبلكيشن على الشاشة الرئيسية", 5000); return }
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") {
+      pushNote("perm_" + perm); setPush(perm === "denied" ? "denied" : "off");
+      toast(perm === "denied" ? (IOS ? "افتح إعدادات الآيفون، الإشعارات، لوفينا، وشغّل السماح بالإشعارات" : "اسمح بالإشعارات للموقع من إعدادات المتصفح") : "لازم تدوس «سماح» لما الموبايل يسألك", 6000); return;
+    }
+    toast("بنشغّل التنبيهات...", 12000);
+    const reg = await swReg(), opt = { userVisibleOnly: true, applicationServerKey: b64u(INFO.vapid) };
+    let sub = await within(reg.pushManager.getSubscription(), 8000, "getsub_timeout");
+    if (!sub) {
+      try { sub = await within(reg.pushManager.subscribe(opt), 15000, "sub_timeout") }
+      catch (e) { pushNote("sub1", e); sub = await within(reg.pushManager.subscribe(opt), 15000, "sub_timeout") }
+    }
+    await savePush(sub);
+    const t = await api({ a: "push_test" });
+    toast(t.ok ? "التنبيهات اتفعّلت، وبعتنالك تنبيه تجربة" : "التنبيهات اتسجّلت، بس تنبيه التجربة ماوصلش", 5000);
+  } catch (e) { pushNote("enable", e); setPush("off"); toast("التنبيهات ماتفعّلتش: " + (e?.message || e?.name || ""), 7000) }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && ME && INFO && Date.now() - pushAt > 60000) syncPush() });
 
 
 /* computer: open the app as a phone-sized window on the right edge of the screen */
