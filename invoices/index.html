@@ -118,17 +118,38 @@ table.t tr.click:hover td{background:#fafafa}
   </form>
 </div>
 <script>
+/* The sync code (GitHub key) is kept on the laptop only locked with the program's password.
+   While the program is open, the unlocked code lives in sessionStorage, which the browser wipes when the program closes. */
+var LV_SALT='luvina_inv_salt', LV_KEY='luvina_inv_k', LV_TOK='luvina_inv_tok';
+function lvB64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function lvUnb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function lvKey(){var r=sessionStorage.getItem(LV_KEY);return r?crypto.subtle.importKey('raw',lvUnb64(r),'AES-GCM',false,['encrypt','decrypt']):null}
+async function lvSeal(tok){var k=await lvKey();if(!k)throw new Error('locked');var iv=crypto.getRandomValues(new Uint8Array(12));
+  return{iv:lvB64(iv),ct:lvB64(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(tok)))}}
+async function lvOpen(enc){var k=await lvKey();if(!k||!enc)return null;try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:lvUnb64(enc.iv)},k,lvUnb64(enc.ct)))}catch(e){return null}}
+function lvCfg(){try{return JSON.parse(localStorage.getItem('luvina_inv_sync'))||{}}catch(e){return {}}}
+async function lvUnlock(pw){
+  var salt=localStorage.getItem(LV_SALT);if(!salt){salt=lvB64(crypto.getRandomValues(new Uint8Array(16)));localStorage.setItem(LV_SALT,salt)}
+  var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:lvUnb64(salt),iterations:310000,hash:'SHA-256'},base,256);
+  sessionStorage.setItem(LV_KEY,lvB64(bits));
+  var cfg=lvCfg(),tok=null;
+  if(cfg.token){tok=cfg.token;cfg.enc=await lvSeal(tok);delete cfg.token;localStorage.setItem('luvina_inv_sync',JSON.stringify(cfg))} // old laptops: lock the plain code
+  else if(cfg.enc){tok=await lvOpen(cfg.enc)}
+  if(tok)sessionStorage.setItem(LV_TOK,tok);else sessionStorage.removeItem(LV_TOK)}
+</script><script>
 (function(){
   var HS=["b3a1ffcee2933a8ce42499f431072604f2670152da2c1472dac201af30fe705d", "660a2a886035afb34d4d4c6713eb6a503a39452a453ed8ce8ef7e7caf04b1496", "2582e4cb913d48c96305d2cf86a3f734ff847d72bb06ca4de075d7e2f4d86fa8", "b248a96ae49015d8c086dde12bcf34498de876f20f1cc76242fdbd0ae74c37c7"], H=HS[0], K='luvina_inv_gate';
   function norm(t){return String(t).replace(/\s+/g,'').toLowerCase().replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))})}
   var g=document.getElementById('gate');
-  try{ if(localStorage.getItem(K)===H){ g.remove(); return; } }catch(e){}
+  // the door opens once per browser session (closing the program locks it again), and the old 'remember forever' mark is removed
+  try{ localStorage.removeItem(K); if(sessionStorage.getItem(K)===H){ g.remove(); return; } }catch(e){}
   document.documentElement.style.overflow='hidden';
   async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
   document.getElementById('gateF').addEventListener('submit',async function(ev){
     ev.preventDefault();
     var v=document.getElementById('gateP').value;
-    if(HS.indexOf(await sha(norm(v)))>-1){ try{localStorage.setItem(K,H)}catch(e){} document.documentElement.style.overflow=''; g.remove(); }
+    if(HS.indexOf(await sha(norm(v)))>-1){ try{ await lvUnlock(norm(v)); sessionStorage.setItem(K,H) }catch(e){ console.warn(e) } document.documentElement.style.overflow=''; g.remove(); if(window.syncNow)syncNow(); }
     else { document.getElementById('gateE').textContent='كلمة السر غلط'; }
   });
 })();
@@ -181,7 +202,8 @@ function tierPct(tiers,q){let p=0;(tiers||[]).forEach(t=>{if(q>=n(t.min))p=Math.
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 function seen(x){return !!x&&(!x.priv||!!(DEV&&DEV.letter===x.priv))} // priv:'A' = يظهر على جهاز A بس
 function active(){return Object.values(DB.invoices).filter(i=>!i.deleted&&seen(i))}
-function paidOf(i){return (i.payments||[]).reduce((a,p)=>a+n(p.amount),0)}
+function pays(i){return (i.payments||[]).filter(p=>!p.del)} // a deleted payment stays as a marker so the other laptops learn it was deleted
+function paidOf(i){return pays(i).reduce((a,p)=>a+n(p.amount),0)}
 function remOf(i){return n(i.total)-paidOf(i)}
 function itemWidth(it){return it.width||((it.name||'').includes('3 متر')?'3m':'160')}
 function itemColor(it){if(it.color!=null)return it.color;const m=(it.name||'').match(/لون\s*(\d+)/);return m?m[1]:''}
@@ -365,8 +387,8 @@ function saveForm(print){
      rep:F.rep,src:F.src||undefined,notes:F.notes,discType:F.discType,discValue:n(F.discValue),
      items:items.map(it=>{const x=Object.assign({},it);if(x.kind==='tulle')x.name=tulleName(x.width,x.color);if(x.kind==='stretch')x.name=x.name||'تل استرتش';x.qty=n(x.qty);x.price=n(x.price);return x})});
   if(old&&old.opening&&!items.length){inv.opening=true}else delete inv.opening;
-  if(!old&&n(F.payNow)>0)inv.payments=[{id:uid(),date:F.date,amount:n(F.payNow),method:F.payMethod,by:DEV?DEV.name:''}];
-  inv.method=(inv.payments[0]&&inv.payments[0].method)||F.payMethod;
+  if(!old&&n(F.payNow)>0)inv.payments=[{id:uid(),date:F.date,amount:n(F.payNow),method:F.payMethod,by:DEV?DEV.name:'',u:Date.now()}];
+  inv.method=(pays(inv)[0]&&pays(inv)[0].method)||F.payMethod;
   if(isPayOnly&&!inv.opening){inv.note=inv.note||'دفعة'}
   if(c.priv)inv.priv=c.priv;
   calc(inv,c);put('invoices',inv);F=null;toast('اتحفظت ✓');go('inv',inv.id);if(print==='pdf')pdfInvoice(inv.id);else if(print)printInvoice(inv.id)}
@@ -401,7 +423,7 @@ function vInv(el){const i=DB.invoices[ARG];if(!i||!seen(i)){go('list');return}
     <div class="l"><span>الباقي</span><span class="num bal" style="color:${r>0?'var(--warn)':'var(--ok)'}">${money(r)}</span></div></div>
   </div>
   <div class="card"><div class="row"><h2 style="margin:0">الدفعات</h2><button class="btn sm p right" onclick="payModal('${i.id}')">+ دفعة</button></div>
-   ${(i.payments||[]).length?`<table class="t">${i.payments.map(p=>`<tr><td class="num">${arDate(p.date)}</td><td class="num credit">${money(p.amount)}</td><td>${esc(p.method)}</td><td class="muted">${esc(p.by||'')}</td>
+   ${pays(i).length?`<table class="t">${pays(i).map(p=>`<tr><td class="num">${arDate(p.date)}</td><td class="num credit">${money(p.amount)}</td><td>${esc(p.method)}</td><td class="muted">${esc(p.by||'')}</td>
      <td style="text-align:left"><button class="btn sm ghost" onclick="payModal('${i.id}','${p.id}')">تعديل</button></td></tr>`).join('')}</table>`:'<div class="empty">مفيش دفعات</div>'}
    <div class="muted" style="font-size:13px;margin-top:14px;line-height:2">
     المصدر: ${esc(i.src||'—')} · السيلز: ${esc(i.rep||'—')} · سجّلها: ${esc(i.seller||'—')} · الجهاز: ${esc(i.device||'—')}${i.notes?'<br>ملاحظات: '+esc(i.notes):''}</div>
@@ -422,9 +444,10 @@ function payModal(invId,payId){const i=DB.invoices[invId],p=payId?(i.payments||[
 function savePay(invId,payId){const a=n(document.getElementById('pA').value);if(a<=0)return toast('اكتب المبلغ');
   const i=clone(DB.invoices[invId]);i.payments=i.payments||[];
   const d={date:document.getElementById('pD').value||today(),amount:a,method:document.getElementById('pM').value};
+  d.u=Date.now();
   if(payId){const p=i.payments.find(x=>x.id===payId);Object.assign(p,d)}else i.payments.push(Object.assign({id:uid(),by:DEV?DEV.name:''},d));
   i.paid=paidOf(i);put('invoices',i);closeModal();toast('اتحفظت ✓');render()}
-function delPay(invId,payId){if(!confirm('تحذف الدفعة دي؟'))return;const i=clone(DB.invoices[invId]);i.payments=i.payments.filter(p=>p.id!==payId);i.paid=paidOf(i);put('invoices',i);closeModal();render()}
+function delPay(invId,payId){if(!confirm('تحذف الدفعة دي؟'))return;const i=clone(DB.invoices[invId]);i.payments=i.payments.map(p=>p.id===payId?{id:p.id,del:true,u:Date.now()}:p);i.paid=paidOf(i);put('invoices',i);closeModal();render()}
 
 /* ================= customers ================= */
 let CQ='',CT='';
@@ -447,7 +470,7 @@ function stmtLines(c){ // returns [{line, rows, debit, credit}]
   const order=c.type==='trader'?['tulle','stretch','lace','other']:['all'];
   return order.filter(l=>groups[l]).map(l=>{const rows=[];
     groups[l].forEach(i=>{if(n(i.total)>0||i.opening)rows.push({date:i.date,ca:i.createdAt||'',k:0,desc:itemsSummary(i)+(n(i.discount)?` (خصم ${i.discLabel||money(i.discount)})`:''),qty:(i.items||[]).reduce((a,x)=>a+n(x.qty),0),debit:n(i.total),inv:i.id});
-      (i.payments||[]).forEach(p=>rows.push({date:p.date,ca:i.createdAt||'',k:1,desc:'دفعة — '+(p.method||''),credit:n(p.amount),inv:i.id}))});
+      pays(i).forEach(p=>rows.push({date:p.date,ca:i.createdAt||'',k:1,desc:'دفعة — '+(p.method||''),credit:n(p.amount),inv:i.id}))});
     rows.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.k-b.k||a.ca.localeCompare(b.ca));
     let bal=0;rows.forEach(r=>{bal+=n(r.debit)-n(r.credit);r.bal=bal});
     return{line:l,rows,debit:rows.reduce((a,r)=>a+n(r.debit),0),credit:rows.reduce((a,r)=>a+n(r.credit),0)}})}
@@ -525,7 +548,7 @@ function vMore(el){const s=S(),cfg=lsGet(LS_SYNC)||{};
    <div class="card"><h2>المزامنة بين اللابتوبات</h2>
     <p class="muted" style="font-size:13px">كل لابتوب بيحفظ فواتيره عنده وبيشتغل من غير نت. أول ما النت يكون موجود، اللابتوبات بتتزامن مع بعض لوحدها.</p>
     <label class="f">مكان البيانات</label><input class="i" id="yR" dir="ltr" placeholder="luvinatex/luvina-invoices-data" value="${esc(cfg.repo||'')}">
-    <label class="f" style="margin-top:10px">كود المزامنة</label><input class="i" id="yT" dir="ltr" type="password" placeholder="github_pat_..." value="${esc(cfg.token||'')}">
+    <label class="f" style="margin-top:10px">كود المزامنة</label><input class="i" id="yT" dir="ltr" type="password" autocomplete="off" placeholder="${cfg.enc?'محفوظ ومقفول بكلمة سر البرنامج — اكتبه بس لو عايز تغيّره':'github_pat_...'}" value="">
     <div class="row" style="margin-top:12px"><button class="btn p" onclick="saveSync()">حفظ وتزامن دلوقتي</button><span class="muted" style="font-size:13px">${cfg.last?'آخر مزامنة: '+new Date(cfg.last).toLocaleString('ar-EG'):''}</span></div></div>
    <div class="card"><h2>نسخة احتياطية</h2><p class="muted" style="font-size:13px">نزّل نسخة من وقت للتاني واحتفظ بيها في مكان تاني. الاستيراد بيدمج النسخة مع اللي موجود من غير ما يمسح حاجة.</p>
     <div class="row"><button class="btn" onclick="exportBackup()">تنزيل نسخة</button><label class="btn">استيراد نسخة<input type="file" accept=".json" style="display:none" onchange="importBackup(this.files[0])"></label></div></div>
@@ -536,21 +559,41 @@ function saveSet(){saveSettings({price160:n(sP1.value),price3m:n(sP3.value),stre
   reps:sR.value.split('\n').map(x=>x.trim()).filter(Boolean),repsV2:1,repsV3:1,colors:sC.value.trim()});toast('اتحفظت الإعدادات ✓')}
 function vTrash(el){const t=Object.values(DB.invoices).filter(i=>i.deleted&&seen(i)).sort(byDate).reverse();
   el.innerHTML=`<div class="row"><h1>سلة المحذوفات</h1><button class="btn right" onclick="go('more')">رجوع</button></div><p class="sub">افتح أي فاتورة وتقدر ترجّعها</p><div class="card">${invTable(t)}</div>`}
-function exportBackup(){const blob=new Blob([JSON.stringify({db:DB},null,0)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luvina-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+// the backup holds only what this laptop may see: customers marked "on my laptop only" stay out of other laptops' backups
+function exportBackup(){const only=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>seen(v)));
+  const out={invoices:only(DB.invoices),customers:only(DB.customers),settings:DB.settings};
+  const blob=new Blob([JSON.stringify({db:out},null,0)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luvina-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function importBackup(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);const d=j.db||j;if(!d.invoices)throw 0;
   DB=merge(DB,{invoices:d.invoices,customers:d.customers||{},settings:d.settings||{}});persist();toast('اتدمجت النسخة ✓');render()}catch(e){toast('الملف ده مش نسخة صحيحة')}};r.readAsText(f)}
 
 /* ================= device setup ================= */
-function setupDevice(force){if(document.getElementById('mbg')&&!force)return;
+// Each laptop holds its letter in settings (dev_A, dev_B ...), so two laptops can't pick the same letter and make the same invoice numbers.
+const LETTERS=['A','B','C','D','E','F'];
+function devId(){if(!DEV.uid){DEV.uid=uid();lsSet(LS_DEV,DEV)}return DEV.uid}
+function claimOf(L){const c=DB.settings['dev_'+L];return c&&c.owner?c:null}
+function takenBy(L){const c=claimOf(L);return c&&(!DEV||c.owner!==DEV.uid)?c:null}
+function setupDevice(force,clash){if(document.getElementById('mbg')&&!force)return;
   const used={};Object.values(DB.invoices).forEach(i=>{if(i.device)used[i.device]=(used[i.device]||0)+1});
+  const mine=DEV&&!takenBy(DEV.letter)?DEV.letter:(LETTERS.find(L=>!takenBy(L))||'');
   openModal(`<h2>اللابتوب ده بتاع مين؟</h2><p class="muted" style="margin-top:-6px">بنسأل مرة واحدة بس، عشان نعرف كل فاتورة اتعملت منين.</p>
+  ${clash?`<p style="color:var(--warn);font-size:14px">الحرف ${esc(clash.L)} بقى مستخدم على لابتوب ${esc(clash.name)}. اختار حرف تاني عشان أرقام الفواتير ماتتكررش.</p>`:''}
   <label class="f">الاسم</label><input class="i" id="dN" value="${esc(DEV?DEV.name:'')}" placeholder="محمود / منى / دعاء">
   <label class="f" style="margin-top:12px">حرف الجهاز (كل لابتوب حرف مختلف)</label>
-  <div class="seg" id="dL">${['A','B','C','D'].map(L=>`<button class="${(DEV?DEV.letter:'A')===L?'on':''}" data-l="${L}" onclick="[...this.parentNode.children].forEach(b=>b.classList.remove('on'));this.classList.add('on')">${L}${used[L]?` <small class="muted">(${used[L]})</small>`:''}</button>`).join('')}</div>
-  <p class="muted" style="font-size:12px">اقتراح: محمود A · منى B · دعاء C</p>
+  <div class="seg" id="dL" style="flex-wrap:wrap">${LETTERS.map(L=>{const t=takenBy(L);return t?`<button disabled style="opacity:.45;cursor:not-allowed" title="مستخدم">${L} <small>${esc(t.name||'')}</small></button>`
+    :`<button class="${mine===L?'on':''}" data-l="${L}" onclick="[...this.parentNode.children].forEach(b=>b.classList.remove('on'));this.classList.add('on')">${L}${used[L]?` <small class="muted">(${used[L]})</small>`:''}</button>`}).join('')}</div>
+  <p class="muted" style="font-size:12px">الحروف الباهتة محجوزة للابتوبات تانية.</p>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn p" onclick="saveDevice()">تمام</button></div>`)}
 function saveDevice(){const name=document.getElementById('dN').value.trim();if(!name)return toast('اكتب الاسم');
-  DEV={name,letter:document.querySelector('#dL .on').dataset.l};lsSet(LS_DEV,DEV);closeModal();render()}
+  const on=document.querySelector('#dL .on');if(!on)return toast('اختار حرف');const L=on.dataset.l;
+  if(takenBy(L))return toast('الحرف ده محجوز، اختار غيره');
+  const old=DEV&&DEV.uid&&DEV.letter!==L&&claimOf(DEV.letter);
+  DEV=Object.assign({},DEV||{},{name,letter:L});const me=devId();
+  if(old&&old.owner===me)put('settings',{id:'dev_'+old.id.slice(4),owner:'',name:''});
+  put('settings',{id:'dev_'+L,owner:me,name,at:Date.now()});closeModal();render()}
+// after each load and sync: hold this laptop's letter, or ask for another one if another laptop holds it
+function checkClaim(){if(!DEV||document.getElementById('mbg'))return;const me=devId(),c=claimOf(DEV.letter);
+  if(!c){put('settings',{id:'dev_'+DEV.letter,owner:me,name:DEV.name,at:Date.now()});return}
+  if(c.owner!==me)setupDevice(true,{L:DEV.letter,name:c.name})}
 
 /* ================= print ================= */
 const LV_D="M971.79,467.10 L970.82,475.12 L969.67,483.03 L968.35,490.84 L966.85,498.55 L965.18,506.17 L963.34,513.69 L961.33,521.12 L959.15,528.45 L956.80,535.69 L954.28,542.82 L951.60,549.85 L948.75,556.78 L945.74,563.60 L942.56,570.30 L939.23,576.90 L935.74,583.38 L932.10,589.74 L928.30,595.99 L924.35,602.10 L920.25,608.09 L916.00,613.95 L911.61,619.67 L907.07,625.26 L902.40,630.71 L897.59,636.02 L892.64,641.18 L887.56,646.20 L882.35,651.06 L877.01,655.77 L871.55,660.33 L865.97,664.73 L860.27,668.97 L854.45,673.04 L848.52,676.95 L842.48,680.70 L836.33,684.27 L830.08,687.68 L823.72,690.91 L817.27,693.96 L810.71,696.84 L804.07,699.55 L797.32,702.07 L790.49,704.41 L783.57,706.57 L776.55,708.54 L769.45,710.33 L762.26,711.94 L754.98,713.35 L747.61,714.58 L740.13,715.63 L732.55,716.48 L724.83,717.15 L716.95,717.62 L708.81,717.90 L700.00,718.00 L691.19,717.90 L683.05,717.62 L675.17,717.15 L667.45,716.48 L659.87,715.63 L652.39,714.58 L645.02,713.35 L637.74,711.94 L630.55,710.33 L623.45,708.54 L616.43,706.57 L609.51,704.41 L602.68,702.07 L595.93,699.55 L589.29,696.84 L582.73,693.96 L576.28,690.91 L569.92,687.68 L563.67,684.27 L557.52,680.70 L551.48,676.95 L545.55,673.04 L539.73,668.97 L534.03,664.73 L528.45,660.33 L522.99,655.77 L517.65,651.06 L512.44,646.20 L507.36,641.18 L502.41,636.02 L497.60,630.71 L492.93,625.26 L488.39,619.67 L484.00,613.95 L479.75,608.09 L475.65,602.10 L471.70,595.99 L467.90,589.74 L464.26,583.38 L460.77,576.90 L457.44,570.30 L454.26,563.60 L451.25,556.78 L448.40,549.85 L445.72,542.82 L443.20,535.69 L440.85,528.45 L438.67,521.12 L436.66,513.69 L434.82,506.17 L433.15,498.55 L431.65,490.84 L430.33,483.03 L429.18,475.12 L428.21,467.10 L427.42,458.96 L426.80,450.68 L426.35,442.22 L426.09,433.50 L426.01,425.04 L426.00,425.04 L426.00,9.00 L524.00,9.00 L524.00,424.04 L524.06,431.04 L524.23,437.49 L524.51,443.75 L524.91,449.88 L525.42,455.90 L526.04,461.84 L526.78,467.69 L527.63,473.47 L528.59,479.18 L529.66,484.81 L530.85,490.38 L532.14,495.88 L533.54,501.30 L535.05,506.65 L536.67,511.93 L538.39,517.14 L540.22,522.26 L542.16,527.31 L544.19,532.27 L546.33,537.15 L548.58,541.95 L550.92,546.66 L553.36,551.27 L555.89,555.80 L558.53,560.23 L561.26,564.57 L564.08,568.80 L566.99,572.94 L569.99,576.97 L573.08,580.90 L576.26,584.72 L579.52,588.43 L582.87,592.03 L586.30,595.51 L589.81,598.89 L593.39,602.14 L597.05,605.28 L600.79,608.29 L604.60,611.19 L608.48,613.96 L612.43,616.60 L616.45,619.12 L620.53,621.51 L624.67,623.77 L628.88,625.90 L633.16,627.90 L637.49,629.77 L641.87,631.50 L646.32,633.10 L650.83,634.56 L655.39,635.89 L660.01,637.07 L664.68,638.12 L669.42,639.03 L674.22,639.80 L679.09,640.44 L684.05,640.93 L689.11,641.28 L694.34,641.49 L700.00,641.56 L705.66,641.49 L710.89,641.28 L715.95,640.93 L720.91,640.44 L725.78,639.80 L730.58,639.03 L735.32,638.12 L739.99,637.07 L744.61,635.89 L749.17,634.56 L753.68,633.10 L758.13,631.50 L762.51,629.77 L766.84,627.90 L771.12,625.90 L775.33,623.77 L779.47,621.51 L783.55,619.12 L787.57,616.60 L791.52,613.96 L795.40,611.19 L799.21,608.29 L802.95,605.28 L806.61,602.14 L810.19,598.89 L813.70,595.51 L817.13,592.03 L820.48,588.43 L823.74,584.72 L826.92,580.90 L830.01,576.97 L833.01,572.94 L835.92,568.80 L838.74,564.57 L841.47,560.23 L844.11,555.80 L846.64,551.27 L849.08,546.66 L851.42,541.95 L853.67,537.15 L855.81,532.27 L857.84,527.31 L859.78,522.26 L861.61,517.14 L863.33,511.93 L864.95,506.65 L866.46,501.30 L867.86,495.88 L869.15,490.38 L870.34,484.81 L871.41,479.18 L872.37,473.47 L873.22,467.69 L873.96,461.84 L874.58,455.90 L875.09,449.88 L875.49,443.75 L875.77,437.49 L875.94,431.04 L876.00,424.04 L876.00,9.00 L974.00,9.00 L974.00,424.04 L974.00,425.04 L973.99,425.04 L973.91,433.50 L973.65,442.22 L973.20,450.68 L972.58,458.96Z M1645.61,9.00 L1372.64,718.00 L1356.97,718.00 L1084.00,9.00 L1181.00,9.00 L1373.21,509.25 L1565.42,9.00Z M0.00,709.00 L0.00,634.52 L0.00,9.00 L98.00,9.00 L98.00,634.52 L336.00,634.52 L336.00,709.00 L98.00,709.00Z M1751.61,9.00 L1849.61,9.00 L1849.61,709.00 L1751.61,709.00Z M2076.12,9.00 L2163.61,9.00 L2507.61,567.06 L2507.61,9.00 L2605.61,9.00 L2605.61,709.00 L2595.10,709.00 L2507.61,709.00 L2163.61,150.94 L2163.61,709.00 L2065.61,709.00 L2065.61,9.00Z M2986.26,0.00 L3259.22,709.00 L3162.22,709.00 L2970.01,208.75 L2777.80,709.00 L2697.61,709.00 L2970.58,0.00Z";   // the approved LUVINA wordmark (one path, 3259.22 x 718)
@@ -563,7 +606,7 @@ function printInvoice(id){const i=DB.invoices[id],r=remOf(i);
    ${(i.items||[]).length?`<table><tr><th>الصنف</th><th>العدد</th><th>السعر</th><th>الإجمالي</th></tr>${i.items.map(it=>`<tr><td>${esc(it.name||LINES[it.kind])}</td><td>${it.qty} ${esc(it.unit||'')}</td><td>${money(it.price)}</td><td>${money(it.total)}</td></tr>`).join('')}</table>`:`<p>${esc(itemsSummary(i))}</p>`}
    <div class="tot"><div><span>المجموع</span><span>${money(i.sub)}</span></div>${n(i.discount)?`<div><span>الخصم ${i.discLabel?'('+esc(i.discLabel)+')':''}</span><span>- ${money(i.discount)}</span></div>`:''}
    <div class="g"><span>الإجمالي</span><span>${money(i.total)}</span></div><div><span>المدفوع</span><span>${money(paidOf(i))}</span></div><div><span>الباقي</span><span>${money(r)}</span></div></div>
-   ${(i.payments||[]).length>1?`<h4>المدفوعات</h4><table><tr><th>التاريخ</th><th>المبلغ</th><th>الطريقة</th></tr>${i.payments.map(p=>`<tr><td>${arDate(p.date)}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td></tr>`).join('')}</table>`:''}`)}
+   ${pays(i).length>1?`<h4>المدفوعات</h4><table><tr><th>التاريخ</th><th>المبلغ</th><th>الطريقة</th></tr>${pays(i).map(p=>`<tr><td>${arDate(p.date)}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td></tr>`).join('')}</table>`:''}`)}
 function printStatement(cid){const c=DB.customers[cid],L=stmtLines(c),ci=contractInfo(c);
   const tot=L.reduce((a,x)=>a+x.debit-x.credit,0);
   doPrint(`${docHead()}<div class="meta"><div><b>كشف حساب:</b> ${esc(c.name)}<br>${c.phone?'<b>موبايل:</b> <span dir="ltr">'+esc(c.phone)+'</span>':''}</div><div style="text-align:left"><b>حتى تاريخ:</b> ${arDate(today())}</div></div>
@@ -649,8 +692,8 @@ async function invoicePdfBlob(id){const i=DB.invoices[id],r=remOf(i);await pdfFo
   if(n(i.discount))T.push({k:'الخصم'+(i.discLabel?' ('+i.discLabel+')':''),v:'- '+money(i.discount)});
   T.push({k:'الإجمالي',v:money(i.total),g:1},{k:'المدفوع',v:money(paidOf(i))},{k:'الباقي',v:money(r)});
   P.totals(T);
-  if((i.payments||[]).length>1){P.heading('المدفوعات');
-    P.table([{t:'التاريخ',w:.34},{t:'المبلغ',w:.33},{t:'الطريقة',w:.33}],i.payments.map(p=>({c:[arDate(p.date),money(p.amount),p.method||'']})))}
+  if(pays(i).length>1){P.heading('المدفوعات');
+    P.table([{t:'التاريخ',w:.34},{t:'المبلغ',w:.33},{t:'الطريقة',w:.33}],pays(i).map(p=>({c:[arDate(p.date),money(p.amount),p.method||'']})))}
   P.footer();
   // invoice number + id inside the file's details, so the sales inbox can match a sent invoice to its record
   return pdfBytes(P.pages,pdfName(i).replace(/\.pdf$/,''),{subject:'LUVINA invoice '+(i.no||''),keywords:'lv-invoice;no='+(i.no||'')+';id='+i.id})}
@@ -684,13 +727,23 @@ async function pdfStatement(cid){const c=DB.customers[cid];if(!c||pdfBusy)return
 let syncing=false,syncTimer=null,syncState={s:'idle',msg:''};
 function scheduleSync(){clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,2500)}
 function merge(a,b){const out={};COLLS.forEach(c=>{const A=(a&&a[c])||{},B=(b&&b[c])||{};out[c]={};
-  new Set([...Object.keys(A),...Object.keys(B)]).forEach(k=>{const x=A[k],y=B[k];out[c][k]=!x?y:!y?x:(n(y.u)>n(x.u)?y:x)})});return out}
+  new Set([...Object.keys(A),...Object.keys(B)]).forEach(k=>{const x=A[k],y=B[k];let w=!x?y:!y?x:(n(y.u)>n(x.u)?y:x);
+    // a laptop letter belongs to the laptop that took it first
+    if(c==='settings'&&x&&y&&k.startsWith('dev_')&&x.owner&&y.owner&&x.owner!==y.owner)w=n(y.at)<n(x.at)?y:x;
+    if(c==='invoices'&&x&&y)w=Object.assign({},w,{payments:mergePays(w.payments,(w===x?y:x).payments,w)});out[c][k]=w})});return out}
+// payments are merged one by one, so two laptops adding payments to the same invoice keep both
+function mergePays(a,b,win){const m={},order=[];[a||[],b||[]].forEach(L=>L.forEach(p=>{if(!p||!p.id)return;const o=m[p.id];
+    if(!o){m[p.id]=p;order.push(p.id)}else if(n(p.u)>n(o.u)||(n(p.u)===n(o.u)&&p.del&&!o.del))m[p.id]=p}));
+  // a payment without a timestamp that only the older copy has was deleted by the old program: follow the newer copy
+  const keep=new Set((win.payments||[]).map(p=>p.id));
+  return order.map(id=>m[id]).filter(p=>keep.has(p.id)||n(p.u)>0)}
 function b64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
 function b64d(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 async function gh(cfg,path,opt){const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},(opt||{}).headers||{})}));return r}
-async function syncNow(){const cfg=lsGet(LS_SYNC);
-  if(!cfg||!cfg.repo||!cfg.token){syncState={s:'off',msg:'محفوظ على الجهاز بس'};paintSync();return}
-  if(!navigator.onLine){syncState={s:'wait',msg:'من غير نت — محفوظ على الجهاز'};paintSync();return}
+async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:sessionStorage.getItem(LV_TOK)});
+  if(!cfg.repo){syncState={s:'off',msg:'محفوظ على الجهاز بس'};paintSync();checkClaim();return}
+  if(!cfg.token){syncState={s:'bad',msg:cfg.enc?'المزامنة واقفة — ادخل كود المزامنة تاني من «المزيد»':'المزامنة محتاجة كود المزامنة'};paintSync();checkClaim();return}
+  if(!navigator.onLine){syncState={s:'wait',msg:'من غير نت — محفوظ على الجهاز'};paintSync();checkClaim();return}
   if(syncing){scheduleSync();return}syncing=true;syncState={s:'busy',msg:'بيتزامن...'};paintSync();
   try{for(let t=0;t<4;t++){
       const g=await gh(cfg,'/contents/data.json');let sha=null,remote=null;
@@ -702,13 +755,15 @@ async function syncNow(){const cfg=lsGet(LS_SYNC);
       if(remote&&JSON.stringify(merge(remote,{}))===JSON.stringify(merge(DB,{}))){break}
       const p=await gh(cfg,'/contents/data.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'sync '+(DEV?DEV.name:''),content:b64e(JSON.stringify(DB)),sha:sha||undefined})});
       if(p.ok)break;if(p.status===409||p.status===422)continue;throw new Error('خطأ '+p.status)}
-    cfg.last=Date.now();lsSet(LS_SYNC,cfg);syncState={s:'ok',msg:'متزامن ✓'}}
+    lsSet(LS_SYNC,Object.assign(lsGet(LS_SYNC)||{},{last:Date.now()}));syncState={s:'ok',msg:'متزامن ✓'}}
   catch(e){syncState={s:'bad',msg:'المزامنة وقفت — محفوظ على الجهاز'};console.warn(e)}
-  syncing=false;paintSync()}
+  syncing=false;paintSync();checkClaim()}
 function paintSync(){const p=document.getElementById('syncPill');if(!p)return;p.textContent=syncState.msg||'محفوظ على الجهاز';
   p.className='pill '+(syncState.s==='ok'?'ok':syncState.s==='bad'?'bad':'');p.onclick=()=>{syncNow()}}
 async function saveSync(){const repo=yR.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),token=yT.value.trim();
-  lsSet(LS_SYNC,Object.assign(lsGet(LS_SYNC)||{},{repo,token}));await syncNow();toast(syncState.msg);vMore(view)}
+  const cfg=Object.assign(lsGet(LS_SYNC)||{},{repo});delete cfg.token;
+  if(token){try{cfg.enc=await lvSeal(token)}catch(e){return toast('اقفل البرنامج وافتحه بكلمة السر الأول')}sessionStorage.setItem(LV_TOK,token)}
+  lsSet(LS_SYNC,cfg);await syncNow();toast(syncState.msg);vMore(view)}
 window.addEventListener('online',syncNow);setInterval(syncNow,60000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
