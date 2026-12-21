@@ -539,7 +539,7 @@ function vMore(el){const s=S(),cfg=lsGet(LS_SYNC)||{};
    <div class="card"><h2>المزامنة بين اللابتوبات</h2>
     <p class="muted" style="font-size:13px">كل لابتوب بيحفظ فواتيره عنده وبيشتغل من غير نت. أول ما النت يكون موجود، اللابتوبات بتتزامن مع بعض لوحدها.</p>
     <label class="f">مكان البيانات</label><input class="i" id="yR" dir="ltr" placeholder="luvinatex/luvina-invoices-data" value="${esc(cfg.repo||'')}">
-    <label class="f" style="margin-top:10px">كود المزامنة</label><input class="i" id="yT" dir="ltr" type="password" autocomplete="off" placeholder="${cfg.enc?'محفوظ ومقفول على اللابتوب ده — اكتبه بس لو عايز تغيّره':'github_pat_...'}" value="">
+    <label class="f" style="margin-top:10px">كود المزامنة</label><input class="i" id="yT" name="lv-sync-code" dir="ltr" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" style="-webkit-text-security:disc" placeholder="${cfg.enc?'محفوظ ومقفول على اللابتوب ده — اكتبه بس لو عايز تغيّره':'github_pat_...'}" value="">
     <div class="row" style="margin-top:12px"><button class="btn p" onclick="saveSync()">حفظ وتزامن دلوقتي</button><span class="muted" style="font-size:13px">${cfg.last?'آخر مزامنة: '+new Date(cfg.last).toLocaleString('ar-EG'):''}</span></div></div>
    <div class="card"><h2>نسخة احتياطية</h2><p class="muted" style="font-size:13px">نزّل نسخة من وقت للتاني واحتفظ بيها في مكان تاني. الاستيراد بيدمج النسخة مع اللي موجود من غير ما يمسح حاجة.</p>
     <div class="row"><button class="btn" onclick="exportBackup()">تنزيل نسخة</button><label class="btn">استيراد نسخة<input type="file" accept=".json" style="display:none" onchange="importBackup(this.files[0])"></label></div></div>
@@ -731,6 +731,9 @@ function mergePays(a,b,win){const m={},order=[];[a||[],b||[]].forEach(L=>L.forEa
 function b64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
 function b64d(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 async function gh(cfg,path,opt){const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},(opt||{}).headers||{})}));return r}
+// the reason a sync stopped, in words, shown on the badge at the top
+function syncWhy(st){const m={401:'كود المزامنة اتغيّر أو انتهى',403:'كود المزامنة مالوش صلاحية على المخزن',404:'مكان البيانات مش موجود أو الكود مش شايفه'};
+  const e=new Error(m[st]||('رد غريب من GitHub ('+st+')'));e.why=1;return e}
 async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:LV_TOKEN});
   if(!cfg.repo){syncState={s:'off',msg:'محفوظ على الجهاز بس'};paintSync();checkClaim();return}
   if(!cfg.token){syncState={s:'bad',msg:'المزامنة محتاجة كود المزامنة مرة واحدة من «المزيد»'};paintSync();checkClaim();return}
@@ -741,13 +744,13 @@ async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:LV
       if(g.status===200){const j=await g.json();sha=j.sha;let txt;
         if(j.content&&j.encoding==='base64')txt=b64d(j.content);else{const bl=await gh(cfg,'/git/blobs/'+j.sha);txt=b64d((await bl.json()).content)}
         remote=JSON.parse(txt)}
-      else if(g.status!==404)throw new Error(g.status===401?'كود المزامنة غلط':'خطأ '+g.status);
+      else if(g.status!==404)throw syncWhy(g.status);
       const merged=merge(DB,remote);const before=JSON.stringify(DB);DB=merged;if(JSON.stringify(DB)!==before){lsSet(LS_DATA,DB);if(!document.getElementById('mbg'))render()}
       if(remote&&JSON.stringify(merge(remote,{}))===JSON.stringify(merge(DB,{}))){break}
       const p=await gh(cfg,'/contents/data.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'sync '+(DEV?DEV.name:''),content:b64e(JSON.stringify(DB)),sha:sha||undefined})});
-      if(p.ok)break;if(p.status===409||p.status===422)continue;throw new Error('خطأ '+p.status)}
+      if(p.ok)break;if(p.status===409||p.status===422)continue;throw syncWhy(p.status)}
     lsSet(LS_SYNC,Object.assign(lsGet(LS_SYNC)||{},{last:Date.now()}));syncState={s:'ok',msg:'متزامن ✓'}}
-  catch(e){syncState={s:'bad',msg:'المزامنة وقفت — محفوظ على الجهاز'};console.warn(e)}
+  catch(e){syncState={s:'bad',msg:'المزامنة وقفت: '+(e&&e.why?e.message:(navigator.onLine?'مش قادر يوصل للمخزن':'مفيش نت'))+' — الفواتير محفوظة على الجهاز'};console.warn(e)}
   syncing=false;paintSync();checkClaim()}
 function paintSync(){const p=document.getElementById('syncPill');if(!p)return;p.textContent=syncState.msg||'محفوظ على الجهاز';
   p.className='pill '+(syncState.s==='ok'?'ok':syncState.s==='bad'?'bad':'');p.onclick=()=>{syncNow()}}
