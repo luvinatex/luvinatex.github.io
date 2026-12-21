@@ -131,16 +131,17 @@ async function lvOpen(enc){var k=await lvKey();if(!k||!enc)return null;try{retur
 function lvCfg(){try{return JSON.parse(localStorage.getItem('luvina_inv_sync'))||{}}catch(e){return {}}}
 async function lvUnlock(pw){
   var salt=localStorage.getItem(LV_SALT);if(!salt){salt=lvB64(crypto.getRandomValues(new Uint8Array(16)));localStorage.setItem(LV_SALT,salt)}
+  var cfg0=lvCfg(), keep=localStorage.getItem(LV_TOK)||(cfg0.enc?await lvOpen(cfg0.enc):null); // keep the sync code when the password changes
   var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
   var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:lvUnb64(salt),iterations:310000,hash:'SHA-256'},base,256);
   localStorage.setItem(LV_KEY,lvB64(bits));
   var cfg=lvCfg(),tok=null;
   if(cfg.token){tok=cfg.token;cfg.enc=await lvSeal(tok);delete cfg.token;localStorage.setItem('luvina_inv_sync',JSON.stringify(cfg))} // old laptops: lock the plain code
-  else if(cfg.enc){tok=await lvOpen(cfg.enc)}
+  else if(cfg.enc){tok=await lvOpen(cfg.enc); if(!tok&&keep){tok=keep;cfg.enc=await lvSeal(tok);localStorage.setItem('luvina_inv_sync',JSON.stringify(cfg))}}
   if(tok)localStorage.setItem(LV_TOK,tok);else localStorage.removeItem(LV_TOK)}
 </script><script>
 (function(){
-  var HS=["b3a1ffcee2933a8ce42499f431072604f2670152da2c1472dac201af30fe705d", "660a2a886035afb34d4d4c6713eb6a503a39452a453ed8ce8ef7e7caf04b1496", "2582e4cb913d48c96305d2cf86a3f734ff847d72bb06ca4de075d7e2f4d86fa8", "b248a96ae49015d8c086dde12bcf34498de876f20f1cc76242fdbd0ae74c37c7"], H=HS[0], K='luvina_inv_gate';
+  var HS=["32781b16f98ac618663be7ef015f4d76f970a6fa7a3546eb4d81750f3da11ef7"], H=HS[0], K='luvina_inv_gate';
   function norm(t){return String(t).replace(/\s+/g,'').toLowerCase().replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))})}
   var g=document.getElementById('gate');
   // the door opens once per laptop; after that the program remembers the password
