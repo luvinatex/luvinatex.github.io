@@ -119,39 +119,37 @@ table.t tr.click:hover td{background:#fafafa}
 </div>
 <script>
 /* The sync code (GitHub key) is kept on the laptop only locked with the program's password.
-   The laptop remembers the password after the first entry (Mahmoud's choice, 21 Dec 2026): the unlock key and code stay in localStorage. */
+   While the program is open, the unlocked code lives in sessionStorage, which the browser wipes when the program closes. */
 var LV_SALT='luvina_inv_salt', LV_KEY='luvina_inv_k', LV_TOK='luvina_inv_tok';
-try{[LV_KEY,LV_TOK,'luvina_inv_gate'].forEach(function(k){var v=sessionStorage.getItem(k);if(v&&!localStorage.getItem(k))localStorage.setItem(k,v)})}catch(e){}
 function lvB64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
 function lvUnb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-async function lvKey(){var r=localStorage.getItem(LV_KEY);return r?crypto.subtle.importKey('raw',lvUnb64(r),'AES-GCM',false,['encrypt','decrypt']):null}
+async function lvKey(){var r=sessionStorage.getItem(LV_KEY);return r?crypto.subtle.importKey('raw',lvUnb64(r),'AES-GCM',false,['encrypt','decrypt']):null}
 async function lvSeal(tok){var k=await lvKey();if(!k)throw new Error('locked');var iv=crypto.getRandomValues(new Uint8Array(12));
   return{iv:lvB64(iv),ct:lvB64(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(tok)))}}
 async function lvOpen(enc){var k=await lvKey();if(!k||!enc)return null;try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:lvUnb64(enc.iv)},k,lvUnb64(enc.ct)))}catch(e){return null}}
 function lvCfg(){try{return JSON.parse(localStorage.getItem('luvina_inv_sync'))||{}}catch(e){return {}}}
 async function lvUnlock(pw){
   var salt=localStorage.getItem(LV_SALT);if(!salt){salt=lvB64(crypto.getRandomValues(new Uint8Array(16)));localStorage.setItem(LV_SALT,salt)}
-  var cfg0=lvCfg(), keep=localStorage.getItem(LV_TOK)||(cfg0.enc?await lvOpen(cfg0.enc):null); // keep the sync code when the password changes
   var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
   var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:lvUnb64(salt),iterations:310000,hash:'SHA-256'},base,256);
-  localStorage.setItem(LV_KEY,lvB64(bits));
+  sessionStorage.setItem(LV_KEY,lvB64(bits));
   var cfg=lvCfg(),tok=null;
   if(cfg.token){tok=cfg.token;cfg.enc=await lvSeal(tok);delete cfg.token;localStorage.setItem('luvina_inv_sync',JSON.stringify(cfg))} // old laptops: lock the plain code
-  else if(cfg.enc){tok=await lvOpen(cfg.enc); if(!tok&&keep){tok=keep;cfg.enc=await lvSeal(tok);localStorage.setItem('luvina_inv_sync',JSON.stringify(cfg))}}
-  if(tok)localStorage.setItem(LV_TOK,tok);else localStorage.removeItem(LV_TOK)}
+  else if(cfg.enc){tok=await lvOpen(cfg.enc)}
+  if(tok)sessionStorage.setItem(LV_TOK,tok);else sessionStorage.removeItem(LV_TOK)}
 </script><script>
 (function(){
-  var HS=["32781b16f98ac618663be7ef015f4d76f970a6fa7a3546eb4d81750f3da11ef7"], H=HS[0], K='luvina_inv_gate';
+  var HS=["b3a1ffcee2933a8ce42499f431072604f2670152da2c1472dac201af30fe705d", "660a2a886035afb34d4d4c6713eb6a503a39452a453ed8ce8ef7e7caf04b1496", "2582e4cb913d48c96305d2cf86a3f734ff847d72bb06ca4de075d7e2f4d86fa8", "b248a96ae49015d8c086dde12bcf34498de876f20f1cc76242fdbd0ae74c37c7"], H=HS[0], K='luvina_inv_gate';
   function norm(t){return String(t).replace(/\s+/g,'').toLowerCase().replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))})}
   var g=document.getElementById('gate');
-  // the door opens once per laptop; after that the program remembers the password
-  try{ if(localStorage.getItem(K)===H){ g.remove(); return; } }catch(e){}
+  // the door opens once per browser session (closing the program locks it again), and the old 'remember forever' mark is removed
+  try{ localStorage.removeItem(K); if(sessionStorage.getItem(K)===H){ g.remove(); return; } }catch(e){}
   document.documentElement.style.overflow='hidden';
   async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
   document.getElementById('gateF').addEventListener('submit',async function(ev){
     ev.preventDefault();
     var v=document.getElementById('gateP').value;
-    if(HS.indexOf(await sha(norm(v)))>-1){ try{ await lvUnlock(norm(v)); localStorage.setItem(K,H) }catch(e){ console.warn(e) } document.documentElement.style.overflow=''; g.remove(); if(window.syncNow)syncNow(); }
+    if(HS.indexOf(await sha(norm(v)))>-1){ try{ await lvUnlock(norm(v)); sessionStorage.setItem(K,H) }catch(e){ console.warn(e) } document.documentElement.style.overflow=''; g.remove(); if(window.syncNow)syncNow(); }
     else { document.getElementById('gateE').textContent='كلمة السر غلط'; }
   });
 })();
@@ -192,6 +190,9 @@ function saveSettings(patch){const m=Object.assign({id:'main'},DB.settings.main|
 /* ================= helpers ================= */
 const METHODS=['كاش','إنستاباي','محفظة إلكترونية'];
 const SOURCES=['موقع','ليدز إعلانات','تاجر','زيارة سيلز','عميل قديم'];
+// customer kinds. Factories are priced like a normal customer (discount tiers); each academy has its own discount instead of the tiers.
+const TYPES={retail:'عميل',trader:'تاجر',academy:'أكاديمية',factory:'مصنع'};
+function typeTag(t,extra){return t&&t!=='retail'&&TYPES[t]?'<span class="tag">'+TYPES[t]+(extra||'')+'</span>':''}
 const LINES={tulle:'التل',stretch:'التل الاسترتش',lace:'الفرنش ليس',other:'منتجات تانية'};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function n(v){v=Number(v);return isFinite(v)?v:0}
@@ -226,7 +227,9 @@ function calc(inv,cust){
     if(it.kind==='tulle'){tq+=n(it.qty);ts+=it.total}else if(it.kind==='stretch'){sq+=n(it.qty);ss+=it.total}else os+=it.total});
   const sub=(inv.opening&&!(inv.items||[]).length)?n(inv.sub):ts+ss+os;
   let d=0,label='';const t=inv.discType||'auto';
-  if(t==='auto'){
+  if(t==='auto'&&cust&&cust.type==='academy'){
+    const p=n(cust.contractDisc);d=(ts+ss)*p/100;label=p?p+'% أكاديمية':'';
+  }else if(t==='auto'){
     const c=n(cust&&cust.type==='trader'?cust.contractDisc:0);
     const pt=Math.max(c,tierPct(s.tiers,tq)),ps=Math.max(c,tierPct(s.stretchTiers,sq));
     d=ts*pt/100+ss*ps/100;
@@ -258,6 +261,9 @@ function vHome(el){
   const srcs={};A.filter(i=>(i.items||[]).length&&!i.opening).forEach(i=>{const r=i.src||'من غير مصدر';const o=srcs[r]=srcs[r]||{mc:0,mt:0,ac:0,at:0};
     o.ac++;o.at+=n(i.total);if((i.date||'').startsWith(m)){o.mc++;o.mt+=n(i.total)}});
   const srcM=Object.values(srcs).reduce((a,o)=>a+o.mt,0);
+  // sales of each kind of customer: customers, traders, academies, factories
+  const kinds={};Object.keys(TYPES).forEach(k=>kinds[k]={mc:0,mt:0,at:0,r:0});
+  A.forEach(i=>{const o=kinds[TYPES[i.ctype]?i.ctype:'retail'];o.at+=n(i.total);o.r+=remOf(i);if((i.date||'').startsWith(m)){o.mc+=(i.items||[]).length?1:0;o.mt+=n(i.total)}});
   const debt=Object.values(DB.customers).filter(seen).map(c=>{const iv=invsOf(c);return{c,r:iv.reduce((a,i)=>a+remOf(i),0)}}).filter(x=>x.r>0).sort((a,b)=>b.r-a.r).slice(0,8);
   const mName=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
   el.innerHTML=`<h1>أهلاً${DEV?' يا '+esc(DEV.name):''}</h1><p class="sub">${mName}</p>
@@ -270,8 +276,10 @@ function vHome(el){
   <div class="grid g2">
    <div class="card"><h2>مبيعات كل سيلز</h2>${Object.keys(reps).length?`<table class="t"><tr><th>السيلز</th><th>الشهر ده</th><th>الإجمالي</th><th>محصّل</th></tr>
     ${Object.entries(reps).sort((a,b)=>b[1].at-a[1].at).map(([r,o])=>`<tr><td><b>${esc(r)}</b></td><td class="num">${money(o.mt)} <span class="muted">· ${o.mc} فاتورة</span></td><td class="num">${money(o.at)} <span class="muted">· ${o.ac}</span></td><td class="num">${money(o.ap)}</td></tr>`).join('')}</table>`:'<div class="empty">لسه مفيش فواتير عليها اسم سيلز</div>'}</div>
-   <div class="card"><h2>عليهم فلوس</h2>${debt.length?`<table class="t">${debt.map(x=>`<tr class="click" onclick="go('cust','${x.c.id}')"><td>${esc(x.c.name)} ${x.c.type==='trader'?'<span class="tag">تاجر</span>':''}</td><td class="num bal" style="color:var(--warn)">${money(x.r)}</td></tr>`).join('')}</table>`:'<div class="empty">كله مدفوع 👌</div>'}</div>
+   <div class="card"><h2>عليهم فلوس</h2>${debt.length?`<table class="t">${debt.map(x=>`<tr class="click" onclick="go('cust','${x.c.id}')"><td>${esc(x.c.name)} ${typeTag(x.c.type)}</td><td class="num bal" style="color:var(--warn)">${money(x.r)}</td></tr>`).join('')}</table>`:'<div class="empty">كله مدفوع 👌</div>'}</div>
   </div>
+  <div class="card"><h2>مبيعات كل نوع</h2><table class="t"><tr><th>النوع</th><th>الشهر ده</th><th>الإجمالي</th><th>عليهم</th></tr>
+    ${Object.entries(kinds).map(([k,o])=>`<tr><td><b>${{retail:'عملاء',trader:'تجار',academy:'أكاديميات',factory:'مصانع'}[k]}</b></td><td class="num">${money(o.mt)} <span class="muted">· ${o.mc} فاتورة</span></td><td class="num">${money(o.at)}</td><td class="num" style="color:${o.r>0?'var(--warn)':'inherit'}">${o.r>0?money(o.r):'—'}</td></tr>`).join('')}</table></div>
   <div class="card"><h2>مبيعات كل منفذ</h2>${Object.keys(srcs).length?`<table class="t"><tr><th>المنفذ</th><th>الشهر ده</th><th>نسبته</th><th>الإجمالي</th></tr>
     ${Object.entries(srcs).sort((a,b)=>b[1].mt-a[1].mt||b[1].at-a[1].at).map(([r,o])=>`<tr><td><b>${esc(r)}</b></td><td class="num">${money(o.mt)} <span class="muted">· ${o.mc} فاتورة</span></td><td class="num">${srcM?Math.round(o.mt/srcM*100):0}%</td><td class="num">${money(o.at)} <span class="muted">· ${o.ac}</span></td></tr>`).join('')}</table>`:'<div class="empty">لسه مفيش فواتير</div>'}</div>
   <div class="card"><div class="row"><h2 style="margin:0">آخر الفواتير</h2><button class="btn sm right" onclick="go('list')">كل الفواتير</button></div>
@@ -281,7 +289,7 @@ function invTable(rows){
   if(!rows.length)return'<div class="empty">مفيش فواتير</div>';
   return `<table class="t"><tr><th>رقم</th><th>التاريخ</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>السيلز</th><th>جهاز</th></tr>
   ${rows.map(i=>{const r=remOf(i);return `<tr class="click" onclick="go('inv','${i.id}')"><td class="num muted">${esc(i.no)}</td><td class="num">${arDate(i.date)}</td>
-  <td>${esc(i.customer)} ${i.ctype==='trader'?'<span class="tag">تاجر · '+LINES[lineOf(i)]+'</span>':''}</td><td class="num">${money(i.total)}</td>
+  <td>${esc(i.customer)} ${i.ctype==='trader'?typeTag('trader',' · '+LINES[lineOf(i)]):typeTag(i.ctype)}</td><td class="num">${money(i.total)}</td>
   <td>${r<=0?'<span class="tag ok">مدفوعة</span>':`<span class="tag bad">باقي ${money(r)}</span>`}</td><td>${esc(i.rep||'')}</td><td class="muted">${esc(i.device||'')}</td></tr>`}).join('')}</table>`}
 
 /* ================= invoice form ================= */
@@ -311,7 +319,9 @@ function vNew(el){
   <div class="card">
     <div class="row" style="margin-bottom:16px"><div class="seg">
       <button class="${F.ctype==='retail'?'on':''}" onclick="F.ctype='retail';if(F.src==='تاجر')F.src='';vNew(view)">عميل / أتيليه</button>
-      <button class="${F.ctype==='trader'?'on':''}" onclick="F.ctype='trader';F.src='تاجر';vNew(view)">تاجر</button></div>
+      <button class="${F.ctype==='trader'?'on':''}" onclick="F.ctype='trader';F.src='تاجر';vNew(view)">تاجر</button>
+      <button class="${F.ctype==='academy'?'on':''}" onclick="F.ctype='academy';if(F.src==='تاجر')F.src='';vNew(view)">أكاديمية</button>
+      <button class="${F.ctype==='factory'?'on':''}" onclick="F.ctype='factory';if(F.src==='تاجر')F.src='';vNew(view)">مصنع</button></div>
       ${F.ctype==='trader'?`<div class="seg">${['tulle','stretch','lace'].map(l=>`<button class="${F.line===l?'on':''}" onclick="F.line='${l}';vNew(view)">حساب ${LINES[l]}</button>`).join('')}</div>`:''}
     </div>
     <div class="grid g4">
@@ -321,7 +331,7 @@ function vNew(el){
       <div><label class="f">العنوان</label><input class="i" value="${esc(F.address)}" oninput="F.address=this.value"></div>
       <div><label class="f">التاريخ</label><input class="i" type="date" value="${F.date}" onchange="F.date=this.value"></div>
     </div>
-    ${F.custId?`<div class="muted" style="margin-top:8px;font-size:13px">عميل مسجّل ✓ ${DB.customers[F.custId].type==='trader'&&DB.customers[F.custId].contractDisc?'· خصم التعاقد '+DB.customers[F.custId].contractDisc+'%':''}</div>`:''}
+    ${F.custId?`<div class="muted" style="margin-top:8px;font-size:13px">عميل مسجّل ✓ ${DB.customers[F.custId].contractDisc&&(DB.customers[F.custId].type==='trader'||DB.customers[F.custId].type==='academy')?'· '+(DB.customers[F.custId].type==='academy'?'خصم الأكاديمية ':'خصم التعاقد ')+DB.customers[F.custId].contractDisc+'%':''}</div>`:''}
   </div>
   <div class="card"><h2>الأصناف</h2>
     <table class="t items"><tr><th style="width:150px">الصنف</th><th>التفاصيل</th><th style="width:90px">العدد</th><th style="width:120px">السعر</th><th style="width:120px">الإجمالي</th><th style="width:40px"></th></tr>
@@ -346,7 +356,7 @@ function vNew(el){
     <div class="row" style="margin-bottom:12px"><select class="i" style="width:200px" onchange="F.discType=this.value;vNew(view)">
       ${[['auto','حسب الشرايح (تلقائي)'],['pct','نسبة %'],['amt','مبلغ'],['none','من غير خصم']].map(([k,t])=>`<option value="${k}" ${F.discType===k?'selected':''}>${t}</option>`).join('')}</select>
       ${F.discType==='pct'||F.discType==='amt'?`<input class="i num" type="number" style="width:120px" value="${F.discValue}" oninput="F.discValue=this.value;refreshTotals()">`:''}</div>
-    <p class="muted" style="font-size:12px;margin:-4px 0 14px">الخصم على التل والاسترتش بس. الفرنش ليس والمنتجات التانية برّه الخصم.</p>
+    <p class="muted" style="font-size:12px;margin:-4px 0 14px">${F.ctype==='academy'?'الأكاديمية ليها خصمها الخاص من بياناتها، مش الشرايح. ':''}الخصم على التل والاسترتش بس. الفرنش ليس والمنتجات التانية برّه الخصم.</p>
     ${F.id?'<p class="muted">الدفعات بتتعدل من صفحة الفاتورة.</p>':`<div class="grid g2"><div><label class="f">المدفوع دلوقتي</label><input class="i num" type="number" id="payNow" oninput="F.payNow=this.value;F.payTouched=true"></div>
      <div><label class="f">طريقة الدفع</label><select class="i" onchange="F.payMethod=this.value">${METHODS.map(m=>`<option ${F.payMethod===m?'selected':''}>${m}</option>`).join('')}</select></div></div>`}
     <div style="margin-top:12px"><label class="f">العميل جه منين؟ <span style="color:var(--warn)">*</span></label><div class="seg" style="flex-wrap:wrap">${SOURCES.map(x=>`<button type="button" class="${F.src===x?'on':''}" onclick="F.src='${x}';vNew(view)">${x}</button>`).join('')}</div></div>
@@ -380,7 +390,7 @@ function saveForm(print){
   // customer upsert
   let c=F.custId?DB.customers[F.custId]:Object.values(DB.customers).find(x=>!x.deleted&&seen(x)&&((F.phone&&x.phone===F.phone)||x.name===F.customer.trim()));
   if(!c){c={id:uid(),name:F.customer.trim(),phone:F.phone.trim(),address:F.address.trim(),type:F.ctype}}
-  else{c=Object.assign({},c,{name:F.customer.trim(),phone:F.phone.trim()||c.phone,address:F.address.trim()||c.address,type:F.ctype==='trader'?'trader':c.type})}
+  else{c=Object.assign({},c,{name:F.customer.trim(),phone:F.phone.trim()||c.phone,address:F.address.trim()||c.address,type:F.ctype||c.type})}
   put('customers',c);
   const old=F.id?DB.invoices[F.id]:null;
   const inv=Object.assign(old?clone(old):{id:uid(),no:nextNo(),createdAt:new Date().toISOString(),payments:[],deleted:false,
@@ -402,7 +412,7 @@ function vList(el){
   el.innerHTML=`<h1>الفواتير</h1><p class="sub">${active().length} فاتورة</p>
   <div class="list-actions"><input class="i" style="max-width:300px" placeholder="دوّر باسم أو موبايل أو رقم" value="${esc(LQ)}" oninput="LQ=this.value;listBody()">
    <select class="i" style="width:160px" onchange="LM=this.value;listBody()"><option value="">كل الشهور</option>${months.map(m=>`<option ${LM===m?'selected':''}>${m}</option>`).join('')}</select>
-   <select class="i" style="width:160px" onchange="LT=this.value;listBody()"><option value="">الكل</option><option value="retail" ${LT==='retail'?'selected':''}>عملاء</option><option value="trader" ${LT==='trader'?'selected':''}>تجار</option><option value="due" ${LT==='due'?'selected':''}>عليها فلوس</option></select>
+   <select class="i" style="width:160px" onchange="LT=this.value;listBody()"><option value="">الكل</option><option value="retail" ${LT==='retail'?'selected':''}>عملاء</option><option value="trader" ${LT==='trader'?'selected':''}>تجار</option><option value="academy" ${LT==='academy'?'selected':''}>أكاديميات</option><option value="factory" ${LT==='factory'?'selected':''}>مصانع</option><option value="due" ${LT==='due'?'selected':''}>عليها فلوس</option></select>
    <button class="btn p right" onclick="newInvoice()">+ فاتورة جديدة</button></div>
   <div class="card" id="lb"></div>`;listBody()}
 function listBody(){const q=LQ.trim();
@@ -414,7 +424,7 @@ function itemsSummary(i){if(!(i.items||[]).length)return i.opening?(i.note||'ر�
   return i.items.map(it=>`${it.name||LINES[it.kind]} × ${it.qty}`).join('، ')}
 function vInv(el){const i=DB.invoices[ARG];if(!i||!seen(i)){go('list');return}
   const c=custOfInv(i),r=remOf(i);
-  el.innerHTML=`<div class="row"><div><h1>${esc(i.customer)}</h1><p class="sub">${esc(i.no)} · ${arDate(i.date)} · ${i.ctype==='trader'?'تاجر — حساب '+LINES[lineOf(i)]:'عميل'} ${i.deleted?'· <b style="color:var(--warn)">في سلة المحذوفات</b>':''}</p></div>
+  el.innerHTML=`<div class="row"><div><h1>${esc(i.customer)}</h1><p class="sub">${esc(i.no)} · ${arDate(i.date)} · ${i.ctype==='trader'?'تاجر — حساب '+LINES[lineOf(i)]:(TYPES[i.ctype]||'عميل')} ${i.deleted?'· <b style="color:var(--warn)">في سلة المحذوفات</b>':''}</p></div>
    <div class="row right">${c?`<button class="btn" onclick="go('cust','${c.id}')">صفحة العميل</button>`:''}<button class="btn" onclick="editInvoice('${i.id}')">تعديل</button><button class="btn" onclick="printInvoice('${i.id}')">طباعة</button><button class="btn p" onclick="pdfInvoice('${i.id}')">تحميل PDF</button></div></div>
   <div class="grid g2"><div class="card">
    ${(i.items||[]).length?`<table class="t"><tr><th>الصنف</th><th>العدد</th><th>السعر</th><th>الإجمالي</th></tr>${i.items.map(it=>`<tr><td>${esc(it.name||LINES[it.kind])}</td><td class="num">${it.qty} ${esc(it.unit||'')}</td><td class="num">${money(it.price)}</td><td class="num">${money(it.total)}</td></tr>`).join('')}</table>`:`<p>${esc(itemsSummary(i))}</p>`}
@@ -457,13 +467,13 @@ function custBal(c){return invsOf(c).reduce((a,i)=>a+remOf(i),0)}
 function vCustomers(el){
   el.innerHTML=`<h1>العملاء</h1><p class="sub">كل عميل وفواتيره وكشف حسابه</p>
   <div class="list-actions"><input class="i" style="max-width:300px" placeholder="دوّر باسم أو موبايل" value="${esc(CQ)}" oninput="CQ=this.value;custBody()">
-  <div class="seg">${[['','الكل'],['retail','عملاء'],['trader','تجار']].map(([k,t])=>`<button class="${CT===k?'on':''}" onclick="CT='${k}';vCustomers(view)">${t}</button>`).join('')}</div>
+  <div class="seg">${[['','الكل'],['retail','عملاء'],['trader','تجار'],['academy','أكاديميات'],['factory','مصانع']].map(([k,t])=>`<button class="${CT===k?'on':''}" onclick="CT='${k}';vCustomers(view)">${t}</button>`).join('')}</div>
   <button class="btn right" onclick="custModal()">+ عميل</button></div><div class="card" id="cb"></div>`;custBody()}
 function custBody(){const q=CQ.trim();
   const cs=Object.values(DB.customers).filter(c=>!c.deleted&&seen(c)&&(!CT||(c.type||'retail')===CT)&&(!q||[c.name,c.phone].some(x=>(x||'').includes(q))))
    .map(c=>({c,iv:invsOf(c)})).sort((a,b)=>((b.iv.at(-1)||{}).date||'').localeCompare((a.iv.at(-1)||{}).date||''));
   document.getElementById('cb').innerHTML=cs.length?`<table class="t"><tr><th>العميل</th><th>الموبايل</th><th>الفواتير</th><th>إجمالي</th><th>عليه</th></tr>
-  ${cs.map(({c,iv})=>{const r=iv.reduce((a,i)=>a+remOf(i),0);return `<tr class="click" onclick="go('cust','${c.id}')"><td><b>${esc(c.name)}</b> ${c.type==='trader'?'<span class="tag">تاجر</span>':''}</td><td class="num">${esc(c.phone||'')}</td>
+  ${cs.map(({c,iv})=>{const r=iv.reduce((a,i)=>a+remOf(i),0);return `<tr class="click" onclick="go('cust','${c.id}')"><td><b>${esc(c.name)}</b> ${typeTag(c.type)}</td><td class="num">${esc(c.phone||'')}</td>
    <td class="num">${iv.length}</td><td class="num">${money(iv.reduce((a,i)=>a+n(i.total),0))}</td><td class="num">${r>0?`<span style="color:var(--warn)" class="bal">${money(r)}</span>`:'—'}</td></tr>`}).join('')}</table>`:'<div class="empty">مفيش عملاء</div>'}
 
 function stmtLines(c){ // returns [{line, rows, debit, credit}]
@@ -481,7 +491,7 @@ function contractInfo(c){if(c.type!=='trader'||!n(c.contractRolls))return null;
   return{rolls:n(c.contractRolls),disc:n(c.contractDisc),took,left:n(c.contractRolls)-took}}
 function vCust(el){const c=DB.customers[ARG];if(!c||!seen(c)){go('customers');return}
   const L=stmtLines(c),tot=L.reduce((a,x)=>a+x.debit-x.credit,0),ci=contractInfo(c);
-  el.innerHTML=`<div class="row"><div><h1>${esc(c.name)}</h1><p class="sub">${c.type==='trader'?'تاجر':'عميل'} · <span class="num">${esc(c.phone||'')}</span> · ${esc(c.address||'')}</p></div>
+  el.innerHTML=`<div class="row"><div><h1>${esc(c.name)}</h1><p class="sub">${TYPES[c.type]||'عميل'}${c.type==='academy'&&n(c.contractDisc)?' (خصم '+n(c.contractDisc)+'%)':''} · <span class="num">${esc(c.phone||'')}</span> · ${esc(c.address||'')}</p></div>
    <div class="row right"><button class="btn" onclick="custModal('${c.id}')">تعديل البيانات</button><button class="btn" onclick="printStatement('${c.id}')">طباعة كشف الحساب</button><button class="btn p" onclick="pdfStatement('${c.id}')">تحميل PDF</button></div></div>
   <div class="grid g3">
    <div class="card stat"><div class="k">إجمالي اللي خده</div><div class="v num">${money(L.reduce((a,x)=>a+x.debit,0))}</div></div>
@@ -491,7 +501,7 @@ function vCust(el){const c=DB.customers[ARG];if(!c||!seen(c)){go('customers');re
   <div class="card"><div class="row"><h2 style="margin:0">كشف الحساب</h2><span class="right"></span>
     ${c.type==='trader'?`<button class="btn sm p" onclick="newInvoice({ctype:'trader',custId:'${c.id}',customer:${esc(JSON.stringify(c.name))},phone:${esc(JSON.stringify(c.phone||''))},address:${esc(JSON.stringify(c.address||''))}})">+ سحب بضاعة</button>
       <button class="btn sm" onclick="traderPay('${c.id}')">+ دفعة</button>`
-     :`<button class="btn sm p" onclick="newInvoice({ctype:'retail',custId:'${c.id}',customer:${esc(JSON.stringify(c.name))},phone:${esc(JSON.stringify(c.phone||''))},address:${esc(JSON.stringify(c.address||''))}})">+ فاتورة</button>`}</div>
+     :`<button class="btn sm p" onclick="newInvoice({ctype:c.type||'retail',custId:'${c.id}',customer:${esc(JSON.stringify(c.name))},phone:${esc(JSON.stringify(c.phone||''))},address:${esc(JSON.stringify(c.address||''))}})">+ فاتورة</button>`}</div>
    ${L.length?L.map(x=>`${c.type==='trader'?`<div class="ln-title"><h3>حساب ${LINES[x.line]}</h3><span class="tag ${x.debit-x.credit>0?'bad':'ok'}">باقي ${money(x.debit-x.credit)}</span></div>`:''}
     <table class="t"><tr><th>التاريخ</th><th>البيان</th><th>عليه</th><th>دفع</th><th>الرصيد</th></tr>
     ${x.rows.map(r=>`<tr class="click" onclick="go('inv','${r.inv}')"><td class="num">${arDate(r.date)}</td><td>${esc(r.desc)}</td><td class="num">${r.debit?money(r.debit):''}</td><td class="num credit">${r.credit?money(r.credit):''}</td><td class="num bal">${money(r.bal)}</td></tr>`).join('')}</table>`).join('')
@@ -514,10 +524,11 @@ function custModal(id){const c=id?DB.customers[id]:{type:'retail'};
   openModal(`<h2>${id?'تعديل عميل':'عميل جديد'}</h2>
   <div class="grid g2"><div><label class="f">الاسم</label><input class="i" id="cN" value="${esc(c.name||'')}"></div><div><label class="f">الموبايل</label><input class="i num" id="cP" value="${esc(c.phone||'')}"></div></div>
   <div style="margin-top:12px"><label class="f">العنوان</label><input class="i" id="cA" value="${esc(c.address||'')}"></div>
-  <div style="margin-top:12px"><label class="f">النوع</label><select class="i" id="cT" onchange="document.getElementById('cK').style.display=this.value==='trader'?'':'none'"><option value="retail" ${c.type!=='trader'?'selected':''}>عميل / أتيليه</option><option value="trader" ${c.type==='trader'?'selected':''}>تاجر</option></select></div>
-  <div class="grid g2" id="cK" style="margin-top:12px;${c.type==='trader'?'':'display:none'}"><div><label class="f">متعاقد على كام توب</label><input class="i num" type="number" id="cR" value="${esc(c.contractRolls||'')}"></div><div><label class="f">خصم التعاقد %</label><input class="i num" type="number" id="cD" value="${esc(c.contractDisc||'')}"></div></div>
+  <div style="margin-top:12px"><label class="f">النوع</label><select class="i" id="cT" onchange="custKind(this.value)">${Object.entries({retail:'عميل / أتيليه',trader:'تاجر',academy:'أكاديمية',factory:'مصنع'}).map(([k,t])=>'<option value="'+k+'" '+((c.type||'retail')===k?'selected':'')+'>'+t+'</option>').join('')}</select></div>
+  <div class="grid g2" id="cK" style="margin-top:12px;${c.type==='trader'||c.type==='academy'?'':'display:none'}"><div id="cRw" style="${c.type==='academy'?'display:none':''}"><label class="f">متعاقد على كام توب</label><input class="i num" type="number" id="cR" value="${esc(c.contractRolls||'')}"></div><div><label class="f" id="cDl">${c.type==='academy'?'خصم الأكاديمية %':'خصم التعاقد %'}</label><input class="i num" type="number" id="cD" value="${esc(c.contractDisc||'')}"></div></div>
   ${DEV&&DEV.letter==='A'?`<label style="display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="cV" ${c.priv==='A'?'checked':''}> يظهر على جهازي بس (مخفي عن باقي اللابات)</label>`:''}
   <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" onclick="closeModal()">إلغاء</button><button class="btn p" onclick="saveCust('${id||''}')">حفظ</button></div>`)}
+function custKind(v){cK.style.display=v==='trader'||v==='academy'?'':'none';cRw.style.display=v==='academy'?'none':'';cDl.textContent=v==='academy'?'خصم الأكاديمية %':'خصم التعاقد %'}
 function saveCust(id){const name=document.getElementById('cN').value.trim();if(!name)return toast('اكتب الاسم');
   const old=id?DB.customers[id]:null;const c=Object.assign(old?clone(old):{id:uid()},{name,phone:document.getElementById('cP').value.trim(),address:document.getElementById('cA').value.trim(),
    type:document.getElementById('cT').value,contractRolls:n(document.getElementById('cR').value),contractDisc:n(document.getElementById('cD').value)});
@@ -742,7 +753,7 @@ function mergePays(a,b,win){const m={},order=[];[a||[],b||[]].forEach(L=>L.forEa
 function b64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
 function b64d(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 async function gh(cfg,path,opt){const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},(opt||{}).headers||{})}));return r}
-async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:localStorage.getItem(LV_TOK)});
+async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:sessionStorage.getItem(LV_TOK)});
   if(!cfg.repo){syncState={s:'off',msg:'محفوظ على الجهاز بس'};paintSync();checkClaim();return}
   if(!cfg.token){syncState={s:'bad',msg:cfg.enc?'الفواتير محفوظة على الجهاز — هتتزامن لما صاحب اللابتوب يفتح بكلمة سره':'المزامنة محتاجة كود المزامنة'};paintSync();checkClaim();return}
   if(!navigator.onLine){syncState={s:'wait',msg:'من غير نت — محفوظ على الجهاز'};paintSync();checkClaim();return}
@@ -764,7 +775,7 @@ function paintSync(){const p=document.getElementById('syncPill');if(!p)return;p.
   p.className='pill '+(syncState.s==='ok'?'ok':syncState.s==='bad'?'bad':'');p.onclick=()=>{syncNow()}}
 async function saveSync(){const repo=yR.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),token=yT.value.trim();
   const cfg=Object.assign(lsGet(LS_SYNC)||{},{repo});delete cfg.token;
-  if(token){try{cfg.enc=await lvSeal(token)}catch(e){return toast('اقفل البرنامج وافتحه بكلمة السر الأول')}localStorage.setItem(LV_TOK,token)}
+  if(token){try{cfg.enc=await lvSeal(token)}catch(e){return toast('اقفل البرنامج وافتحه بكلمة السر الأول')}sessionStorage.setItem(LV_TOK,token)}
   lsSet(LS_SYNC,cfg);await syncNow();toast(syncState.msg);vMore(view)}
 window.addEventListener('online',syncNow);setInterval(syncNow,60000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
