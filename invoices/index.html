@@ -119,11 +119,12 @@ table.t tr.click:hover td{background:#fafafa}
 </div>
 <script>
 /* The sync code (GitHub key) is kept on the laptop only locked with the program's password.
-   While the program is open, the unlocked code lives in sessionStorage, which the browser wipes when the program closes. */
+   The laptop remembers the password after the first entry (Mahmoud's choice, 21 Dec 2026): the unlock key and code stay in localStorage. */
 var LV_SALT='luvina_inv_salt', LV_KEY='luvina_inv_k', LV_TOK='luvina_inv_tok';
+try{[LV_KEY,LV_TOK,'luvina_inv_gate'].forEach(function(k){var v=sessionStorage.getItem(k);if(v&&!localStorage.getItem(k))localStorage.setItem(k,v)})}catch(e){}
 function lvB64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
 function lvUnb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-async function lvKey(){var r=sessionStorage.getItem(LV_KEY);return r?crypto.subtle.importKey('raw',lvUnb64(r),'AES-GCM',false,['encrypt','decrypt']):null}
+async function lvKey(){var r=localStorage.getItem(LV_KEY);return r?crypto.subtle.importKey('raw',lvUnb64(r),'AES-GCM',false,['encrypt','decrypt']):null}
 async function lvSeal(tok){var k=await lvKey();if(!k)throw new Error('locked');var iv=crypto.getRandomValues(new Uint8Array(12));
   return{iv:lvB64(iv),ct:lvB64(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(tok)))}}
 async function lvOpen(enc){var k=await lvKey();if(!k||!enc)return null;try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:lvUnb64(enc.iv)},k,lvUnb64(enc.ct)))}catch(e){return null}}
@@ -132,24 +133,24 @@ async function lvUnlock(pw){
   var salt=localStorage.getItem(LV_SALT);if(!salt){salt=lvB64(crypto.getRandomValues(new Uint8Array(16)));localStorage.setItem(LV_SALT,salt)}
   var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
   var bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:lvUnb64(salt),iterations:310000,hash:'SHA-256'},base,256);
-  sessionStorage.setItem(LV_KEY,lvB64(bits));
+  localStorage.setItem(LV_KEY,lvB64(bits));
   var cfg=lvCfg(),tok=null;
   if(cfg.token){tok=cfg.token;cfg.enc=await lvSeal(tok);delete cfg.token;localStorage.setItem('luvina_inv_sync',JSON.stringify(cfg))} // old laptops: lock the plain code
   else if(cfg.enc){tok=await lvOpen(cfg.enc)}
-  if(tok)sessionStorage.setItem(LV_TOK,tok);else sessionStorage.removeItem(LV_TOK)}
+  if(tok)localStorage.setItem(LV_TOK,tok);else localStorage.removeItem(LV_TOK)}
 </script><script>
 (function(){
   var HS=["b3a1ffcee2933a8ce42499f431072604f2670152da2c1472dac201af30fe705d", "660a2a886035afb34d4d4c6713eb6a503a39452a453ed8ce8ef7e7caf04b1496", "2582e4cb913d48c96305d2cf86a3f734ff847d72bb06ca4de075d7e2f4d86fa8", "b248a96ae49015d8c086dde12bcf34498de876f20f1cc76242fdbd0ae74c37c7"], H=HS[0], K='luvina_inv_gate';
   function norm(t){return String(t).replace(/\s+/g,'').toLowerCase().replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))})}
   var g=document.getElementById('gate');
-  // the door opens once per browser session (closing the program locks it again), and the old 'remember forever' mark is removed
-  try{ localStorage.removeItem(K); if(sessionStorage.getItem(K)===H){ g.remove(); return; } }catch(e){}
+  // the door opens once per laptop; after that the program remembers the password
+  try{ if(localStorage.getItem(K)===H){ g.remove(); return; } }catch(e){}
   document.documentElement.style.overflow='hidden';
   async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
   document.getElementById('gateF').addEventListener('submit',async function(ev){
     ev.preventDefault();
     var v=document.getElementById('gateP').value;
-    if(HS.indexOf(await sha(norm(v)))>-1){ try{ await lvUnlock(norm(v)); sessionStorage.setItem(K,H) }catch(e){ console.warn(e) } document.documentElement.style.overflow=''; g.remove(); if(window.syncNow)syncNow(); }
+    if(HS.indexOf(await sha(norm(v)))>-1){ try{ await lvUnlock(norm(v)); localStorage.setItem(K,H) }catch(e){ console.warn(e) } document.documentElement.style.overflow=''; g.remove(); if(window.syncNow)syncNow(); }
     else { document.getElementById('gateE').textContent='كلمة السر غلط'; }
   });
 })();
@@ -740,7 +741,7 @@ function mergePays(a,b,win){const m={},order=[];[a||[],b||[]].forEach(L=>L.forEa
 function b64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
 function b64d(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 async function gh(cfg,path,opt){const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},(opt||{}).headers||{})}));return r}
-async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:sessionStorage.getItem(LV_TOK)});
+async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:localStorage.getItem(LV_TOK)});
   if(!cfg.repo){syncState={s:'off',msg:'محفوظ على الجهاز بس'};paintSync();checkClaim();return}
   if(!cfg.token){syncState={s:'bad',msg:cfg.enc?'الفواتير محفوظة على الجهاز — هتتزامن لما صاحب اللابتوب يفتح بكلمة سره':'المزامنة محتاجة كود المزامنة'};paintSync();checkClaim();return}
   if(!navigator.onLine){syncState={s:'wait',msg:'من غير نت — محفوظ على الجهاز'};paintSync();checkClaim();return}
@@ -762,7 +763,7 @@ function paintSync(){const p=document.getElementById('syncPill');if(!p)return;p.
   p.className='pill '+(syncState.s==='ok'?'ok':syncState.s==='bad'?'bad':'');p.onclick=()=>{syncNow()}}
 async function saveSync(){const repo=yR.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),token=yT.value.trim();
   const cfg=Object.assign(lsGet(LS_SYNC)||{},{repo});delete cfg.token;
-  if(token){try{cfg.enc=await lvSeal(token)}catch(e){return toast('اقفل البرنامج وافتحه بكلمة السر الأول')}sessionStorage.setItem(LV_TOK,token)}
+  if(token){try{cfg.enc=await lvSeal(token)}catch(e){return toast('اقفل البرنامج وافتحه بكلمة السر الأول')}localStorage.setItem(LV_TOK,token)}
   lsSet(LS_SYNC,cfg);await syncNow();toast(syncState.msg);vMore(view)}
 window.addEventListener('online',syncNow);setInterval(syncNow,60000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
