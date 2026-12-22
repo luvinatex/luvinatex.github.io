@@ -1,5 +1,5 @@
 /* Luvina top contact strip: counts call and WhatsApp taps (the strip itself is static HTML).
-   On Arabic pages the WhatsApp button opens /start/ first: two quick questions, then WhatsApp with the answers written. */
+   The WhatsApp button opens WhatsApp directly. */
 (function () {
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('#lvt a[data-lvt]') : null;
