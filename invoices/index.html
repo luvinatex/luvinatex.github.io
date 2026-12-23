@@ -161,8 +161,8 @@ const DEF={company:'LUVINA',phone:'01270455444',address:'4 ش ابن عبد ال
   site:'luvinatex.com',price160:2750,price3m:5500,stretchPrice:4400,rollLen:25,
   tiers:[{min:10,pct:10},{min:20,pct:15},{min:50,pct:20},{min:100,pct:25},{min:200,pct:30}],
   stretchTiers:[{min:10,pct:10},{min:20,pct:15},{min:50,pct:20}],
-  colors:'',reps:['ملك','منى','دعاء','محمود','حسام','يحيى','شيرين']};
-function S(){const m=DB.settings.main||{};let r=(m.reps&&m.reps.length)?(m.repsV2||m.reps.indexOf('حسام')>-1?m.reps:m.reps.concat(['حسام'])):DEF.reps;if(!m.repsV3&&r.indexOf('يحيى')<0)r=r.concat(['يحيى']);if(!m.repsV4&&r.indexOf('شيرين')<0)r=r.concat(['شيرين']);return Object.assign({},DEF,m,{reps:r,site:m.site||DEF.site})}
+  colors:'',reps:['ملك','منى','دعاء','محمود','حسام','يحيى']};
+function S(){const m=DB.settings.main||{};let r=(m.reps&&m.reps.length)?(m.repsV2||m.reps.indexOf('حسام')>-1?m.reps:m.reps.concat(['حسام'])):DEF.reps;if(!m.repsV3&&r.indexOf('يحيى')<0)r=r.concat(['يحيى']);if(!m.repsV5)r=r.filter(x=>x.trim()!=='شيرين');return Object.assign({},DEF,m,{reps:r,site:m.site||DEF.site})}
 function saveSettings(patch){const m=Object.assign({id:'main'},DB.settings.main||{},patch);put('settings',m)}
 
 /* ================= helpers ================= */
@@ -338,7 +338,7 @@ function vNew(el){
     ${F.id?'<p class="muted">الدفعات بتتعدل من صفحة الفاتورة.</p>':`<div class="grid g2"><div><label class="f">المدفوع دلوقتي</label><input class="i num" type="number" id="payNow" oninput="F.payNow=this.value;F.payTouched=true"></div>
      <div><label class="f">طريقة الدفع</label><select class="i" onchange="F.payMethod=this.value">${METHODS.map(m=>`<option ${F.payMethod===m?'selected':''}>${m}</option>`).join('')}</select></div></div>`}
     <div style="margin-top:12px"><label class="f">العميل جه منين؟ <span style="color:var(--warn)">*</span></label><div class="seg" style="flex-wrap:wrap">${SOURCES.map(x=>`<button type="button" class="${F.src===x?'on':''}" onclick="F.src='${x}';vNew(view)">${x}</button>`).join('')}</div></div>
-    <div class="grid g2" style="margin-top:12px"><div><label class="f">السيلز المسئول (للكوميشن)</label><select class="i" onchange="F.rep=this.value"><option value="">—</option>${reps.map(r=>`<option ${F.rep===r?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
+    <div class="grid g2" style="margin-top:12px"><div><label class="f">السيلز المسئول (للكوميشن)</label><select class="i" onchange="F.rep=this.value"><option value="">—</option>${(F.rep&&reps.indexOf(F.rep)<0?reps.concat([F.rep]):reps).map(r=>`<option ${F.rep===r?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
      <div><label class="f">ملاحظات</label><input class="i" value="${esc(F.notes)}" oninput="F.notes=this.value"></div></div>
    </div>
    <div class="card"><div class="totals" id="totals"></div>
@@ -547,7 +547,7 @@ function vMore(el){const s=S(),cfg=lsGet(LS_SYNC)||{};
   </div></div>`}
 function parseTiers(t){return t.split('\n').map(l=>l.split(/[=:\s]+/).map(Number)).filter(a=>a.length>=2&&a[0]>0).map(([min,pct])=>({min,pct})).sort((a,b)=>a.min-b.min)}
 function saveSet(){saveSettings({price160:n(sP1.value),price3m:n(sP3.value),stretchPrice:n(sPs.value),tiers:parseTiers(sT.value),stretchTiers:parseTiers(sTs.value),
-  reps:sR.value.split('\n').map(x=>x.trim()).filter(Boolean),repsV2:1,repsV3:1,repsV4:1,colors:sC.value.trim()});toast('اتحفظت الإعدادات ✓')}
+  reps:sR.value.split('\n').map(x=>x.trim()).filter(Boolean),repsV2:1,repsV3:1,repsV4:1,repsV5:1,colors:sC.value.trim()});toast('اتحفظت الإعدادات ✓')}
 function vTrash(el){const t=Object.values(DB.invoices).filter(i=>i.deleted&&seen(i)).sort(byDate).reverse();
   el.innerHTML=`<div class="row"><h1>سلة المحذوفات</h1><button class="btn right" onclick="go('more')">رجوع</button></div><p class="sub">افتح أي فاتورة وتقدر ترجّعها</p><div class="card">${invTable(t)}</div>`}
 // the backup holds only what this laptop may see: customers marked "on my laptop only" stay out of other laptops' backups
