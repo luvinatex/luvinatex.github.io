@@ -415,7 +415,7 @@ function plain(t) {
   const s = String(t || "").trim(), m = s.match(/^\[([^\]]+)\]\s*([\s\S]*)$/);
   if (!m) return { kind: null, text: s };
   const k = m[1];
-  if (/^فويس/.test(k)) return { kind: "audio", text: m[2] || "رسالة صوتية" };
+  if (/^فويس/.test(k)) return { kind: "audio", said: k.split(":").slice(1).join(":").trim(), text: k.split(":").slice(1).join(":").trim() || m[2] || "رسالة صوتية" };
   if (/^صور/.test(k)) return { kind: "image", text: m[2] || "صورة" };
   if (/^فيديو/.test(k)) return { kind: "video", text: m[2] || "فيديو" };
   if (/^ملف/.test(k)) return { kind: "document", text: (k.split(":").slice(1).join(":") || "ملف").trim() };
@@ -678,7 +678,7 @@ function renderMsgs(first) {
     const capTxt = md?.caption || (p.kind === "image" && p.text !== "صورة" ? p.text : "");
     if (kind === "image") body += md ? `<img class="img" data-img="${m.id}" alt="">${capTxt ? `<div class="cap">${esc(capTxt)}</div>` : ""}` : `<div class="dl">${big(I.cam, 30)}<span>صورة</span></div>${capTxt ? `<div class="cap">${esc(capTxt)}</div>` : ""}`;
     else if (kind === "video") body += md ? `<button class="dl" data-vid="${m.id}">${big(I.vid, 30)}<span>فيديو، دوس عشان يشتغل</span></button>` : `<div class="dl">${big(I.vid, 30)}<span>فيديو</span></div>`;
-    else if (kind === "audio") body += voiceHtml(m, !!md);
+    else if (kind === "audio") body += voiceHtml(m, !!md) + (p.said ? `<div class="cap">${esc(p.said)}</div>` : "");
     else if (kind === "document") { const nm = md?.name || p.text || "ملف"; const ext = /\.[a-z0-9]{2,4}$/i.test(nm) ? nm.split(".").pop().toUpperCase() : "PDF"; body += `<button class="doc" ${md ? `data-doc="${m.id}" data-name="${esc(nm)}"` : ""}><span class="di">${esc(ext)}</span><span class="dn">${esc(nm)}<small>${md ? "دوس عشان تفتحه" : "ملف"}</small></span></button>${md?.caption ? `<div>${esc(md.caption)}</div>` : ""}` }
     else if (p.kind === "loc") body += `📍 ${esc(p.text)}`;
     else if (p.kind === "note") body += `<i style="color:var(--soft)">${esc(p.text)}</i>`;
