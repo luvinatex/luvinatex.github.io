@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تأكيد تحويل — LUVINA</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f5f5f5;color:#000;font:16px/1.65 'IBM Plex Sans Arabic',system-ui,sans-serif;padding-bottom:170px}
+header{background:#fff;border-bottom:1px solid #e5e5e5;padding:16px 20px}
+h1{font-size:19px;margin:0;font-weight:600}
+main{max-width:560px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:16px;margin-bottom:12px}
+.sum{display:flex;gap:12px}.sum>div{flex:1}
+.k{color:#666;font-size:14px}.big{font-size:25px;font-weight:700;line-height:1.35}
+.row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid #eee}.row:first-of-type{border-top:0}
+.row b{font-weight:500;text-align:left;overflow-wrap:anywhere}
+.warn{background:#fff4e5;border-color:#f0c98a}.warn p{margin:3px 0}.good{background:#eef6ee;border-color:#b9d8ba}
+img{width:100%;border-radius:10px;display:block;background:#eee;min-height:120px}
+.bar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid #e5e5e5;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar>div{max-width:528px;margin:0 auto}
+button{font:inherit;font-weight:600;width:100%;border-radius:12px;padding:13px;border:1px solid #000;background:#000;color:#fff;cursor:pointer}
+button.no{background:#fff;color:#000;border-color:#bbb;margin-top:8px}button:disabled{opacity:.5}
+.ltr{direction:ltr;unicode-bidi:isolate}a{color:#000}
+</style>
+</head>
+<body>
+<header><h1>تأكيد وصول تحويل</h1></header>
+<main id="m"><div class="card">بيحمّل…</div></main>
+<div class="bar" id="bar" hidden><div>
+  <button id="yes">الفلوس وصلت، ابعت الفاتورة</button>
+  <button id="no" class="no">ما وصلتش</button>
+</div></div>
+<script>
+const API='https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/bot-invoice',T=new URLSearchParams(location.search).get('t')||'';
+const $=id=>document.getElementById(id),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=n=>Math.round(Number(n)).toLocaleString('en-US')+' ج';
+const NEED={name:'اسم المستلم',phone:'رقم الموبايل',address:'العنوان',items:'الصنف واللون والكمية'},KIND={instapay:'إنستاباي',wallet:'محفظة إلكترونية',bank:'تحويل بنكي'};
+const msg=(t,c)=>{$('m').innerHTML=`<div class="card ${c||''}">${t}</div>`;$('bar').hidden=true;scrollTo(0,0)};
+const row=(k,v,l)=>v?`<div class="row"><span class="k">${k}</span><b class="${l?'ltr':''}">${esc(v)}</b></div>`:'';
+async function load(){
+  let d;try{const r=await fetch(API+'?card='+encodeURIComponent(T));d=await r.json()}catch(e){return msg('النت فصل. اقفل الصفحة وافتحها تاني.','warn')}
+  if(!d.ok)return msg('اللينك ده مش شغال أو عدّى عليه أكتر من أسبوعين.','warn');
+  if(d.status==='reading')return setTimeout(load,3000);
+  const o=d.order||{},r=d.read||{},need=(d.problems||[]).filter(x=>NEED[x]).map(x=>NEED[x]),other=(d.problems||[]).filter(x=>!NEED[x]);
+  const done={done:d.note?'اتأكد والفاتورة اتسجلت، بس ما اتبعتتش للعميل على الواتساب.':'اتأكد، والفاتورة اتبعتت للعميل.',confirmed:'اتأكد إن الفلوس وصلت، والفاتورة مستنية باقي بيانات الأوردر.',rejected:'اتسجل إن الفلوس ما وصلتش.'}[d.status];
+  $('m').innerHTML=(done?`<div class="card good">${done}</div>`:'')+
+  `<div class="card sum"><div><div class="k">المبلغ في الصورة</div><div class="big">${r.amount!=null?money(r.amount):'مش واضح'}</div></div><div><div class="k">إجمالي الأوردر</div><div class="big">${d.total!=null?money(d.total):'مش محدد'}</div></div></div>`+
+  ((d.flags||[]).length?`<div class="card warn">${d.flags.map(f=>`<p>${esc(f)}</p>`).join('')}</div>`:`<div class="card good">بيانات المستلم والمبلغ مطابقين. راجع حسابك إن الفلوس وصلت فعلًا.</div>`)+
+  (need.length&&!done?`<div class="card warn"><p>ناقص: ${need.join('، ')}. لو أكّدت، هنطلبهم من العميل والفاتورة تتبعت أول ما يرد.</p></div>`:'')+
+  (other.length&&!done?`<div class="card warn"><p>أسعار أو أصناف الأوردر محتاجة مراجعة، فالفاتورة مش هتتبعت لوحدها بعد التأكيد.</p></div>`:'')+
+  `<div class="card">${row('العميل',o.customer)}${row('الموبايل',o.phone,1)}${row('العنوان',[o.city,o.address].filter(Boolean).join(' - '))}${(o.items||[]).map(i=>row(esc(i.name),`${i.qty} ${i.unit||''}`)).join('')}</div>`+
+  `<div class="card">${row('الطريقة',KIND[r.kind])}${row('من',r.from,1)}${row('إلى',r.to,1)}${row('رقم العملية',r.ref,1)}${row('الوقت',r.date,1)}${d.has_photo?`<img alt="صورة التحويل" src="${API}?img=${encodeURIComponent(T)}" onerror="this.outerHTML='<p>الصورة مش بتفتح هنا، شوفها في شات العميل.</p>'">`:''}</div>`;
+  $('bar').hidden=d.status!=='waiting';
+}
+async function decide(ok){
+  $('yes').disabled=$('no').disabled=true;(ok?$('yes'):$('no')).textContent='لحظة…';
+  try{const r=await fetch(API+'?decide=1',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:T,ok})}),d=await r.json();
+    if(d.error==='already_decided')return location.reload();
+    if(d.rejected)return msg(d.told?'تمام. بعتنا للعميل يراجع التحويل ويبعت رقم العملية.':'تمام، اتسجل إن الفلوس ما وصلتش. العميل ما اتبعتلوش رسالة لأن عدّى يوم على آخر كلام منه.');
+    if(d.ok&&d.invoice_url)return msg(d.sent?'تم. الفاتورة اتبعتت للعميل، وبتنزل في برنامج الفواتير مدفوعة.':`الفاتورة اتعملت وبتنزل في البرنامج، بس الواتساب مانع نبعتها لأن عدّى يوم على آخر رسالة من العميل. <a href="${esc(d.invoice_url)}">افتح الفاتورة وابعتها له</a>`,d.sent?'good':'warn');
+    if(d.ok&&d.review)return msg('اتسجل إن الفلوس وصلت، بس أسعار أو أصناف الأوردر محتاجة مراجعة قبل الفاتورة.','warn');
+    if(d.ok)return msg('تمام. طلبنا من العميل: '+esc((d.waiting_for||[]).join('، '))+'، والفاتورة هتتبعت أول ما يرد.','good');
+    msg('التأكيد اتسجل، بس الفاتورة ما طلعتش. ابعت لي «الفاتورة ما طلعتش» في كلود وأنا أكملها.','warn');
+  }catch(e){msg('النت فصل قبل ما نعرف النتيجة. افتح اللينك تاني عشان تشوف الحالة.','warn')}
+}
+$('yes').onclick=()=>decide(true);$('no').onclick=()=>decide(false);load();
+</script>
+</body>
+</html>

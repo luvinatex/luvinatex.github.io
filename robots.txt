@@ -6,6 +6,7 @@ Allow: /
 Disallow: /ig/
 Disallow: /team/
 Disallow: /invoices/
+Disallow: /pay/
 Disallow: /erp/
 Disallow: /order.html
 Disallow: /start/
@@ -32,6 +33,7 @@ Allow: /
 Disallow: /ig/
 Disallow: /team/
 Disallow: /invoices/
+Disallow: /pay/
 Disallow: /erp/
 Disallow: /order.html
 Disallow: /start/

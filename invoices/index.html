@@ -728,6 +728,9 @@ function mergePays(a,b,win){const m={},order=[];[a||[],b||[]].forEach(L=>L.forEa
   // a payment without a timestamp that only the older copy has was deleted by the old program: follow the newer copy
   const keep=new Set((win.payments||[]).map(p=>p.id));
   return order.map(id=>m[id]).filter(p=>keep.has(p.id)||n(p.u)>0)}
+// Same data = same text, whatever order the fields were written in. Two laptops holding the same data in a different
+// order used to save over each other every half minute (fixed 24 Dec 2026).
+function canon(o){return JSON.stringify(o,(k,v)=>k==='payments'&&Array.isArray(v)?[...v].sort((a,b)=>String(a&&a.id).localeCompare(String(b&&b.id))):v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>{a[x]=v[x];return a},{}):v)}
 function b64e(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
 function b64d(s){const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
 async function gh(cfg,path,opt){const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'},(opt||{}).headers||{})}));return r}
@@ -745,8 +748,8 @@ async function syncNow(){const cfg=Object.assign({},lsGet(LS_SYNC)||{},{token:LV
         if(j.content&&j.encoding==='base64')txt=b64d(j.content);else{const bl=await gh(cfg,'/git/blobs/'+j.sha);txt=b64d((await bl.json()).content)}
         remote=JSON.parse(txt)}
       else if(g.status!==404)throw syncWhy(g.status);
-      const merged=merge(DB,remote);const before=JSON.stringify(DB);DB=merged;if(JSON.stringify(DB)!==before){lsSet(LS_DATA,DB);if(!document.getElementById('mbg'))render()}
-      if(remote&&JSON.stringify(merge(remote,{}))===JSON.stringify(merge(DB,{}))){break}
+      const merged=merge(DB,remote);const before=canon(DB);DB=merged;if(canon(DB)!==before){lsSet(LS_DATA,DB);if(!document.getElementById('mbg'))render()}
+      if(remote&&canon(merge(remote,{}))===canon(merge(DB,{}))){break}
       const p=await gh(cfg,'/contents/data.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'sync '+(DEV?DEV.name:''),content:b64e(JSON.stringify(DB)),sha:sha||undefined})});
       if(p.ok)break;if(p.status===409||p.status===422)continue;throw syncWhy(p.status)}
     lsSet(LS_SYNC,Object.assign(lsGet(LS_SYNC)||{},{last:Date.now()}));syncState={s:'ok',msg:'متزامن ✓'}}
@@ -759,6 +762,13 @@ async function saveSync(){const repo=yR.value.trim().replace(/^https?:\/\/github
   if(token){try{cfg.enc=await lvSeal(token)}catch(e){return toast('المتصفح ده مش قادر يحفظ الكود')}LV_TOKEN=token}
   lsSet(LS_SYNC,cfg);await syncNow();toast(syncState.msg);vMore(view)}
 window.addEventListener('online',syncNow);setInterval(syncNow,60000);
+// WhatsApp orders: if one is waiting, ask the data store to record it now (it shows here in the next sync). At most once every 5 minutes.
+const BOT_INV='https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/bot-invoice?n=1';
+async function askBotInvoices(){try{if(!navigator.onLine||!LV_TOKEN)return;const cfg=lsGet(LS_SYNC)||{};if(!cfg.repo||Date.now()-n(cfg.bot)<300000)return;
+  const r=await fetch(BOT_INV,{cache:'no-store'});if(!r.ok||!(n((await r.json()).n)>0))return;
+  lsSet(LS_SYNC,Object.assign(lsGet(LS_SYNC)||{},{bot:Date.now()}));
+  await gh({repo:cfg.repo,token:LV_TOKEN},'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_type:'bot-invoice'})})}catch(e){}}
+setInterval(askBotInvoices,60000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 const view=document.getElementById('view');
