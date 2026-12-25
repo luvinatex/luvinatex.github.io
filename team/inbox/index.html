@@ -726,7 +726,7 @@ function renderMsgs(first) {
     const d = dayLabel(m.at); if (d !== lastDay) { h += `<div class="day">${d}</div>`; lastDay = d; prev = null }
     const out = m.s !== "customer", side = out ? "o" : "c";
     const first = !prev || (prev.s === "customer") !== (m.s === "customer") || (out && (prev.s !== m.s || prev.who !== m.who));
-    const w = !first ? "" : m.s === "bot" ? "Bot" : (m.s === "team" && m.who && m.who !== INFO.me.name) ? m.who : "";
+    const w = !first ? "" : (m.s === "bot" || m.who === "لوفينا") ? "مرزوق 🤖" : m.who === "موبايل الشركة" ? "Company phone" : (m.s === "team" && m.who && m.who !== INFO.me.name) ? m.who : "";
     let body = "";
     if (m.re && byId.get(m.re)) { const q = byId.get(m.re); body += `<span class="q ${q.s === "customer" ? "c" : ""}" data-go="${q.id}"><b>${q.s === "customer" ? esc(TH.name) : "You"}</b>${esc(plain(q.t).text.slice(0, 120))}</span>` }
     const md = m.media, p = plain(m.t);
@@ -1061,7 +1061,9 @@ async function loadBoard() {
   const reps = j.reps || [];
   const inv = (n) => n === 0 ? "No invoices" : n === 1 ? "1 invoice" : `${n ?? 0} invoices`;
   let h = `<div class="sec">Leads and sales (last 30 days)</div><div class="cards">`;
-  h += reps.map((r) => `<div class="card"><h4><span class="st ${r.available && r.in_rotation ? "on" : ""}"></span>${esc(r.name)}${r.manager ? ` <span class="tagd ok">Manager</span>` : ""}</h4>
+  // مرزوق is the AI salesperson: he has sales only, no customers of his own and no switches
+  h += reps.map((r) => r.u === "marzouk" ? `<div class="card"><h4><span class="st on"></span>${esc(r.name)} <span class="tagd ok">AI sales</span></h4>
+    <div class="stats"><div class="stt" style="grid-column:1/-1"><b class="num">${Number(r.sales_30d || 0).toLocaleString("en-US")}</b><span>${inv(r.invoices_30d)}</span></div></div></div>` : `<div class="card"><h4><span class="st ${r.available && r.in_rotation ? "on" : ""}"></span>${esc(r.name)}${r.manager ? ` <span class="tagd ok">Manager</span>` : ""}</h4>
     <div class="stats">
       <div class="stt"><b>${r.new_today}</b><span>New today</span></div>
       <div class="stt"><b>${r.new_7d}</b><span>New this week</span></div>
