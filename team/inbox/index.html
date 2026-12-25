@@ -189,6 +189,24 @@ svg{display:block}
 .sheet .row2{display:flex;gap:10px;padding:0 20px}
 .sheet .row2 button{flex:1}
 .ghost{width:100%;padding:13px;border-radius:24px;background:#f0f2f5;font-weight:600;color:var(--green-d)}
+.qbar{display:flex;gap:8px;overflow-x:auto;padding:6px 8px 0;scrollbar-width:none}
+.qbar::-webkit-scrollbar{display:none}
+.qbar button{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:18px;background:#fff;color:#3b4a54;font-size:13.5px;font-weight:500;white-space:nowrap;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.qbar button svg{width:16px;height:16px}
+.qbar button:active{background:#e7f8f1}
+.qbar .loc svg{color:#ea4335}.qbar .fl svg{color:#7f66ff}
+.desk{margin:4px 12px 10px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.desk .dh{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;font-weight:600;font-size:15px;background:#f0faf6;color:var(--green-d);text-align:start}
+.desk .dh .n{margin-inline-start:auto;font-size:13px;font-weight:500}
+.desk .op{display:block;width:100%;text-align:start;padding:11px 14px;border-top:1px solid var(--line)}
+.desk .op:active{background:#f5f6f6}
+.desk .op b{font-weight:600;font-size:15px}
+.desk .op small{display:block;color:var(--soft);font-size:13px;margin-top:2px;line-height:1.55}
+.desk .op.buy small{color:var(--green-d);font-weight:600}
+.desk .tip{padding:12px 14px;border-top:1px solid var(--line);background:#fffbf0;font-size:14px;line-height:1.65}
+.desk .tip b{display:block;font-weight:600}
+.desk .tip div{display:flex;gap:18px;margin-top:6px}
+.desk .tip div button{color:var(--green-d);font-weight:600;font-size:13.5px;padding:4px 0}
 .attg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;padding:6px 14px 10px}
 .attg button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;color:#3b4a54}
 .attg .ci{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff}
@@ -279,6 +297,7 @@ svg{display:block}
   <div id="wall"></div>
   <div id="closed" class="closed hide"></div>
   <div class="reply hide" id="replyBar"><div class="q" id="replyQ"></div><button class="ib" id="replyX" aria-label="إلغاء الرد"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="qbar hide" id="qbar" aria-label="إرسال سريع"></div>
   <div class="comp" id="comp">
     <div class="pillc" id="pillc">
       <button class="ib" id="emoBtn" aria-label="إيموجي"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/></svg></button>
@@ -301,6 +320,7 @@ svg{display:block}
 <script src="vendor/recorder.min.js"></script>
 <script>
 const API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/inbox";
+const DESK_API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/sales-desk";
 const TEAM_API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/team";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -342,7 +362,7 @@ const big = (svg, n) => svg.replace(/width="\d+" height="\d+"/, `width="${n}" he
 function toast(t, ms = 2800) { const el = $("#toast"); el.textContent = t; el.classList.remove("hide"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add("hide"), ms) }
 let BUSY = 0;
 async function api(b) {
-  const w = ["send", "upload", "file", "template", "transfer", "start"].includes(b.a);
+  const w = ["send", "upload", "file", "pin", "doc", "template", "transfer", "start"].includes(b.a);
   if (w) BUSY++;
   try { return await api0(b) } finally { if (w) BUSY-- }
 }
@@ -350,7 +370,7 @@ async function api0(b) {
   const ac = new AbortController(), tm = setTimeout(() => ac.abort(), b.a === "upload" ? 150000 : 30000);
   let j;
   try {
-    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store", signal: ac.signal });
+    const r = await fetch(["pin", "doc", "desk", "tip_done"].includes(b.a) ? DESK_API : API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store", signal: ac.signal });
     j = await r.json().catch(() => ({ error: "net" }));
   } finally { clearTimeout(tm) }
   if (j.error === "revoked") { logout(); throw new Error("revoked") }
@@ -490,7 +510,8 @@ async function start() {
   try { INFO = await api({ a: "me" }) } catch (e) { return }
   if (INFO.token && ME) { ME.token = INFO.token; LS.set("lv_me", ME) }
   if (INFO.error) { toast("حصلت مشكلة، جرّب تاني"); return }
-  renderNav(); syncPush(); await loadList();
+  renderNav(); syncPush(); loadDesk(); await loadList();
+  clearInterval(deskTimer); deskTimer = setInterval(() => { if (!document.hidden) loadDesk() }, 180000);
   if (TAB === "board" || TAB === "settings") renderTab();
   clearInterval(listTimer); listTimer = setInterval(() => { if (!document.hidden && ($("#chat").classList.contains("hide") || innerWidth >= 900) && (TAB === "chats" || TAB === "customers")) loadList(true) }, 10000);
   const k = new URLSearchParams(location.hash.slice(1)).get("k"); if (k) openChat(k);
@@ -542,14 +563,40 @@ function renderTab() {
   if (innerWidth >= 900 && !window.opener && !STANDALONE && !SHOW_ARCH) h += `<div class="banner" id="sidePrompt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>نزّل لوفينا على الكمبيوتر، يفتح في شباك بشكل الموبايل جنب الشاشة زي الحاسبة</span><button id="sideGo">نزّل</button></div>`;
   if (SHOW_ARCH) h += `<button class="arch" id="archBack">${I.arch}<span>مؤرشفة</span><span class="c">رجوع</span></button>`;
   else if (archived.length && FILTER === "all") h += `<button class="arch" id="archOpen">${I.arch}<span>مؤرشفة</span><span class="c">${archived.length}</span></button>`;
+  if (!SHOW_ARCH && !q && FILTER === "all") h += deskHtml();
   h += list.map(rowHtml).join("");
   if (!list.length) h += `<div class="empty">${q ? "مفيش نتايج" : FILTER === "unread" ? "مفيش رسايل مش مقروءة" : FILTER === "waiting" ? "مفيش حد مستني رد" : SHOW_ARCH ? "مفيش محادثات مؤرشفة" : "لسه مفيش محادثات.<br>أول ما عميل يتسلّم لك هيظهر هنا."}</div>`;
   $("#pane").innerHTML = h;
-  bindRows();
+  bindRows(); bindDesk();
   $("#pushOn") && ($("#pushOn").onclick = enablePush);
   $("#sideGo") && ($("#sideGo").onclick = pcInstall);
   $("#archOpen") && ($("#archOpen").onclick = () => { SHOW_ARCH = true; renderTab() });
   $("#archBack") && ($("#archBack").onclick = () => { SHOW_ARCH = false; renderTab() });
+}
+/* ---------- sales desk: who can be sold to right now, with a reply to start from ---------- */
+let DESK = null, DESK_OPEN = LS.get("lv_desk", true), deskTimer = null;
+async function loadDesk() {
+  try { const j = await api({ a: "desk" }); if (j.error) return; DESK = j } catch (e) { return }
+  if (TAB === "chats" && !$("#layer").innerHTML && !$("#pane .spin")) renderTab();
+}
+function deskHtml() {
+  const ops = DESK?.ops || [], tips = DESK?.tips || [];
+  if (!ops.length && !tips.length) return "";
+  return `<div class="desk"><button class="dh" id="dkT">فرصك دلوقتي<span class="n">${ops.length || ""} ${DESK_OPEN ? "▴" : "▾"}</span></button>` + (DESK_OPEN
+    ? tips.map((t, i) => `<div class="tip"><b>${esc(t.title)}</b>${esc(t.body)}<div>${t.k ? `<button data-tk="${i}">افتح المحادثة</button>` : ""}<button data-td="${i}">تمام</button></div></div>`).join("") +
+      ops.map((o, i) => `<button class="op ${o.kind}" data-op="${i}"><b>${esc(o.name)}</b><small>${esc(o.why)}</small></button>`).join("") : "") + `</div>`;
+}
+function bindDesk() {
+  if (!$("#dkT")) return;
+  $("#dkT").onclick = () => { DESK_OPEN = !DESK_OPEN; LS.set("lv_desk", DESK_OPEN); renderTab() };
+  $("#pane").querySelectorAll("[data-op]").forEach((b) => b.onclick = () => { const o = DESK.ops[+b.dataset.op]; openWith(o.k, o.suggest) });
+  $("#pane").querySelectorAll("[data-tk]").forEach((b) => b.onclick = () => { const t = DESK.tips[+b.dataset.tk]; openWith(t.k, t.suggest) });
+  $("#pane").querySelectorAll("[data-td]").forEach((b) => b.onclick = async () => { const t = DESK.tips[+b.dataset.td]; DESK.tips = DESK.tips.filter((x) => x !== t); renderTab(); try { await api({ a: "tip_done", id: t.id }) } catch (e) {} });
+}
+// the suggested reply only lands in the writing box; nothing goes out until the rep presses send
+async function openWith(k, s) {
+  await openChat(k);
+  if (s && OPEN === k && TH && TH.window_min > 0 && !txt.value) { txt.value = s; txt.dispatchEvent(new Event("input")); toast("ده رد مقترح، عدّله براحتك وابعته") }
 }
 function rowHtml(c) {
   const un = c.unread || c.marked;
@@ -621,6 +668,7 @@ async function openChat(k) {
   history.replaceState(null, "", "#k=" + k);
   const c = CHATS.find((x) => x.k === k);
   $("#cName").textContent = c?.name || ""; $("#cSub").textContent = ""; $("#cAv").innerHTML = I.person;
+  $("#qbar").classList.add("hide");
   $("#wall").innerHTML = `<div class="empty" style="margin:auto"><div class="spin" style="margin:0 auto"></div></div>`;
   $("#chat").classList.remove("hide"); $("#emo").classList.add("hide");
   txt.value = ""; setSendIcon();
@@ -772,7 +820,7 @@ function viewer(src) {
 const txt = $("#txt");
 function renderComposer() {
   const closed = TH.window_min <= 0;
-  $("#comp").classList.toggle("hide", closed); $("#closed").classList.toggle("hide", !closed);
+  $("#comp").classList.toggle("hide", closed); $("#closed").classList.toggle("hide", !closed); renderQuick(closed);
   if (closed) {
     $("#replyBar").classList.add("hide"); $("#emo").classList.add("hide");
     const tps = INFO.templates || [];
@@ -784,6 +832,32 @@ function renderComposer() {
     $("#closed").querySelectorAll("[data-t]").forEach((b) => b.onclick = () => sendTemplate(b.dataset.t));
   }
   setSendIcon();
+}
+/* quick send: HQ location and the catalogues, always above the writing box */
+const PIN_IC = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>`;
+const QORD = ["corsage", "lace", "ombre", "stretch", "ombre_dress"], QLAB = { corsage: "الكورساجات بالأسعار", lace: "الفرنش ليس بالأسعار", ombre: "الديجرادية بالأسعار", stretch: "الستريتش بالأسعار", ombre_dress: "الديجرادية على المانيكان" };
+function quickItems() {
+  const f = (INFO.files || []).slice().sort((a, b) => (QORD.indexOf(a.key) + 99) % 99 - (QORD.indexOf(b.key) + 99) % 99);
+  return [{ a: "pin", l: "لوكيشن المقر", t: "[لوكيشن مبعوت: دبوس المقر على الخريطة]" },
+    ...f.map((x) => ({ a: "file", key: x.key, l: QLAB[x.key] || x.label, t: `[ملف مبعوت: ${x.label}]` })),
+    ...(DESK?.docs || []).map((x) => ({ a: "doc", key: x.key, l: x.label, t: `[ملف مبعوت: ${x.label}]` }))];
+}
+function renderQuick(closed) {
+  const el = $("#qbar"), items = quickItems(); el.classList.toggle("hide", closed);
+  const sig = items.map((x) => x.a + x.key).join(); if (el.dataset.sig === sig) return;
+  el.dataset.sig = sig;
+  el.innerHTML = items.map((x, i) => `<button class="${x.a === "pin" ? "loc" : "fl"}" data-q="${i}">${x.a === "pin" ? PIN_IC : I.doc}${esc(x.l)}</button>`).join("");
+  el.querySelectorAll("[data-q]").forEach((b) => b.onclick = () => quickSend(items[+b.dataset.q]));
+}
+function quickSend(x) {
+  const k = OPEN; if (!k || !TH) return;
+  const go = () => queue(k, x.t, x.key ? { a: x.a, key: x.key } : { a: x.a });
+  const busy = OUT.some((o) => o.k === k && o.t === x.t && o.state !== "failed");
+  if (busy) return;
+  const was = TH.msgs.some((m) => m.s !== "customer" && String(m.t).trim() === x.t && Date.now() - new Date(m.at) < 864e5);
+  if (!was) return go();
+  sheet(`<h3>${esc(x.l)}</h3><div class="txt">اتبعت للعميل ده قبل كده النهارده. تبعته تاني؟</div><div class="row2"><button class="cta" id="qGo">ابعت تاني</button><button class="ghost" id="qNo">رجوع</button></div>`);
+  $("#qNo").onclick = closeLayer; $("#qGo").onclick = () => { closeLayer(); go() };
 }
 function setSendIcon() { const has = txt.value.trim().length > 0; $("#sendBtn").innerHTML = has ? I.sendBig : I.micBig; $("#sendBtn").dataset.mode = has ? "send" : "mic"; $("#camBtn").classList.toggle("hide", has) }
 txt.addEventListener("input", () => { txt.style.height = "auto"; txt.style.height = Math.min(txt.scrollHeight, 132) + "px"; setSendIcon() });
