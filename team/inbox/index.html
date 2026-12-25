@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -7,14 +7,14 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="لوفينا">
-<title>لوفينا · المحادثات</title>
+<meta name="apple-mobile-web-app-title" content="Luvina">
+<title>Luvina Chats</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --green:#1daa61;--green-d:#008069;--out:#d9fdd3;--in:#ffffff;--bg:#ffffff;--wall:#efeae2;
@@ -22,7 +22,7 @@
   --red:#ea0038;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Inter","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;overscroll-behavior:none}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 .hide{display:none!important}
@@ -77,13 +77,13 @@ svg{display:block}
 .tagd.bad{color:#b0003a;background:#ffe5ea}
 .ico-soft{color:#8696a0;flex:0 0 auto}
 .empty{padding:60px 30px;text-align:center;color:var(--soft);font-size:14.5px;line-height:1.7}
-.fab{position:fixed;left:16px;bottom:calc(84px + var(--safe-b));width:56px;height:56px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.18);z-index:5}
+.fab{position:fixed;right:16px;bottom:calc(84px + var(--safe-b));width:56px;height:56px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.18);z-index:5}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 0 calc(8px + var(--safe-b));z-index:6}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;font-weight:500;color:#54656f}
 .nav .pill{width:56px;height:30px;border-radius:15px;display:grid;place-items:center;position:relative}
 .nav button.on .pill{background:var(--chip-on)}
 .nav button.on{color:var(--ink);font-weight:600}
-.nav .pill .badge{position:absolute;top:-4px;left:4px;height:18px;min-width:18px;font-size:11px}
+.nav .pill .badge{position:absolute;top:-4px;right:4px;height:18px;min-width:18px;font-size:11px}
 .sec{padding:14px 16px 6px;font-size:14px;color:var(--soft);font-weight:500}
 .banner{margin:4px 16px 8px;padding:12px 14px;border-radius:12px;background:#f0f2f5;display:flex;align-items:center;gap:12px;font-size:14px}
 .banner svg{color:#54656f;flex:0 0 auto}
@@ -100,9 +100,9 @@ svg{display:block}
 .stt.warn b{color:var(--red)}
 .tg{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px;justify-content:space-between}
 .sw{width:40px;height:24px;border-radius:12px;background:#c4c9cc;position:relative;flex:0 0 40px;transition:.2s;cursor:pointer}
-.sw:after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .sw.on{background:var(--green-d)}
-.sw.on:after{right:19px}
+.sw.on:after{left:19px}
 .lst{background:#fff}
 .lst .it{display:flex;align-items:center;gap:20px;padding:14px 22px;width:100%;text-align:start;font-size:16px}
 .lst .it small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
@@ -125,11 +125,11 @@ svg{display:block}
 .m.c.first{border-start-start-radius:0}
 .m.o.first{border-start-end-radius:0}
 .m.c.first:before,.m.o.first:before{content:"";position:absolute;top:0;width:8px;height:13px}
-.m.c.first:before{right:-8px;background:var(--in);clip-path:polygon(0 0,100% 0,0 100%)}
-.m.o.first:before{left:-8px;background:var(--out);clip-path:polygon(100% 0,0 0,100% 100%)}
+.m.c.first:before{left:-8px;background:var(--in);clip-path:polygon(100% 0,0 0,100% 100%)}
+.m.o.first:before{right:-8px;background:var(--out);clip-path:polygon(0 0,100% 0,0 100%)}
 .m .w{display:block;font-size:12.5px;font-weight:600;margin-bottom:1px;color:#1f7a5a}
 .m.bot .w{color:#a0652b}
-.m .tm{float:left;margin:8px 10px -4px 0;font-size:11px;color:var(--soft);display:inline-flex;align-items:center;gap:3px;direction:ltr;white-space:nowrap}
+.m .tm{float:right;margin:8px 0 -4px 10px;font-size:11px;color:var(--soft);display:inline-flex;align-items:center;gap:3px;direction:ltr;white-space:nowrap}
 .m .tm svg{color:#8696a0}
 .m.hl{background:#fff7c2!important}
 .m.fail{background:#ffe5ea}
@@ -144,7 +144,7 @@ svg{display:block}
 .img{display:block;width:260px;max-width:100%;border-radius:6px;background:#e9edef;height:300px;object-fit:cover}
 .m.media{padding:3px 3px 6px}
 .m.media .cap{padding:4px 6px 0}
-.m.media .tm{margin-left:6px}
+.m.media .tm{margin-right:6px}
 .doc{display:flex;align-items:center;gap:10px;background:rgba(11,20,26,.05);border-radius:8px;padding:10px;min-width:220px;text-align:start;width:100%}
 .doc .di{width:34px;height:40px;border-radius:4px;background:#e74c3c;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
 .doc .dn{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -158,7 +158,7 @@ svg{display:block}
 .vn .dur{font-size:11px;color:var(--soft);position:absolute;bottom:-14px;left:0}
 .vn .vav{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#dfe5e7;display:grid;place-items:center;color:#fff;position:relative}
 .vn .vav svg{width:62%;height:62%}
-.vn .vav .mic{position:absolute;bottom:-3px;left:-5px;color:#06cf9c}
+.vn .vav .mic{position:absolute;bottom:-3px;right:-5px;color:#06cf9c}
 .vn .vav .mic svg{width:18px;height:18px}
 .m.o .vn .vav .mic{color:#3b9ad6}
 .dl{display:grid;place-items:center;min-height:120px;width:240px;color:var(--soft);font-size:13px;gap:6px}
@@ -174,7 +174,7 @@ svg{display:block}
 .recbar .rd{width:10px;height:10px;border-radius:50%;background:var(--red);animation:bl 1s infinite}
 .recbar .ct{margin-inline-start:auto;color:var(--soft);font-size:14px}
 @keyframes bl{50%{opacity:.2}}
-.lockh{position:fixed;left:10px;bottom:calc(70px + var(--safe-b));width:44px;height:86px;border-radius:22px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);display:grid;place-items:center;color:#8696a0;z-index:20}
+.lockh{position:fixed;right:10px;bottom:calc(70px + var(--safe-b));width:44px;height:86px;border-radius:22px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);display:grid;place-items:center;color:#8696a0;z-index:20}
 .closed{background:#fff;margin:6px;border-radius:12px;padding:12px 14px calc(12px + var(--safe-b));font-size:14px;color:#54656f;line-height:1.6;text-align:center}
 .closed .tp{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .closed .tp button{background:#f0f2f5;border-radius:18px;padding:9px 14px;color:var(--green-d);font-weight:600}
@@ -210,7 +210,7 @@ svg{display:block}
 .attg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;padding:6px 14px 10px}
 .attg button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;color:#3b4a54}
 .attg .ci{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff}
-.menu{position:fixed;top:calc(52px + var(--safe-t));left:8px;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.22);z-index:40;min-width:210px;padding:6px 0}
+.menu{position:fixed;top:calc(52px + var(--safe-t));right:8px;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.22);z-index:40;min-width:210px;padding:6px 0}
 .menu button{display:block;width:100%;text-align:start;padding:12px 20px;font-size:15.5px}
 .menu button:active{background:#f0f2f5}
 .ctx{position:fixed;z-index:40;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.22);padding:6px 0;min-width:170px}
@@ -225,23 +225,30 @@ svg{display:block}
 .spin{width:22px;height:22px;border:2.5px solid #d1d7db;border-top-color:var(--green-d);border-radius:50%;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-/* computer: two panes like the desktop chat apps (list on the right, chat on the left) */
+/* computer: two panes like the desktop chat apps (list on the left, chat on the right) */
 #deskEmpty{display:none}
 @media (min-width:900px){
   body{background:#efeae2}
-  #home{left:auto;right:0;width:420px;border-left:1px solid #d1d7db}
-  .nav{left:auto;right:0;width:420px}
-  .fab{left:auto;right:348px}
-  #chat{right:420px;z-index:2}
-  #deskEmpty{display:grid;position:fixed;top:0;bottom:0;left:0;right:420px;place-items:center;background:#f7f5f3;z-index:1;text-align:center;color:var(--soft);border-bottom:6px solid var(--green)}
+  #home{right:auto;left:0;width:420px;border-right:1px solid #d1d7db}
+  .nav{right:auto;left:0;width:420px}
+  .fab{right:auto;left:348px}
+  #chat{left:420px;z-index:2}
+  #deskEmpty{display:grid;position:fixed;top:0;bottom:0;right:0;left:420px;place-items:center;background:#f7f5f3;z-index:1;text-align:center;color:var(--soft);border-bottom:6px solid var(--green)}
   #deskEmpty img{width:96px;height:96px;border-radius:24px;margin:0 auto 18px;display:block}
   #deskEmpty h2{font-weight:500;color:var(--ink);font-size:26px;margin:0 0 8px}
-  .menu{left:auto;right:60px}
+  .menu{right:auto;left:200px}
+  .menu.inchat{left:auto;right:12px}
   .sheet{max-width:560px;margin:0 auto;border-radius:20px}
   .shade{align-items:center}
   .m{max-width:65%}
 }
 #sidePrompt{display:none}
+/* Arabic customer text inside the English layout keeps its own reading direction */
+.m{unicode-bidi:plaintext;text-align:start}
+.q,.m .cap,.desk .op b,.desk .op small,.desk .tip,.note{unicode-bidi:plaintext}
+.desk .op small{text-align:left}
+.r1 b,.r2 .p span{line-height:1.6}
+.r1 b,.r2 .p span,#chat .hd .who b,.doc .dn,.lst .it span{unicode-bidi:plaintext;text-align:left}
 @media (min-width:900px){#sidePrompt{display:flex}}
 </style>
 </head>
@@ -250,11 +257,11 @@ svg{display:block}
 <section id="reset" class="gate hide">
   <div class="box">
     <img class="logo" src="icon-192.png" alt="">
-    <h1>اختار باسورد جديد</h1>
-    <div class="sub">الباسورد ده هتدخل بيه هنا وفي برنامج الفريق</div>
-    <input class="in" id="rp1" type="password" placeholder="الباسورد الجديد (8 حروف على الأقل)" autocomplete="new-password">
-    <input class="in" id="rp2" type="password" placeholder="اكتبه تاني" autocomplete="new-password">
-    <button class="cta" id="rbtn">حفظ ودخول</button>
+    <h1>Choose a new password</h1>
+    <div class="sub">You will use this password here and in the team app</div>
+    <input class="in" id="rp1" type="password" placeholder="New password (at least 8 characters)" autocomplete="new-password">
+    <input class="in" id="rp2" type="password" placeholder="Repeat password" autocomplete="new-password">
+    <button class="cta" id="rbtn">Save and log in</button>
     <div class="err" id="rerr"></div>
   </div>
 </section>
@@ -262,51 +269,51 @@ svg{display:block}
 <section id="login" class="gate hide">
   <div class="box">
     <img class="logo" src="icon-192.png" alt="">
-    <h1>لوفينا</h1>
-    <div class="sub">محادثات العملاء على رقم الشركة</div>
-    <input class="in" id="lu" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="off" dir="ltr">
-    <input class="in" id="lp" type="password" placeholder="الباسورد" autocomplete="current-password">
-    <button class="cta" id="lbtn">دخول</button>
+    <h1>Luvina</h1>
+    <div class="sub">Customer chats on the company number</div>
+    <input class="in" id="lu" placeholder="Username" autocomplete="username" autocapitalize="off" dir="ltr">
+    <input class="in" id="lp" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="cta" id="lbtn">Log in</button>
     <div class="err" id="lerr"></div>
-    <button class="pcInst" id="pcInst"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>نزّل لوفينا على الكمبيوتر</span></button>
+    <button class="pcInst" id="pcInst"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Install Luvina on this computer</span></button>
   </div>
 </section>
 
 <section id="home" class="hide">
   <div class="top">
-    <h1 id="title">لوفينا</h1>
-    <button class="ib hide" id="sideBtn" aria-label="افتحه جنب الشاشة" title="افتحه في شباك صغير جنب الشاشة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
-    <button class="ib" id="newBtnTop" aria-label="محادثة جديدة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H9l-5 3z"/><path d="M12 8v6M9 11h6"/></svg></button>
-    <button class="ib" id="menuBtn" aria-label="القايمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+    <h1 id="title">Luvina</h1>
+    <button class="ib hide" id="sideBtn" aria-label="Open on the side" title="Open in a small side window"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+    <button class="ib" id="newBtnTop" aria-label="New chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H9l-5 3z"/><path d="M12 8v6M9 11h6"/></svg></button>
+    <button class="ib" id="menuBtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
   </div>
-  <div id="srchWrap"><div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="دوّر" autocomplete="off"></div>
+  <div id="srchWrap"><div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" dir="auto" placeholder="Search" autocomplete="off"></div>
   <div class="chips" id="chips"></div></div>
   <div id="pane"></div>
-  <button class="fab" id="fab" aria-label="محادثة جديدة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H9l-5 3z"/><path d="M12 8v6M9 11h6"/></svg></button>
+  <button class="fab" id="fab" aria-label="New chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H9l-5 3z"/><path d="M12 8v6M9 11h6"/></svg></button>
   <nav class="nav" id="nav"></nav>
 </section>
 
-<section id="deskEmpty" class="hide"><div><img src="icon-192.png" alt=""><h2>محادثات لوفينا</h2><div>اختار محادثة من اللستة عشان تفتحها هنا.<br>كل الرسايل بتطلع من رقم لوفينا.</div></div></section>
+<section id="deskEmpty" class="hide"><div><img src="icon-192.png" alt=""><h2>Luvina Chats</h2><div>Choose a chat from the list to open it here.<br>All messages go out from the Luvina number.</div></div></section>
 
 <section id="chat" class="hide">
   <div class="hd">
-    <button class="ib" id="back" aria-label="رجوع"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="ib" id="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <button class="who" id="who"><span class="av sm" id="cAv"></span><span style="min-width:0"><b id="cName"></b><small id="cSub"></small></span></button>
-    <button class="ib" id="cMenu" aria-label="المزيد"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+    <button class="ib" id="cMenu" aria-label="More"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
   </div>
   <div id="wall"></div>
   <div id="closed" class="closed hide"></div>
-  <div class="reply hide" id="replyBar"><div class="q" id="replyQ"></div><button class="ib" id="replyX" aria-label="إلغاء الرد"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="qbar hide" id="qbar" aria-label="إرسال سريع"></div>
+  <div class="reply hide" id="replyBar"><div class="q" id="replyQ"></div><button class="ib" id="replyX" aria-label="Cancel reply"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="qbar hide" id="qbar" aria-label="Quick send"></div>
   <div class="comp" id="comp">
     <div class="pillc" id="pillc">
-      <button class="ib" id="emoBtn" aria-label="إيموجي"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/></svg></button>
-      <textarea id="txt" rows="1" placeholder="رسالة"></textarea>
-      <button class="ib" id="attBtn" aria-label="إرفاق"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5l-8.3 8.3a5.2 5.2 0 01-7.4-7.4l8.6-8.6a3.5 3.5 0 015 5l-8.6 8.6a1.7 1.7 0 01-2.5-2.5l7.9-7.9"/></svg></button>
-      <button class="ib" id="camBtn" aria-label="كاميرا"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
+      <button class="ib" id="emoBtn" aria-label="Emoji"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/></svg></button>
+      <textarea id="txt" rows="1" dir="auto" placeholder="Message"></textarea>
+      <button class="ib" id="attBtn" aria-label="Attach"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5l-8.3 8.3a5.2 5.2 0 01-7.4-7.4l8.6-8.6a3.5 3.5 0 015 5l-8.6 8.6a1.7 1.7 0 01-2.5-2.5l7.9-7.9"/></svg></button>
+      <button class="ib" id="camBtn" aria-label="Camera"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     </div>
-    <div class="recbar hide" id="recbar"><span class="rd"></span><span id="recT" class="num">0:00</span><span class="ct" id="recHint">‹ اسحب عشان تلغي</span></div>
-    <button class="send" id="sendBtn" aria-label="فويس"></button>
+    <div class="recbar hide" id="recbar"><span class="rd"></span><span id="recT" class="num">0:00</span><span class="ct" id="recHint">‹ Slide to cancel</span></div>
+    <button class="send" id="sendBtn" aria-label="Voice message"></button>
   </div>
   <div class="emo hide" id="emo"></div>
 </section>
@@ -325,6 +332,7 @@ const MOVES_API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/inbox-m
 const TEAM_API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/team";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const iso = (s) => "\u2068" + String(s ?? "") + "\u2069"; // an Arabic name inside an English line
 const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch (e) { return d } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
 let ME = LS.get("lv_me", null), INFO = null, TAB = "chats", FILTER = "all", SCOPE = "mine", CHATS = [], OPEN = null, TH = null, listTimer = null, thTimer = null, REPLY = null, SHOW_ARCH = false;
 
@@ -334,7 +342,7 @@ const I = {
   clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
   mic: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3.5 3.5 0 003.5-3.5v-6a3.5 3.5 0 00-7 0v6A3.5 3.5 0 0012 15zm6-3.5a.9.9 0 10-1.8 0 4.2 4.2 0 01-8.4 0 .9.9 0 10-1.8 0 6 6 0 005.1 5.9V20H9a.9.9 0 000 1.8h6A.9.9 0 0015 20h-2.1v-2.6a6 6 0 005.1-5.9z"/></svg>`,
   micBig: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3.5 3.5 0 003.5-3.5v-6a3.5 3.5 0 00-7 0v6A3.5 3.5 0 0012 15zm6-3.5a.9.9 0 10-1.8 0 4.2 4.2 0 01-8.4 0 .9.9 0 10-1.8 0 6 6 0 005.1 5.9V20H9a.9.9 0 000 1.8h6A.9.9 0 0015 20h-2.1v-2.6a6 6 0 005.1-5.9z"/></svg>`,
-  sendBig: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="transform:scaleX(-1)"><path d="M3.4 20.4l17.4-7.5a1 1 0 000-1.8L3.4 3.6a1 1 0 00-1.4 1.2L4.6 12l-2.6 7.2a1 1 0 001.4 1.2z"/></svg>`,
+  sendBig: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.4-7.5a1 1 0 000-1.8L3.4 3.6a1 1 0 00-1.4 1.2L4.6 12l-2.6 7.2a1 1 0 001.4 1.2z"/></svg>`,
   cam: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 4l-2 3H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2h-3l-2-3zm3 5a4 4 0 110 8 4 4 0 010-8z"/></svg>`,
   doc: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h8l6 6v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm7 1.5V9h5.5z"/></svg>`,
   vid: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 012-2h10a2 2 0 012 2v3l4-2.5v11L17 15v3a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>`,
@@ -354,7 +362,7 @@ const I = {
   bell: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>`,
   out: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>`,
   phone: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>`,
-  back: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+  back: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`,
   x: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
   img: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm1 12h14l-4.5-6-3.5 4.5-2.5-3z"/></svg>`,
 };
@@ -380,20 +388,20 @@ async function api0(b) {
 /* ---------- outbox: a message stays on screen until the server confirms it ----------
    Every send has its own ref, so pressing retry after a dropped connection never sends it twice.
    Unsent text also survives closing the app; photos, voice notes and files stay until it is closed. */
-let OUT = LS.get("lv_out", []).map((x) => ({ ...x, state: "failed", why: "الرسالة دي ماتأكدتش قبل ما الأبلكيشن يتقفل" })), OUTN = 0;
+let OUT = LS.get("lv_out", []).map((x) => ({ ...x, state: "failed", why: "Not confirmed before the app was closed" })), OUTN = 0;
 const saveOut = () => LS.set("lv_out", OUT.filter((x) => x.b.a === "send" && x.state !== "sent").map(({ u, k, id, t, re, at, ref, b }) => ({ u, k, id, t, re, at, ref, b })));
 const outOf = (k) => OUT.filter((x) => x.k === k && x.u === ME?.u);
 const drawOut = (k, down) => { if (OPEN === k && TH) renderMsgs(!!down) };
 function whyNot(j) {
   const r = j?.result || j?.error;
-  if (!j || r === "net") return "النت قطع، الرسالة لسه محفوظة هنا";
-  if (r === "window_closed" || r === "no_customer_message") return "عدّت 24 ساعة على آخر رسالة من العميل";
-  if (r === "same_text_sent_recently") return "نفس الكلام ده اتبعت للعميل من أقل من نص ساعة";
-  if (r === "in_progress") return "مش متأكدين إنها وصلت. بص على واتساب الشركة قبل ما تكتبها تاني";
-  if (r === "bad_type") return "نوع الملف ده مش مسموح";
-  if (r === "too_big") return "الملف كبير زيادة";
-  if (r === "not_yours") return "المحادثة دي مابقتش معاك";
-  return "ماتبعتتش";
+  if (!j || r === "net") return "No internet. The message is saved here";
+  if (r === "window_closed" || r === "no_customer_message") return "More than 24 hours since the customer's last message";
+  if (r === "same_text_sent_recently") return "This same message was sent less than 30 minutes ago";
+  if (r === "in_progress") return "Delivery not confirmed. Check the company WhatsApp before sending it again";
+  if (r === "bad_type") return "This file type is not allowed";
+  if (r === "too_big") return "This file is too big";
+  if (r === "not_yours") return "This chat is no longer yours";
+  return "Not sent";
 }
 function queue(k, t, b, blob) {
   const it = { u: ME.u, k, id: -(Date.now() * 100 + (OUTN++ % 100)), t, re: b.reply_to || null, at: new Date().toISOString(), ref: crypto.randomUUID(), b, blob: blob || null, state: "sending" };
@@ -427,20 +435,20 @@ function mediaUrl(id) {
   return p;
 }
 const cairo = (d) => new Date(new Date(d).toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
-function hm(d) { const x = cairo(d); let h = x.getHours(), m = String(x.getMinutes()).padStart(2, "0"); const ap = h >= 12 ? "م" : "ص"; h = h % 12 || 12; return `${h}:${m} ${ap}` }
+function hm(d) { const x = cairo(d); let h = x.getHours(), m = String(x.getMinutes()).padStart(2, "0"); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return `${h}:${m} ${ap}` }
 function dayDiff(d) { const x = cairo(d), now = cairo(new Date()); return Math.round((new Date(now.toDateString()) - new Date(x.toDateString())) / 864e5) }
-const DAYS = ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
-function when(d) { if (!d) return ""; const n = dayDiff(d); if (n === 0) return hm(d); if (n === 1) return "امبارح"; if (n < 7) return DAYS[cairo(d).getDay()]; const x = cairo(d); return `${x.getDate()}/${x.getMonth() + 1}/${String(x.getFullYear()).slice(2)}` }
-function dayLabel(d) { const n = dayDiff(d); if (n === 0) return "النهارده"; if (n === 1) return "امبارح"; if (n < 7) return DAYS[cairo(d).getDay()]; const x = cairo(d); return `${x.getDate()}/${x.getMonth() + 1}/${x.getFullYear()}` }
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+function when(d) { if (!d) return ""; const n = dayDiff(d); if (n === 0) return hm(d); if (n === 1) return "Yesterday"; if (n < 7) return DAYS[cairo(d).getDay()]; const x = cairo(d); return `${x.getDate()}/${x.getMonth() + 1}/${String(x.getFullYear()).slice(2)}` }
+function dayLabel(d) { const n = dayDiff(d); if (n === 0) return "Today"; if (n === 1) return "Yesterday"; if (n < 7) return DAYS[cairo(d).getDay()]; const x = cairo(d); return `${x.getDate()}/${x.getMonth() + 1}/${x.getFullYear()}` }
 function plain(t) {
   const s = String(t || "").trim(), m = s.match(/^\[([^\]]+)\]\s*([\s\S]*)$/);
   if (!m) return { kind: null, text: s };
   const k = m[1];
-  if (/^فويس/.test(k)) return { kind: "audio", said: k.split(":").slice(1).join(":").trim(), text: k.split(":").slice(1).join(":").trim() || m[2] || "رسالة صوتية" };
-  if (/^صور/.test(k)) return { kind: "image", text: m[2] || "صورة" };
-  if (/^فيديو/.test(k)) return { kind: "video", text: m[2] || "فيديو" };
-  if (/^ملف/.test(k)) return { kind: "document", text: (k.split(":").slice(1).join(":") || "ملف").trim() };
-  if (/^(لوكيشن|موقع)/.test(k)) return { kind: "loc", text: "الموقع" };
+  if (/^فويس/.test(k)) return { kind: "audio", said: k.split(":").slice(1).join(":").trim(), text: k.split(":").slice(1).join(":").trim() || m[2] || "Voice message" };
+  if (/^صور/.test(k)) return { kind: "image", text: m[2] || "Photo" };
+  if (/^فيديو/.test(k)) return { kind: "video", text: m[2] || "Video" };
+  if (/^ملف/.test(k)) return { kind: "document", text: (k.split(":").slice(1).join(":") || "File").trim() };
+  if (/^(لوكيشن|موقع)/.test(k)) return { kind: "loc", text: "Location" };
   return { kind: "note", text: m[2] || k };
 }
 function previewOf(c) {
@@ -450,12 +458,12 @@ function previewOf(c) {
 }
 const avatar = (sm) => `<span class="av${sm ? " sm" : ""}">${I.person}</span>`;
 const fmtDur = (s) => { s = Math.max(0, Math.round(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` };
-const daysTxt = (n) => n === 0 ? "آخر يوم" : n === 1 ? "باقي يوم" : n === 2 ? "باقي يومين" : `باقي ${n} أيام`;
+const daysTxt = (n) => n === 0 ? "Last day" : n === 1 ? "1 day left" : `${n} days left`;
 function layer(h) { $("#layer").innerHTML = h; return $("#layer") }
 function closeLayer() { $("#layer").innerHTML = "" }
 function sheet(h) { layer(`<div class="shade" id="shd"><div class="sheet"><div class="gr"></div>${h}</div></div>`); $("#shd").onclick = (e) => { if (e.target.id === "shd") closeLayer() } }
-function menu(items) {
-  layer(`<div class="shade" id="shd" style="background:transparent;align-items:flex-start"></div><div class="menu">${items.map((it, i) => `<button data-i="${i}">${esc(it[0])}</button>`).join("")}</div>`);
+function menu(items, cls = "") {
+  layer(`<div class="shade" id="shd" style="background:transparent;align-items:flex-start"></div><div class="menu ${cls}">${items.map((it, i) => `<button data-i="${i}">${esc(it[0])}</button>`).join("")}</div>`);
   $("#shd").onclick = closeLayer;
   $("#layer").querySelectorAll(".menu button").forEach((b) => b.onclick = () => { closeLayer(); items[+b.dataset.i][1]() });
 }
@@ -466,23 +474,23 @@ const RESET = (location.hash.match(/reset=([0-9a-f]{48})/) || [])[1] || null;
 async function doReset() {
   const p1 = $("#rp1").value, p2 = $("#rp2").value;
   $("#rerr").textContent = "";
-  if (p1.trim().length < 8) { $("#rerr").textContent = "الباسورد لازم يكون 8 حروف أو أكتر."; return }
-  if (p1 !== p2) { $("#rerr").textContent = "الباسوردين مش زي بعض."; return }
+  if (p1.trim().length < 8) { $("#rerr").textContent = "Password must be at least 8 characters."; return }
+  if (p1 !== p2) { $("#rerr").textContent = "The two passwords do not match."; return }
   $("#rbtn").disabled = true;
   try {
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "reset", code: RESET, p: p1 }) });
     const j = await r.json();
-    if (j.error === "short") $("#rerr").textContent = "الباسورد لازم يكون 8 حروف أو أكتر.";
-    else if (!j.ok) $("#rerr").textContent = "اللينك ده خلص أو اتستخدم قبل كده.";
+    if (j.error === "short") $("#rerr").textContent = "Password must be at least 8 characters.";
+    else if (!j.ok) $("#rerr").textContent = "This link has expired or was already used.";
     else {
       history.replaceState(null, "", location.pathname);
       const lr = await fetch(TEAM_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "login", u: j.u, p: p1.trim() }) });
       const lj = await lr.json();
       $("#rp1").value = ""; $("#rp2").value = ""; $("#reset").classList.add("hide");
-      if (lj.token) { ME = { ...lj.me, token: lj.token }; LS.set("lv_me", ME); toast("الباسورد اتحفظ. اسم المستخدم بتاعك: " + j.u, 5000); start() }
-      else { $("#lu").value = j.u; $("#login").classList.remove("hide"); toast("الباسورد اتحفظ، ادخل بيه دلوقتي") }
+      if (lj.token) { ME = { ...lj.me, token: lj.token }; LS.set("lv_me", ME); toast("Password saved. Your username is: " + j.u, 5000); start() }
+      else { $("#lu").value = j.u; $("#login").classList.remove("hide"); toast("Password saved. Log in with it now") }
     }
-  } catch (e) { $("#rerr").textContent = "مفيش اتصال، جرّب تاني." }
+  } catch (e) { $("#rerr").textContent = "No connection. Try again." }
   $("#rbtn").disabled = false;
 }
 $("#rbtn").onclick = doReset; $("#rp2").addEventListener("keydown", (e) => { if (e.key === "Enter") doReset() });
@@ -495,10 +503,10 @@ async function login() {
   try {
     const r = await fetch(TEAM_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a: "login", u, p }) });
     const j = await r.json();
-    if (j.error === "locked") $("#lerr").textContent = "محاولات كتير غلط، جرّب كمان ربع ساعة.";
-    else if (!j.token) $("#lerr").textContent = "اسم المستخدم أو الباسورد غلط.";
+    if (j.error === "locked") $("#lerr").textContent = "Too many wrong tries. Try again in 15 minutes.";
+    else if (!j.token) $("#lerr").textContent = "Wrong username or password.";
     else { ME = { ...j.me, token: j.token }; LS.set("lv_me", ME); $("#lp").value = ""; start() }
-  } catch (e) { $("#lerr").textContent = "مفيش اتصال، جرّب تاني." }
+  } catch (e) { $("#lerr").textContent = "No connection. Try again." }
   $("#lbtn").disabled = false;
 }
 $("#lbtn").onclick = login; $("#lp").addEventListener("keydown", (e) => { if (e.key === "Enter") login() });
@@ -510,7 +518,7 @@ async function start() {
   $("#pane").innerHTML = `<div class="empty"><div class="spin" style="margin:0 auto"></div></div>`;
   try { INFO = await api({ a: "me" }) } catch (e) { return }
   if (INFO.token && ME) { ME.token = INFO.token; LS.set("lv_me", ME) }
-  if (INFO.error) { toast("حصلت مشكلة، جرّب تاني"); return }
+  if (INFO.error) { toast("Something went wrong. Try again"); return }
   if (INFO.me.role === "office" && FILTER === "all") { FILTER = "team"; SCOPE = "all" }  // follow-up staff own no customers: open on the whole team
   renderNav(); syncPush(); loadDesk(); await loadList();
   clearInterval(deskTimer); deskTimer = setInterval(() => { if (!document.hidden) loadDesk() }, 180000);
@@ -519,20 +527,20 @@ async function start() {
   const k = new URLSearchParams(location.hash.slice(1)).get("k"); if (k) openChat(k);
 }
 function renderNav() {
-  const t = [["chats", "المحادثات", I.chats], ["customers", "عملائي", I.users]];
-  if (INFO.me.mgr) t.push(["board", "اللوحة", I.chart]);
-  t.push(["settings", "الإعدادات", I.gear]);
+  const t = [["chats", "Chats", I.chats], ["customers", "My customers", I.users]];
+  if (INFO.me.mgr) t.push(["board", "Board", I.chart]);
+  t.push(["settings", "Settings", I.gear]);
   const unread = CHATS.filter((c) => !c.archived && (c.unread || c.marked)).length;
   $("#nav").innerHTML = t.map(([k, l, ic]) => `<button class="${k === TAB ? "on" : ""}" data-t="${k}"><span class="pill">${ic}${k === "chats" && unread ? `<span class="badge">${unread}</span>` : ""}</span>${l}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach((b) => b.onclick = () => { TAB = b.dataset.t; SHOW_ARCH = false; renderNav(); renderTab() });
-  $("#title").textContent = { chats: "لوفينا", customers: "عملائي", board: "اللوحة", settings: "الإعدادات" }[TAB];
+  $("#title").textContent = { chats: "Luvina", customers: "My customers", board: "Board", settings: "Settings" }[TAB];
   $("#srchWrap").classList.toggle("hide", TAB === "board" || TAB === "settings");
   $("#fab").classList.toggle("hide", TAB !== "chats");
   $("#newBtnTop").classList.toggle("hide", TAB !== "chats");
 }
 function renderChips() {
-  const c = [["all", "الكل"], ["unread", "مش مقروءة"], ["waiting", "مستنيين رد"]];
-  if (INFO.me.mgr) c.push(["team", "الفريق كله"], ["unassigned", "مش موزّعين"]);
+  const c = [["all", "All"], ["unread", "Unread"], ["waiting", "Waiting"]];
+  if (INFO.me.mgr) c.push(["team", "Whole team"], ["unassigned", "Unassigned"]);
   const n = { unread: CHATS.filter((x) => !x.archived && (x.unread || x.marked)).length, waiting: CHATS.filter((x) => !x.archived && x.waiting).length };
   $("#chips").innerHTML = c.map(([k, l]) => `<button class="chip ${FILTER === k ? "on" : ""}" data-f="${k}">${l}${n[k] ? `<span class="n">${n[k]}</span>` : ""}</button>`).join("");
   $("#chips").querySelectorAll(".chip").forEach((b) => b.onclick = () => { FILTER = b.dataset.f; const sc = FILTER === "team" ? "all" : FILTER === "unassigned" ? "unassigned" : "mine"; const re = sc !== SCOPE; SCOPE = sc; renderChips(); re ? loadList() : renderTab() });
@@ -544,7 +552,7 @@ async function loadList(quiet) {
   let j;
   try { j = await api({ a: "list", scope: TAB === "customers" ? "mine" : SCOPE }) } catch (e) { j = { error: "net" } }
   if (my !== LSEQ) return; // a newer request is on its way
-  if (j.error) { if ((TAB === "chats" || TAB === "customers") && (!quiet || $("#pane .spin"))) $("#pane").innerHTML = `<div class="empty">حصلت مشكلة في التحميل</div>`; return }
+  if (j.error) { if ((TAB === "chats" || TAB === "customers") && (!quiet || $("#pane .spin"))) $("#pane").innerHTML = `<div class="empty">Could not load</div>`; return }
   CHATS = j.chats || [];
   renderNav(); if (TAB === "chats" || TAB === "customers") renderTab();
 }
@@ -561,13 +569,13 @@ function renderTab() {
   if (FILTER === "waiting") list = list.filter((c) => c.waiting);
   list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || new Date(b.last_at) - new Date(a.last_at));
   let h = "";
-  if (PUSH && PUSH !== "on" && !SHOW_ARCH) h += `<div class="banner">${I.bell}<span>${PUSH_TXT[PUSH]}</span><button id="pushOn">${PUSH === "install" ? "إزاي؟" : "تفعيل"}</button></div>`;
-  if (innerWidth >= 900 && !window.opener && !STANDALONE && !SHOW_ARCH) h += `<div class="banner" id="sidePrompt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>نزّل لوفينا على الكمبيوتر، يفتح في شباك بشكل الموبايل جنب الشاشة زي الحاسبة</span><button id="sideGo">نزّل</button></div>`;
-  if (SHOW_ARCH) h += `<button class="arch" id="archBack">${I.arch}<span>مؤرشفة</span><span class="c">رجوع</span></button>`;
-  else if (archived.length && FILTER === "all") h += `<button class="arch" id="archOpen">${I.arch}<span>مؤرشفة</span><span class="c">${archived.length}</span></button>`;
+  if (PUSH && PUSH !== "on" && !SHOW_ARCH) h += `<div class="banner">${I.bell}<span>${PUSH_TXT[PUSH]}</span><button id="pushOn">${PUSH === "install" ? "How?" : "Turn on"}</button></div>`;
+  if (innerWidth >= 900 && !window.opener && !STANDALONE && !SHOW_ARCH) h += `<div class="banner" id="sidePrompt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>Install Luvina on this computer. It opens in its own phone-size window</span><button id="sideGo">Install</button></div>`;
+  if (SHOW_ARCH) h += `<button class="arch" id="archBack">${I.arch}<span>Archived</span><span class="c">Back</span></button>`;
+  else if (archived.length && FILTER === "all") h += `<button class="arch" id="archOpen">${I.arch}<span>Archived</span><span class="c">${archived.length}</span></button>`;
   if (!SHOW_ARCH && !q && FILTER === "all") h += deskHtml();
   h += list.map(rowHtml).join("");
-  if (!list.length) h += `<div class="empty">${q ? "مفيش نتايج" : FILTER === "unread" ? "مفيش رسايل مش مقروءة" : FILTER === "waiting" ? "مفيش حد مستني رد" : SHOW_ARCH ? "مفيش محادثات مؤرشفة" : "لسه مفيش محادثات.<br>أول ما عميل يتسلّم لك هيظهر هنا."}</div>`;
+  if (!list.length) h += `<div class="empty">${q ? "No results" : FILTER === "unread" ? "No unread messages" : FILTER === "waiting" ? "No one is waiting for a reply" : SHOW_ARCH ? "No archived chats" : "No chats yet.<br>New customers assigned to you will appear here."}</div>`;
   $("#pane").innerHTML = h;
   bindRows(); bindDesk();
   $("#pushOn") && ($("#pushOn").onclick = enablePush);
@@ -584,8 +592,8 @@ async function loadDesk() {
 function deskHtml() {
   const ops = DESK?.ops || [], tips = DESK?.tips || [];
   if (!ops.length && !tips.length) return "";
-  return `<div class="desk"><button class="dh" id="dkT">فرصك دلوقتي<span class="n">${ops.length || ""} ${DESK_OPEN ? "▴" : "▾"}</span></button>` + (DESK_OPEN
-    ? tips.map((t, i) => `<div class="tip"><b>${esc(t.title)}</b>${esc(t.body)}<div>${t.k ? `<button data-tk="${i}">افتح المحادثة</button>` : ""}<button data-td="${i}">تمام</button></div></div>`).join("") +
+  return `<div class="desk"><button class="dh" id="dkT">Your opportunities now<span class="n">${ops.length || ""} ${DESK_OPEN ? "▴" : "▾"}</span></button>` + (DESK_OPEN
+    ? tips.map((t, i) => `<div class="tip"><b>${esc(t.title)}</b>${esc(t.body)}<div>${t.k ? `<button data-tk="${i}">Open chat</button>` : ""}<button data-td="${i}">OK</button></div></div>`).join("") +
       ops.map((o, i) => `<button class="op ${o.kind}" data-op="${i}"><b>${esc(o.name)}</b><small>${esc(o.why)}</small></button>`).join("") : "") + `</div>`;
 }
 function bindDesk() {
@@ -598,15 +606,15 @@ function bindDesk() {
 // the suggested reply only lands in the writing box; nothing goes out until the rep presses send
 async function openWith(k, s) {
   await openChat(k);
-  if (s && OPEN === k && TH && TH.window_min > 0 && !txt.value) { txt.value = s; txt.dispatchEvent(new Event("input")); toast("ده رد مقترح، عدّله براحتك وابعته") }
+  if (s && OPEN === k && TH && TH.window_min > 0 && !txt.value) { txt.value = s; txt.dispatchEvent(new Event("input")); toast("Suggested reply. Edit it, then send") }
 }
 function rowHtml(c) {
   const un = c.unread || c.marked;
   let tag = "";
-  if (c.proof === "mismatch") tag = `<span class="tagd bad">فاتورة مش مطابقة</span>`;
-  else if (c.proof === "pending") tag = `<span class="tagd">الفاتورة بتتراجع</span>`;
+  if (c.proof === "mismatch") tag = `<span class="tagd bad">Invoice does not match</span>`;
+  else if (c.proof === "pending") tag = `<span class="tagd">Invoice under review</span>`;
   else if (c.days_left !== null && c.days_left !== undefined && c.days_left <= 2) tag = `<span class="tagd">${daysTxt(c.days_left)}</span>`;
-  const rep = (FILTER === "team" || FILTER === "unassigned") ? `<span class="ico-soft">${esc(c.rep_name || "مش متوزّع")} ·</span>` : "";
+  const rep = (FILTER === "team" || FILTER === "unassigned") ? `<span class="ico-soft">${esc(c.rep_name || "Unassigned")} ·</span>` : "";
   return `<button class="row ${un ? "unread" : ""}" data-k="${esc(c.k)}">${avatar()}<span class="rb">
     <span class="r1"><b>${esc(c.name)}</b><time>${esc(when(c.last_at))}</time></span>
     <span class="r2"><span class="p">${rep}${previewOf(c)}</span>${tag}${c.pinned ? `<span class="ico-soft">${I.pin}</span>` : ""}${c.unread ? `<span class="badge">${c.unread}</span>` : c.marked ? `<span class="dot"></span>` : ""}</span></span></button>`;
@@ -623,46 +631,46 @@ function bindRows() {
 function rowMenu(k, el) {
   const c = CHATS.find((x) => x.k === k); if (!c) return;
   const items = [
-    [c.pinned ? "إلغاء التثبيت" : "تثبيت المحادثة", () => pref(k, { pin: !c.pinned })],
-    [c.archived ? "إلغاء الأرشفة" : "أرشفة المحادثة", () => pref(k, { archive: !c.archived })],
-    [c.unread || c.marked ? "تعليم كمقروءة" : "تعليم كمش مقروءة", () => (c.unread || c.marked) ? (c.marked ? pref(k, { unread: false }) : openChat(k)) : pref(k, { unread: true })],
+    [c.pinned ? "Unpin chat" : "Pin chat", () => pref(k, { pin: !c.pinned })],
+    [c.archived ? "Unarchive chat" : "Archive chat", () => pref(k, { archive: !c.archived })],
+    [c.unread || c.marked ? "Mark as read" : "Mark as unread", () => (c.unread || c.marked) ? (c.marked ? pref(k, { unread: false }) : openChat(k)) : pref(k, { unread: true })],
   ];
   sheet(`<h3>${esc(c.name)}</h3><div class="lst">${items.map((it, i) => `<button class="it" data-i="${i}">${it[0]}</button>`).join("")}</div>`);
   $("#layer").querySelectorAll(".it").forEach((b) => b.onclick = () => { closeLayer(); items[+b.dataset.i][1]() });
   setTimeout(() => el.classList.remove("sel"), 300);
 }
-async function pref(k, p) { const j = await api({ a: "pref", k, ...p }); if (j.error === "pin_limit") toast("تقدر تثبّت 3 محادثات بس"); else if (!j.ok) toast("ماتحفظش"); loadList(true) }
+async function pref(k, p) { const j = await api({ a: "pref", k, ...p }); if (j.error === "pin_limit") toast("You can pin up to 3 chats"); else if (!j.ok) toast("Not saved"); loadList(true) }
 $("#q").addEventListener("input", () => renderTab());
 
 function renderCustomers() {
   const q = $("#q").value.trim();
   const mine = CHATS.filter((c) => (c.rep === INFO.me.u) && (!q || c.name.includes(q)));
   const locked = mine.filter((c) => c.locked), trial = mine.filter((c) => !c.locked).sort((a, b) => (a.days_left ?? 99) - (b.days_left ?? 99));
-  let h = `<div class="sec">في فترة السبع أيام (${trial.length})</div>`;
-  h += trial.length ? trial.map((c) => `<button class="row" data-k="${esc(c.k)}">${avatar()}<span class="rb"><span class="r1"><b>${esc(c.name)}</b><span class="tagd ${c.proof === "mismatch" ? "bad" : ""}">${c.proof === "mismatch" ? "فاتورة مش مطابقة" : c.proof === "pending" ? "الفاتورة بتتراجع" : daysTxt(c.days_left ?? 7)}</span></span><span class="r2"><span class="p"><span>ابعت فاتورته PDF في المحادثة عشان يفضل معاك</span></span></span></span></button>`).join("")
-    : `<div class="empty" style="padding:20px">مفيش عملاء في فترة السبع أيام</div>`;
-  h += `<div class="sec">ثابتين معاك (${locked.length})</div>`;
-  h += locked.length ? locked.map((c) => `<button class="row" data-k="${esc(c.k)}">${avatar()}<span class="rb"><span class="r1"><b>${esc(c.name)}</b><span class="tagd ok">بتاعك ✓</span></span><span class="r2"><span class="p">${previewOf(c)}</span></span></span></button>`).join("")
-    : `<div class="empty" style="padding:20px">لما تبعت فاتورة عميل PDF في المحادثة، بيتثبت معاك هنا</div>`;
+  let h = `<div class="sec">In the 7-day period (${trial.length})</div>`;
+  h += trial.length ? trial.map((c) => `<button class="row" data-k="${esc(c.k)}">${avatar()}<span class="rb"><span class="r1"><b>${esc(c.name)}</b><span class="tagd ${c.proof === "mismatch" ? "bad" : ""}">${c.proof === "mismatch" ? "Invoice does not match" : c.proof === "pending" ? "Invoice under review" : daysTxt(c.days_left ?? 7)}</span></span><span class="r2"><span class="p"><span>Send the invoice PDF in the chat to keep this customer</span></span></span></span></button>`).join("")
+    : `<div class="empty" style="padding:20px">No customers in the 7-day period</div>`;
+  h += `<div class="sec">Yours (${locked.length})</div>`;
+  h += locked.length ? locked.map((c) => `<button class="row" data-k="${esc(c.k)}">${avatar()}<span class="rb"><span class="r1"><b>${esc(c.name)}</b><span class="tagd ok">Yours ✓</span></span><span class="r2"><span class="p">${previewOf(c)}</span></span></span></button>`).join("")
+    : `<div class="empty" style="padding:20px">Send a customer's invoice PDF in the chat and they stay with you here</div>`;
   $("#pane").innerHTML = h; bindRows();
 }
 
 /* ---------- new chat ---------- */
 function newChat() {
-  sheet(`<h3>محادثة جديدة</h3><div class="txt">اكتب رقم العميل. المحادثة هتطلع من رقم لوفينا.</div>
+  sheet(`<h3>New chat</h3><div class="txt">Enter the customer's number. The chat goes out from the Luvina number.</div>
     <div style="padding:0 20px"><input class="in num" id="np" inputmode="tel" placeholder="01xxxxxxxxx" style="text-align:left"></div>
-    <div class="row2"><button class="cta" id="npGo">ابدأ</button></div><div class="err" id="npErr" style="text-align:center"></div>`);
+    <div class="row2"><button class="cta" id="npGo">Start</button></div><div class="err" id="npErr" style="text-align:center"></div>`);
   setTimeout(() => $("#np")?.focus(), 100);
   $("#npGo").onclick = async () => {
     const j = await api({ a: "start", phone: $("#np").value });
-    if (j.error === "bad_phone") { $("#npErr").textContent = "الرقم مش مظبوط"; return }
-    if (j.error === "taken") { $("#npErr").textContent = `العميل ده مع ${j.rep_name}`; return }
-    if (!j.ok) { $("#npErr").textContent = "حصلت مشكلة"; return }
+    if (j.error === "bad_phone") { $("#npErr").textContent = "This number is not valid"; return }
+    if (j.error === "taken") { $("#npErr").textContent = `This customer is with ${iso(j.rep_name)}`; return }
+    if (!j.ok) { $("#npErr").textContent = "Something went wrong"; return }
     closeLayer(); openChat(j.k);
   };
 }
 $("#fab").onclick = newChat; $("#newBtnTop").onclick = newChat;
-$("#menuBtn").onclick = () => menu([["محادثة جديدة", newChat], ["المؤرشفة", () => { TAB = "chats"; SHOW_ARCH = true; renderNav(); renderTab() }], ["الإعدادات", () => { TAB = "settings"; renderNav(); renderTab() }]]);
+$("#menuBtn").onclick = () => menu([["New chat", newChat], ["Archived", () => { TAB = "chats"; SHOW_ARCH = true; renderNav(); renderTab() }], ["Settings", () => { TAB = "settings"; renderNav(); renderTab() }]]);
 
 /* ---------- chat ---------- */
 async function openChat(k) {
@@ -683,7 +691,7 @@ async function loadThread(first) {
   const k = OPEN, t0 = Date.now(); let j;
   try { j = await api({ a: "thread", k }) } catch (e) { return }
   if (k !== OPEN) return;
-  if (j.error) { $("#wall").innerHTML = `<div class="empty" style="margin:auto">المحادثة دي مش معاك</div>`; return }
+  if (j.error) { $("#wall").innerHTML = `<div class="empty" style="margin:auto">This chat is not yours</div>`; return }
   const sig = JSON.stringify([j.msgs.length, j.msgs.at(-1)?.id, j.window_min > 0, j.claim, j.bot_off]);
   const had = OUT.length; OUT = OUT.filter((x) => !(x.k === k && x.state === "sent" && x.sentAt <= t0));
   if (!first && TH && TH._sig === sig && had === OUT.length) return;
@@ -694,65 +702,65 @@ async function loadThread(first) {
 }
 function subLine(j) {
   const parts = [];
-  if (INFO.me.mgr) parts.push(j.rep_name ? `مع ${j.rep_name}` : "مش متوزّع");
+  if (INFO.me.mgr) parts.push(j.rep_name ? `With ${iso(j.rep_name)}` : "Unassigned");
   const c = j.claim;
-  if (c?.locked) parts.push("عميل ثابت ✓");
-  else if (c && c.days_left !== null) parts.push(c.days_left === 0 ? "آخر يوم عشان يتثبت معاك" : `${daysTxt(c.days_left)} عشان يتثبت معاك`);
+  if (c?.locked) parts.push("Locked customer ✓");
+  else if (c && c.days_left !== null) parts.push(c.days_left === 0 ? "Last day to keep this customer" : `${daysTxt(c.days_left)} to keep this customer`);
   if (!parts.length) parts.push(j.phone);
   return parts.join(" · ");
 }
 function claimNote(j) {
   const c = j.claim; if (!c) return "";
-  if (c.locked) return `<div class="note ok">العميل ده بقى بتاعك${c.invoice ? ` بفاتورة <span class="num">${esc(c.invoice)}</span>` : ""}</div>`;
-  if (c.proof === "mismatch") return `<div class="note bad">الفاتورة اللي اتبعتت مش مطابقة: ${esc(c.note || "")}</div>`;
-  if (c.proof === "pending") return `<div class="note">${esc(c.note || "الفاتورة بتتراجع")}. هنراجعها تاني لوحدها.</div>`;
-  return `<div class="note">${c.days_left === 0 ? "النهارده آخر يوم للعميل ده معاك" : `العميل معاك ${c.days_left === 1 ? "يوم كمان" : c.days_left === 2 ? "يومين كمان" : `${c.days_left} أيام كمان`}`}. ابعت فاتورته PDF هنا عشان يفضل معاك على طول.</div>`;
+  if (c.locked) return `<div class="note ok">This customer is now yours${c.invoice ? ` with invoice <span class="num">${esc(c.invoice)}</span>` : ""}</div>`;
+  if (c.proof === "mismatch") return `<div class="note bad">The invoice you sent does not match: ${esc(c.note || "")}</div>`;
+  if (c.proof === "pending") return `<div class="note">${esc(c.note || "Invoice under review")}. It will be checked again automatically.</div>`;
+  return `<div class="note">${c.days_left === 0 ? "Today is the last day for this customer with you" : `This customer is with you for ${c.days_left === 1 ? "1 more day" : `${c.days_left} more days`}`}. Send the invoice PDF here to keep them for good.</div>`;
 }
 function renderMsgs(first) {
   const box = $("#wall"), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
   const byId = new Map(TH.msgs.map((m) => [m.id, m]));
   let h = claimNote(TH), lastDay = "", prev = null;
-  if (TH.ad) h += `<div class="note">جه من إعلان: ${esc(String(TH.ad).slice(0, 120))}</div>`;
+  if (TH.ad) h += `<div class="note">From ad: ${esc(String(TH.ad).slice(0, 120))}</div>`;
   const all = TH.msgs.concat(outOf(OPEN).map((x) => ({ id: x.id, s: "team", t: x.t, at: x.at, who: INFO.me.name, re: x.re, media: null, out: x })));
   for (const m of all) {
     const d = dayLabel(m.at); if (d !== lastDay) { h += `<div class="day">${d}</div>`; lastDay = d; prev = null }
     const out = m.s !== "customer", side = out ? "o" : "c";
     const first = !prev || (prev.s === "customer") !== (m.s === "customer") || (out && (prev.s !== m.s || prev.who !== m.who));
-    const w = !first ? "" : m.s === "bot" ? "البوت" : (m.s === "team" && m.who && m.who !== INFO.me.name) ? m.who : "";
+    const w = !first ? "" : m.s === "bot" ? "Bot" : (m.s === "team" && m.who && m.who !== INFO.me.name) ? m.who : "";
     let body = "";
-    if (m.re && byId.get(m.re)) { const q = byId.get(m.re); body += `<span class="q ${q.s === "customer" ? "c" : ""}" data-go="${q.id}"><b>${q.s === "customer" ? esc(TH.name) : "إنت"}</b>${esc(plain(q.t).text.slice(0, 120))}</span>` }
+    if (m.re && byId.get(m.re)) { const q = byId.get(m.re); body += `<span class="q ${q.s === "customer" ? "c" : ""}" data-go="${q.id}"><b>${q.s === "customer" ? esc(TH.name) : "You"}</b>${esc(plain(q.t).text.slice(0, 120))}</span>` }
     const md = m.media, p = plain(m.t);
     const kind = md?.kind || (p.kind && p.kind !== "note" && p.kind !== "loc" ? p.kind : null);
     let cls = `m ${side}${m.s === "bot" ? " bot" : ""}${first ? " first" : ""}`;
     if (kind === "image" || kind === "video") cls += " media";
-    const capTxt = md?.caption || (p.kind === "image" && p.text !== "صورة" ? p.text : "");
-    if (kind === "image") body += md ? `<img class="img" data-img="${m.id}" alt="">${capTxt ? `<div class="cap">${esc(capTxt)}</div>` : ""}` : `<div class="dl">${big(I.cam, 30)}<span>صورة</span></div>${capTxt ? `<div class="cap">${esc(capTxt)}</div>` : ""}`;
-    else if (kind === "video") body += md ? `<button class="dl" data-vid="${m.id}">${big(I.vid, 30)}<span>فيديو، دوس عشان يشتغل</span></button>` : `<div class="dl">${big(I.vid, 30)}<span>فيديو</span></div>`;
+    const capTxt = md?.caption || (p.kind === "image" && p.text !== "Photo" ? p.text : "");
+    if (kind === "image") body += md ? `<img class="img" data-img="${m.id}" alt="">${capTxt ? `<div class="cap">${esc(capTxt)}</div>` : ""}` : `<div class="dl">${big(I.cam, 30)}<span>Photo</span></div>${capTxt ? `<div class="cap">${esc(capTxt)}</div>` : ""}`;
+    else if (kind === "video") body += md ? `<button class="dl" data-vid="${m.id}">${big(I.vid, 30)}<span>Video. Tap to play</span></button>` : `<div class="dl">${big(I.vid, 30)}<span>Video</span></div>`;
     else if (kind === "audio") body += voiceHtml(m, !!md) + (p.said ? `<div class="cap">${esc(p.said)}</div>` : "");
-    else if (kind === "document") { const nm = md?.name || p.text || "ملف"; const ext = /\.[a-z0-9]{2,4}$/i.test(nm) ? nm.split(".").pop().toUpperCase() : "PDF"; body += `<button class="doc" ${md ? `data-doc="${m.id}" data-name="${esc(nm)}"` : ""}><span class="di">${esc(ext)}</span><span class="dn">${esc(nm)}<small>${md ? "دوس عشان تفتحه" : "ملف"}</small></span></button>${md?.caption ? `<div>${esc(md.caption)}</div>` : ""}` }
+    else if (kind === "document") { const nm = md?.name || p.text || "File"; const ext = /\.[a-z0-9]{2,4}$/i.test(nm) ? nm.split(".").pop().toUpperCase() : "PDF"; body += `<button class="doc" ${md ? `data-doc="${m.id}" data-name="${esc(nm)}"` : ""}><span class="di">${esc(ext)}</span><span class="dn">${esc(nm)}<small>${md ? "Tap to open" : "File"}</small></span></button>${md?.caption ? `<div>${esc(md.caption)}</div>` : ""}` }
     else if (p.kind === "loc") body += `📍 ${esc(p.text)}`;
     else if (p.kind === "note") body += `<i style="color:var(--soft)">${esc(p.text)}</i>`;
     else body += esc(m.t);
     const bad = m.out?.state === "failed"; if (bad) cls += " fail";
     const tick = out && !bad ? `<span>${m.out?.state === "sending" ? I.clock : I.tick2}</span>` : "";
-    h += `<div class="${cls}" data-id="${m.id}">${w ? `<span class="w">${esc(w)}</span>` : ""}${body}<span class="tm">${tick}${esc(hm(m.at))}</span>${bad ? `<div class="fl"><span>${esc(m.out.why)}</span><button data-rt="${m.id}">ابعت تاني</button><button data-rx="${m.id}">امسح</button></div>` : ""}</div>`;
+    h += `<div class="${cls}" data-id="${m.id}">${w ? `<span class="w">${esc(w)}</span>` : ""}${body}<span class="tm">${tick}${esc(hm(m.at))}</span>${bad ? `<div class="fl"><span>${esc(m.out.why)}</span><button data-rt="${m.id}">Send again</button><button data-rx="${m.id}">Delete</button></div>` : ""}</div>`;
     prev = m;
   }
-  if (!all.length) h += `<div class="day">مفيش رسايل لسه</div>`;
+  if (!all.length) h += `<div class="day">No messages yet</div>`;
   box.innerHTML = h;
   hydrate(box);
   if (first || atBottom) box.scrollTop = box.scrollHeight;
 }
 function voiceHtml(m, has) {
   const bars = Array.from({ length: 28 }, (_, i) => `<i style="height:${5 + Math.round(Math.abs(Math.sin((Math.abs(m.id) % 97) * 1.3 + i * 0.9)) * 17)}px"></i>`).join("");
-  return `<div class="vn" ${has ? `data-voice="${m.id}"` : ""}><span class="vav">${I.person}<span class="mic">${I.mic}</span></span><button class="pb">${I.play}</button><span class="tr">${bars}<span class="dur num">${has ? "" : "مش متاح"}</span></span></div>`;
+  return `<div class="vn" ${has ? `data-voice="${m.id}"` : ""}><span class="vav">${I.person}<span class="mic">${I.mic}</span></span><button class="pb">${I.play}</button><span class="tr">${bars}<span class="dur num">${has ? "" : "Unavailable"}</span></span></div>`;
 }
 function hydrate(box) {
   box.querySelectorAll("[data-rt]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); const it = OUT.find((x) => x.id === +b.dataset.rt); if (it && it.state === "failed") deliver(it) });
   box.querySelectorAll("[data-rx]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); OUT = OUT.filter((x) => x.id !== +b.dataset.rx); saveOut(); drawOut(OPEN) });
-  box.querySelectorAll("img[data-img]").forEach(async (im) => { try { const stick = box.scrollHeight - box.scrollTop - box.clientHeight < 140; im.onload = () => { if (stick) box.scrollTop = box.scrollHeight }; im.src = await mediaUrl(+im.dataset.img); im.onclick = () => viewer(im.src) } catch (e) { const d = document.createElement("div"); d.className = "dl"; d.textContent = "الصورة مش متاحة"; im.replaceWith(d) } });
-  box.querySelectorAll("[data-vid]").forEach((b) => b.onclick = async () => { b.innerHTML = `<div class="spin"></div>`; try { const u = await mediaUrl(+b.dataset.vid); const v = document.createElement("video"); v.src = u; v.controls = true; v.autoplay = true; v.playsInline = true; v.className = "img"; b.replaceWith(v) } catch (e) { b.textContent = "الفيديو مش متاح" } });
-  box.querySelectorAll("[data-doc]").forEach((b) => b.onclick = async () => { const small = b.querySelector("small"); small.textContent = "بيفتح…"; try { const u = await mediaUrl(+b.dataset.doc); const a = document.createElement("a"); a.href = u; a.download = b.dataset.name; a.target = "_blank"; document.body.appendChild(a); a.click(); a.remove(); small.textContent = "دوس عشان تفتحه" } catch (e) { small.textContent = "الملف مش متاح" } });
+  box.querySelectorAll("img[data-img]").forEach(async (im) => { try { const stick = box.scrollHeight - box.scrollTop - box.clientHeight < 140; im.onload = () => { if (stick) box.scrollTop = box.scrollHeight }; im.src = await mediaUrl(+im.dataset.img); im.onclick = () => viewer(im.src) } catch (e) { const d = document.createElement("div"); d.className = "dl"; d.textContent = "Photo unavailable"; im.replaceWith(d) } });
+  box.querySelectorAll("[data-vid]").forEach((b) => b.onclick = async () => { b.innerHTML = `<div class="spin"></div>`; try { const u = await mediaUrl(+b.dataset.vid); const v = document.createElement("video"); v.src = u; v.controls = true; v.autoplay = true; v.playsInline = true; v.className = "img"; b.replaceWith(v) } catch (e) { b.textContent = "Video unavailable" } });
+  box.querySelectorAll("[data-doc]").forEach((b) => b.onclick = async () => { const small = b.querySelector("small"); small.textContent = "Opening…"; try { const u = await mediaUrl(+b.dataset.doc); const a = document.createElement("a"); a.href = u; a.download = b.dataset.name; a.target = "_blank"; document.body.appendChild(a); a.click(); a.remove(); small.textContent = "Tap to open" } catch (e) { small.textContent = "File unavailable" } });
   box.querySelectorAll("[data-voice]").forEach((v) => { v.querySelector(".pb").onclick = () => playVoice(v); if (AUD.id === +v.dataset.voice) attachAudioUI(v) });
   box.querySelectorAll(".q[data-go]").forEach((q) => q.onclick = (e) => { e.stopPropagation(); const t = box.querySelector(`.m[data-id="${q.dataset.go}"]`); if (t) { t.scrollIntoView({ block: "center", behavior: "smooth" }); t.classList.add("hl"); setTimeout(() => t.classList.remove("hl"), 1400) } });
   box.querySelectorAll(".m[data-id]").forEach(bindBubble);
@@ -780,7 +788,7 @@ async function playVoice(node) {
     const u = await mediaUrl(id);
     AUD.el.src = u; AUD.id = id; AUD.node = node;
     await AUD.el.play(); node.querySelector(".pb").innerHTML = I.pause;
-  } catch (e) { node.querySelector(".pb").innerHTML = I.play; toast("الفويس ده مش متاح، ممكن يكون عدّى عليه وقت طويل") }
+  } catch (e) { node.querySelector(".pb").innerHTML = I.play; toast("This voice message is unavailable. It may be too old") }
   node.querySelector(".tr").onclick = (e) => { if (AUD.id !== id || !isFinite(AUD.el.duration)) return; const r = e.currentTarget.getBoundingClientRect(); AUD.el.currentTime = AUD.el.duration * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) };
 }
 /* swipe to reply + long-press menu */
@@ -799,17 +807,17 @@ function bindBubble(b) {
 }
 function bubbleMenu(b, x, y) {
   const m = TH?.msgs.find((z) => z.id === +b.dataset.id); if (!m || m.id < 0) return;
-  layer(`<div class="shade" id="shd" style="background:rgba(11,20,26,.15)"></div><div class="ctx" style="top:${Math.min(y, innerHeight - 140)}px;${x > innerWidth / 2 ? "right:16px" : "left:16px"}"><button id="cxR">${I.reply}رد</button><button id="cxC">${I.copy}نسخ</button></div>`);
+  layer(`<div class="shade" id="shd" style="background:rgba(11,20,26,.15)"></div><div class="ctx" style="top:${Math.min(y, innerHeight - 140)}px;${x > innerWidth / 2 ? "right:16px" : "left:16px"}"><button id="cxR">${I.reply}Reply</button><button id="cxC">${I.copy}Copy</button></div>`);
   $("#shd").onclick = closeLayer;
   $("#cxR").onclick = () => { closeLayer(); startReply(m.id) };
-  $("#cxC").onclick = () => { closeLayer(); navigator.clipboard?.writeText(plain(m.t).text).then(() => toast("اتنسخت")) };
+  $("#cxC").onclick = () => { closeLayer(); navigator.clipboard?.writeText(plain(m.t).text).then(() => toast("Copied")) };
 }
 function startReply(id) {
   const m = TH?.msgs.find((z) => z.id === id); if (!m || id < 0) return;
-  if (TH.window_min <= 0) { toast("مش هينفع ترد قبل ما العميل يكتب تاني"); return }
+  if (TH.window_min <= 0) { toast("You can reply after the customer writes again"); return }
   REPLY = id;
   $("#replyQ").className = "q" + (m.s === "customer" ? " c" : "");
-  $("#replyQ").innerHTML = `<b>${m.s === "customer" ? esc(TH.name) : "إنت"}</b>${esc(plain(m.t).text.slice(0, 140))}`;
+  $("#replyQ").innerHTML = `<b>${m.s === "customer" ? esc(TH.name) : "You"}</b>${esc(plain(m.t).text.slice(0, 140))}`;
   $("#replyBar").classList.remove("hide"); txt.focus();
 }
 $("#replyX").onclick = () => { REPLY = null; $("#replyBar").classList.add("hide") };
@@ -828,19 +836,19 @@ function renderComposer() {
     const tps = INFO.templates || [];
     const fresh = !(TH.msgs || []).some((m) => m.s === "customer");
     $("#closed").innerHTML = (fresh
-      ? `<b>العميل ده محجوز باسمك.</b> ابعتله أول رسالة <b>ببلاش</b> من واتساب لوفينا على تليفون الشركة أو واتساب ويب بتاعها، وأول ما يرد هتلاقيه هنا وتكمل معاه عادي.`
-      : `عدّى أكتر من 24 ساعة على آخر رسالة من العميل، فواتساب مش بيسمح برسالة عادية. ابعتله رسالة <b>ببلاش</b> من واتساب لوفينا على تليفون الشركة، ولما يرد تكمل معاه من هنا.`) +
-      (tps.length ? `<div style="margin-top:10px;font-size:13px">أو ابعت رسالة بداية من هنا، والرسالة دي بتتحسب على الشركة بحوالي 3.6 جنيه:</div><div class="tp">${tps.map((t) => `<button data-t="${esc(t.name)}">${esc(t.label)}</button>`).join("")}</div>` : "");
+      ? `<b>This customer is reserved for you.</b> Send the first message <b>for free</b> from Luvina WhatsApp on the company phone or its WhatsApp Web. When they reply, the chat continues here.`
+      : `More than 24 hours since the customer's last message, so WhatsApp does not allow a normal message. Send one <b>for free</b> from Luvina WhatsApp on the company phone. When they reply, continue here.`) +
+      (tps.length ? `<div style="margin-top:10px;font-size:13px">Or send an opening message from here. It costs the company about EGP 3.6:</div><div class="tp">${tps.map((t) => `<button data-t="${esc(t.name)}">${esc(t.label)}</button>`).join("")}</div>` : "");
     $("#closed").querySelectorAll("[data-t]").forEach((b) => b.onclick = () => sendTemplate(b.dataset.t));
   }
   setSendIcon();
 }
 /* quick send: HQ location and the catalogues, always above the writing box */
 const PIN_IC = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>`;
-const QORD = ["corsage", "lace", "ombre", "stretch", "ombre_dress"], QLAB = { corsage: "الكورساجات بالأسعار", lace: "الفرنش ليس بالأسعار", ombre: "الديجرادية بالأسعار", stretch: "الستريتش بالأسعار", ombre_dress: "الديجرادية على المانيكان" };
+const QORD = ["corsage", "lace", "ombre", "stretch", "ombre_dress"], QLAB = { corsage: "Corsage prices", lace: "French lace prices", ombre: "Ombré prices", stretch: "Stretch prices", ombre_dress: "Ombré on mannequin" };
 function quickItems() {
   const f = (INFO.files || []).slice().sort((a, b) => (QORD.indexOf(a.key) + 99) % 99 - (QORD.indexOf(b.key) + 99) % 99);
-  return [{ a: "pin", l: "لوكيشن المقر", t: "[لوكيشن مبعوت: دبوس المقر على الخريطة]" },
+  return [{ a: "pin", l: "HQ location", t: "[لوكيشن مبعوت: دبوس المقر على الخريطة]" },
     ...f.map((x) => ({ a: "file", key: x.key, l: QLAB[x.key] || x.label, t: `[ملف مبعوت: ${x.label}]` })),
     ...(DESK?.docs || []).map((x) => ({ a: "doc", key: x.key, l: x.label, t: `[ملف مبعوت: ${x.label}]` }))];
 }
@@ -858,7 +866,7 @@ function quickSend(x) {
   if (busy) return;
   const was = TH.msgs.some((m) => m.s !== "customer" && String(m.t).trim() === x.t && Date.now() - new Date(m.at) < 864e5);
   if (!was) return go();
-  sheet(`<h3>${esc(x.l)}</h3><div class="txt">اتبعت للعميل ده قبل كده النهارده. تبعته تاني؟</div><div class="row2"><button class="cta" id="qGo">ابعت تاني</button><button class="ghost" id="qNo">رجوع</button></div>`);
+  sheet(`<h3>${esc(x.l)}</h3><div class="txt">Already sent to this customer today. Send it again?</div><div class="row2"><button class="cta" id="qGo">Send again</button><button class="ghost" id="qNo">Back</button></div>`);
   $("#qNo").onclick = closeLayer; $("#qGo").onclick = () => { closeLayer(); go() };
 }
 function setSendIcon() { const has = txt.value.trim().length > 0; $("#sendBtn").innerHTML = has ? I.sendBig : I.micBig; $("#sendBtn").dataset.mode = has ? "send" : "mic"; $("#camBtn").classList.toggle("hide", has) }
@@ -872,9 +880,9 @@ function sendText() {
 }
 function sendTemplate(name) {
   const t = (INFO.templates || []).find((x) => x.name === name);
-  sheet(`<h3>${esc(t?.label || "رسالة بداية")}</h3><div class="txt" style="white-space:pre-wrap;background:#f0f2f5;border-radius:10px;padding:12px">${esc(t?.text || "")}</div><div class="row2"><button class="cta" id="tGo">ابعت</button><button class="ghost" id="tNo">رجوع</button></div>`);
+  sheet(`<h3>${esc(t?.label || "Opening message")}</h3><div class="txt" style="white-space:pre-wrap;background:#f0f2f5;border-radius:10px;padding:12px">${esc(t?.text || "")}</div><div class="row2"><button class="cta" id="tGo">Send</button><button class="ghost" id="tNo">Back</button></div>`);
   $("#tNo").onclick = closeLayer;
-  $("#tGo").onclick = async () => { closeLayer(); const j = await api({ a: "template", k: OPEN, name }); toast(j.ok ? "اتبعتت" : "ماتبعتتش"); loadThread(false) };
+  $("#tGo").onclick = async () => { closeLayer(); const j = await api({ a: "template", k: OPEN, name }); toast(j.ok ? "Sent" : "Not sent"); loadThread(false) };
 }
 
 /* emoji */
@@ -887,17 +895,17 @@ $("#emoBtn").onclick = () => { const open = $("#emo").classList.toggle("hide") =
 /* attach */
 $("#attBtn").onclick = () => {
   sheet(`<div class="attg">
-    <button id="aDoc"><span class="ci" style="background:#7f66ff">${big(I.doc, 24)}</span>مستند</button>
-    <button id="aCam"><span class="ci" style="background:#ff2e74">${big(I.cam, 24)}</span>كاميرا</button>
-    <button id="aImg"><span class="ci" style="background:#007bfc">${I.img}</span>صور</button>
-    <button id="aCat"><span class="ci" style="background:#00a884">${big(I.doc, 24)}</span>كتالوجات</button>
+    <button id="aDoc"><span class="ci" style="background:#7f66ff">${big(I.doc, 24)}</span>Document</button>
+    <button id="aCam"><span class="ci" style="background:#ff2e74">${big(I.cam, 24)}</span>Camera</button>
+    <button id="aImg"><span class="ci" style="background:#007bfc">${I.img}</span>Photos</button>
+    <button id="aCat"><span class="ci" style="background:#00a884">${big(I.doc, 24)}</span>Catalogues</button>
   </div>`);
   $("#aDoc").onclick = () => { closeLayer(); $("#fDoc").click() };
   $("#aCam").onclick = () => { closeLayer(); $("#fCam").click() };
   $("#aImg").onclick = () => { closeLayer(); $("#fImg").click() };
   $("#aCat").onclick = () => {
     const files = INFO.files || [], k = OPEN;
-    sheet(`<h3>كتالوجات لوفينا</h3><div class="lst">${files.map((f) => `<button class="it" data-f="${esc(f.key)}">${big(I.doc, 22)}<span>${esc(f.label)}</span></button>`).join("") || `<div class="txt">مفيش ملفات</div>`}</div>`);
+    sheet(`<h3>Luvina catalogues</h3><div class="lst">${files.map((f) => `<button class="it" data-f="${esc(f.key)}">${big(I.doc, 22)}<span>${esc(f.label)}</span></button>`).join("") || `<div class="txt">No files</div>`}</div>`);
     $("#layer").querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { closeLayer(); queue(k, `[ملف مبعوت: ${b.textContent.trim()}]`, { a: "file", key: b.dataset.f }) });
   };
 };
@@ -913,7 +921,7 @@ async function shrink(file) {
 async function pickImage(e) {
   const f = e.target.files[0], k = OPEN; e.target.value = ""; if (!f || !k) return;
   const blob = await shrink(f), url = URL.createObjectURL(blob);
-  layer(`<div class="pre"><div class="vh"><button class="ib" id="pX">${I.x}</button></div><img src="${url}" alt=""><div class="pc"><input id="pCap" placeholder="اكتب تعليق"><button class="send" id="pGo">${I.sendBig}</button></div></div>`);
+  layer(`<div class="pre"><div class="vh"><button class="ib" id="pX">${I.x}</button></div><img src="${url}" alt=""><div class="pc"><input id="pCap" dir="auto" placeholder="Add a caption"><button class="send" id="pGo">${I.sendBig}</button></div></div>`);
   $("#pX").onclick = closeLayer;
   $("#pGo").onclick = () => {
     const cap = $("#pCap").value.trim(); closeLayer();
@@ -923,18 +931,18 @@ async function pickImage(e) {
 $("#fImg").onchange = pickImage; $("#fCam").onchange = pickImage;
 $("#fDoc").onchange = async (e) => {
   const f = e.target.files[0], k = OPEN; e.target.value = ""; if (!f || !k) return;
-  if (f.size > 15 * 1024 * 1024) { toast("الملف أكبر من 15 ميجا"); return }
+  if (f.size > 15 * 1024 * 1024) { toast("The file is bigger than 15 MB"); return }
   const mime = f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : "application/octet-stream");
   const isPdf = mime === "application/pdf";
-  sheet(`<h3>تبعت الملف ده؟</h3><div class="txt"><div class="doc" style="pointer-events:none"><span class="di">${esc((f.name.split(".").pop() || "").toUpperCase().slice(0, 4))}</span><span class="dn">${esc(f.name)}<small>${(f.size / 1024 / 1024).toFixed(1)} ميجا</small></span></div>${isPdf ? `<div style="margin-top:10px;font-size:13.5px">لو دي فاتورة العميل من برنامج الفواتير، هنراجعها ونثبّت العميل معاك.</div>` : ""}</div><div class="row2"><button class="cta" id="dGo">ابعت</button><button class="ghost" id="dNo">رجوع</button></div>`);
+  sheet(`<h3>Send this file?</h3><div class="txt"><div class="doc" style="pointer-events:none"><span class="di">${esc((f.name.split(".").pop() || "").toUpperCase().slice(0, 4))}</span><span class="dn">${esc(f.name)}<small>${(f.size / 1024 / 1024).toFixed(1)} MB</small></span></div>${isPdf ? `<div style="margin-top:10px;font-size:13.5px">If this is the customer's invoice from the invoice app, it will be checked and the customer stays with you.</div>` : ""}</div><div class="row2"><button class="cta" id="dGo">Send</button><button class="ghost" id="dNo">Back</button></div>`);
   $("#dNo").onclick = closeLayer;
   $("#dGo").onclick = async () => {
     closeLayer();
     const j = await queue(k, `[ملف مبعوت: ${f.name}]`, { a: "upload", kind: "document", mime, name: f.name }, f);
     if (!j?.ok) return;
-    if (j.proof?.status === "ok") toast(j.proof.already ? "العميل ده ثابت معاك أصلا" : `العميل بقى بتاعك ✓ فاتورة ${j.proof.invoice}`, 4500);
-    else if (j.proof?.status === "pending") toast("الفاتورة اتبعتت. لسه مش ظاهرة في برنامج الفواتير، هنراجعها لوحدها أول ما تظهر.", 5000);
-    else if (j.proof?.status === "mismatch") toast("الفاتورة مش مطابقة: " + j.proof.note, 6500);
+    if (j.proof?.status === "ok") toast(j.proof.already ? "This customer is already yours" : `Customer is now yours ✓ Invoice ${j.proof.invoice}`, 4500);
+    else if (j.proof?.status === "pending") toast("Invoice sent. It is not in the invoice app yet and will be checked automatically once it appears.", 5000);
+    else if (j.proof?.status === "mismatch") toast("The invoice does not match: " + j.proof.note, 6500);
   };
 };
 
@@ -957,7 +965,7 @@ sendBtn.addEventListener("pointerdown", (e) => {
 sendBtn.addEventListener("pointermove", (e) => {
   if (!REC.r || REC.locked || REC.up) return;
   const dx = e.clientX - REC.sx, dy = e.clientY - REC.sy;
-  if (dx > 90) { REC.cancel = true; stopRec(false); toast("اتلغى") }
+  if (dx < -90) { REC.cancel = true; stopRec(false); toast("Cancelled") }
   else if (dy < -70) lockRec();
 });
 const recUp = (sent) => {
@@ -969,24 +977,24 @@ sendBtn.addEventListener("pointerup", () => recUp(true));
 sendBtn.addEventListener("pointercancel", () => recUp(false));
 sendBtn.addEventListener("contextmenu", (e) => e.preventDefault());
 function lockRec() {
-  REC.locked = true; sendBtn.classList.remove("rec"); $("#recHint").textContent = REC.on ? "بيسجّل، دوس السهم للإرسال" : "بنجهّز المايك...";
+  REC.locked = true; sendBtn.classList.remove("rec"); $("#recHint").textContent = REC.on ? "Recording. Tap the arrow to send" : "Preparing mic...";
   if (REC.on) sendBtn.innerHTML = I.sendBig;
-  layer(`<button class="lockh" id="recDel" style="height:48px" aria-label="إلغاء الفويس">${I.trash}</button>`); $("#recDel").onclick = () => { REC.cancel = true; stopRec(false) };
+  layer(`<button class="lockh" id="recDel" style="height:48px" aria-label="Cancel voice message">${I.trash}</button>`); $("#recDel").onclick = () => { REC.cancel = true; stopRec(false) };
 }
 async function startRec() {
-  if (!window.Recorder || !Recorder.isRecordingSupported()) { pushNote("mic_unsupported"); toast("المتصفح ده مش بيسجل فويس. افتح لوفينا من Chrome", 5000); return }
+  if (!window.Recorder || !Recorder.isRecordingSupported()) { pushNote("mic_unsupported"); toast("This browser cannot record voice. Open Luvina in Chrome", 5000); return }
   let r;
   try { r = new Recorder({ encoderPath: "vendor/encoderWorker.min.js", encoderApplication: 2048, encoderSampleRate: 48000, numberOfChannels: 1, streamPages: false }) }
   catch (e) { return micFail(e) }
   REC.r = r; REC.k = OPEN; REC.chunks = null; r.initialize?.catch(() => {});
   r.ondataavailable = (buf) => { REC.chunks = buf };
-  $("#pillc").classList.add("hide"); $("#recbar").classList.remove("hide"); $("#recT").textContent = "0:00"; $("#recHint").textContent = "بنجهّز المايك...";
+  $("#pillc").classList.add("hide"); $("#recbar").classList.remove("hide"); $("#recT").textContent = "0:00"; $("#recHint").textContent = "Preparing mic...";
   try { await r.start() } catch (e) { closeRec(r); if (REC.r !== r) return; resetRec(); return micFail(e) }
   if (REC.r !== r) { r.stop().catch(() => {}); closeRec(r); return }
   REC.on = true; REC.t0 = Date.now(); clearInterval(REC.timer);
   REC.timer = setInterval(() => $("#recT").textContent = fmtDur((Date.now() - REC.t0) / 1000), 300);
   if (REC.up || REC.locked) lockRec();
-  else { sendBtn.classList.add("rec"); $("#recHint").textContent = "‹ اسحب عشان تلغي"; layer(`<div class="lockh">${I.lock}</div>`) }
+  else { sendBtn.classList.add("rec"); $("#recHint").textContent = "‹ Slide to cancel"; layer(`<div class="lockh">${I.lock}</div>`) }
   navigator.vibrate?.(30);
 }
 function resetRec() {
@@ -1003,44 +1011,44 @@ async function stopRec(send) {
   await Promise.race([done, new Promise((res) => setTimeout(res, 5000))]); closeRec(r);
   if (!send || REC.cancel) return;
   const blob = REC.chunks ? new Blob([REC.chunks], { type: "audio/ogg" }) : null;
-  if (!blob || blob.size < 1000) { pushNote("mic_empty", { message: String(blob?.size ?? "none") }); toast("الفويس ماتسجلش، سجّله تاني", 4000); return }
+  if (!blob || blob.size < 1000) { pushNote("mic_empty", { message: String(blob?.size ?? "none") }); toast("Voice message not recorded. Record it again", 4000); return }
   if (k) queue(k, "[فويس مبعوت]", { a: "upload", kind: "audio", mime: "audio/ogg", name: "voice.ogg" }, blob);
 }
 async function micFail(e) {
   pushNote("mic_fail", e);
   const n = e?.name || "";
-  if (n === "NotReadableError" || n === "AbortError") return toast("المايك مشغول في مكالمة أو أبلكيشن تاني. اقفله وجرّب", 5000);
-  if (n === "NotFoundError") return toast("مفيش مايك شغال على الجهاز ده", 5000);
-  if (n !== "NotAllowedError" && n !== "SecurityError") return toast("التسجيل مافتحش. اتأكد من النت وجرّب تاني", 5000);
+  if (n === "NotReadableError" || n === "AbortError") return toast("The mic is in use by a call or another app. Close it and try again", 5000);
+  if (n === "NotFoundError") return toast("No working mic on this device", 5000);
+  if (n !== "NotAllowedError" && n !== "SecurityError") return toast("Recording did not start. Check the internet and try again", 5000);
   let st = ""; try { st = (await navigator.permissions.query({ name: "microphone" })).state } catch (x) {}
-  if (st === "prompt") return toast("دوس على المايك تاني، ولما يظهر السؤال اختار «سماح»", 5000);
-  const steps = IOS ? ["افتح إعدادات الآيفون، وبعدها Safari، وبعدها الميكروفون.", "اختار «سماح».", "اقفل لوفينا وافتحها تاني، ودوس على المايك."]
-    : ["افتح إعدادات الموبايل، التطبيقات، Chrome، الأذونات، الميكروفون، واختار «السماح».", "افتح luvinatex.com/team/inbox من Chrome نفسه، ودوس العلامة اللي جنب العنوان فوق، الأذونات، وشغّل الميكروفون.", "اقفل لوفينا وافتحها تاني، ودوس على المايك."];
-  sheet(`<h3>المايك مقفول للوفينا</h3><div class="txt" style="line-height:2">${steps.map((x, i) => `${i + 1}. ${x}`).join("<br>")}</div>`);
+  if (st === "prompt") return toast("Tap the mic again and choose “Allow” when asked", 5000);
+  const steps = IOS ? ["Open iPhone Settings, then Safari, then Microphone.", "Choose “Allow”.", "Close Luvina, open it again, then tap the mic."]
+    : ["Open phone Settings, Apps, Chrome, Permissions, Microphone, and choose “Allow”.", "Open luvinatex.com/team/inbox in Chrome, tap the icon next to the address, then Permissions, and turn on Microphone.", "Close Luvina, open it again, then tap the mic."];
+  sheet(`<h3>The mic is blocked for Luvina</h3><div class="txt" style="line-height:2">${steps.map((x, i) => `${i + 1}. ${x}`).join("<br>")}</div>`);
 }
 
 /* chat menu */
 $("#cMenu").onclick = () => {
   const items = [];
   const c = CHATS.find((x) => x.k === OPEN);
-  if (c) items.push([c.pinned ? "إلغاء التثبيت" : "تثبيت المحادثة", () => pref(OPEN, { pin: !c.pinned })], [c.archived ? "إلغاء الأرشفة" : "أرشفة", () => pref(OPEN, { archive: !c.archived })]);
+  if (c) items.push([c.pinned ? "Unpin chat" : "Pin chat", () => pref(OPEN, { pin: !c.pinned })], [c.archived ? "Unarchive chat" : "Archive chat", () => pref(OPEN, { archive: !c.archived })]);
   if (INFO.me.mgr) {
-    items.push(["نقل لسيلز تاني", transferSheet]);
-    items.push([TH?.bot_off ? "رجّع المحادثة للبوت" : "وقّف البوت في المحادثة دي", async () => { const j = await api({ a: "bot", k: OPEN, on: !!TH?.bot_off }); toast(j.ok ? (j.bot_off ? "البوت مش هيرد هنا تاني" : "البوت رجع يرد هنا") : "ماتحفظش"); loadThread(false) }]);
-    items.push([TH?.claim?.locked ? "فك تثبيت العميل" : "ثبّت العميل مع السيلز", async () => { const j = await api({ a: "lock", k: OPEN, on: !TH?.claim?.locked }); toast(j.ok ? "اتحفظ" : "ماتحفظش"); loadThread(false) }]);
+    items.push(["Transfer to another rep", transferSheet]);
+    items.push([TH?.bot_off ? "Return chat to the bot" : "Stop the bot in this chat", async () => { const j = await api({ a: "bot", k: OPEN, on: !!TH?.bot_off }); toast(j.ok ? (j.bot_off ? "The bot will not reply here" : "The bot is replying here again") : "Not saved"); loadThread(false) }]);
+    items.push([TH?.claim?.locked ? "Unlock customer" : "Lock customer to this rep", async () => { const j = await api({ a: "lock", k: OPEN, on: !TH?.claim?.locked }); toast(j.ok ? "Saved" : "Not saved"); loadThread(false) }]);
   }
-  menu(items);
+  menu(items, "inchat");
 };
 $("#who").onclick = () => {
   if (!TH) return;
   const c = TH.claim;
   sheet(`<div style="text-align:center;padding:4px 20px 10px"><span class="av" style="width:96px;height:96px;flex-basis:96px;margin:0 auto 10px">${I.person}</span><h3 style="margin:0">${esc(TH.name)}</h3><div class="num" style="color:var(--soft);margin-top:4px">${esc(TH.phone)}</div></div>
-    <div class="txt" style="text-align:center">${TH.rep_name ? `مع ${esc(TH.rep_name)}<br>` : ""}${c?.locked ? `عميل ثابت ✓${c.invoice ? ` بفاتورة ${esc(c.invoice)}` : ""}` : c ? daysTxt(c.days_left) + " عشان يتثبت" : ""}${TH.ad ? `<br>جه من إعلان: ${esc(String(TH.ad).slice(0, 90))}` : ""}</div>`);
+    <div class="txt" style="text-align:center">${TH.rep_name ? `With ${iso(esc(TH.rep_name))}<br>` : ""}${c?.locked ? `Locked customer ✓${c.invoice ? ` with invoice ${esc(c.invoice)}` : ""}` : c ? daysTxt(c.days_left) + " to keep this customer" : ""}${TH.ad ? `<br>From ad: ${esc(String(TH.ad).slice(0, 90))}` : ""}</div>`);
 };
 function transferSheet() {
   const reps = (INFO.reps || []).filter((r) => r.active && r.u !== TH?.rep);
-  sheet(`<h3>تنقل العميل لمين؟</h3><div class="lst">${reps.map((r) => `<button class="it" data-u="${esc(r.u)}">${avatar(true)}<span>${esc(r.name)}</span></button>`).join("")}</div>`);
-  $("#layer").querySelectorAll("[data-u]").forEach((b) => b.onclick = async () => { closeLayer(); const j = await api({ a: "transfer", k: OPEN, to: b.dataset.u }); toast(j.ok ? "اتنقل" : "ماتنقلش"); loadThread(false) });
+  sheet(`<h3>Transfer this customer to</h3><div class="lst">${reps.map((r) => `<button class="it" data-u="${esc(r.u)}">${avatar(true)}<span>${esc(r.name)}</span></button>`).join("")}</div>`);
+  $("#layer").querySelectorAll("[data-u]").forEach((b) => b.onclick = async () => { closeLayer(); const j = await api({ a: "transfer", k: OPEN, to: b.dataset.u }); toast(j.ok ? "Transferred" : "Not transferred"); loadThread(false) });
 }
 
 /* ---------- board (managers) ---------- */
@@ -1049,40 +1057,40 @@ async function loadBoard() {
   $("#pane").innerHTML = `<div class="empty"><div class="spin" style="margin:0 auto"></div></div>`;
   const j = await api({ a: "board" });
   if (TAB !== "board") return;
-  if (j.error) { $("#pane").innerHTML = `<div class="empty">حصلت مشكلة</div>`; return }
+  if (j.error) { $("#pane").innerHTML = `<div class="empty">Something went wrong</div>`; return }
   const reps = j.reps || [];
-  const inv = (n) => n === 0 ? "مفيش فواتير" : n === 1 ? "فاتورة" : n === 2 ? "فاتورتين" : n <= 10 ? `${n} فواتير` : `${n} فاتورة`;
-  let h = `<div class="sec">التوزيع والمبيعات (آخر 30 يوم)</div><div class="cards">`;
-  h += reps.map((r) => `<div class="card"><h4><span class="st ${r.available && r.in_rotation ? "on" : ""}"></span>${esc(r.name)}${r.manager ? ` <span class="tagd ok">مديرة</span>` : ""}</h4>
+  const inv = (n) => n === 0 ? "No invoices" : n === 1 ? "1 invoice" : `${n ?? 0} invoices`;
+  let h = `<div class="sec">Leads and sales (last 30 days)</div><div class="cards">`;
+  h += reps.map((r) => `<div class="card"><h4><span class="st ${r.available && r.in_rotation ? "on" : ""}"></span>${esc(r.name)}${r.manager ? ` <span class="tagd ok">Manager</span>` : ""}</h4>
     <div class="stats">
-      <div class="stt"><b>${r.new_today}</b><span>جداد النهارده</span></div>
-      <div class="stt"><b>${r.new_7d}</b><span>جداد الأسبوع</span></div>
-      <div class="stt ${r.waiting ? "warn" : ""}"><b>${r.waiting}</b><span>مستنيين رد</span></div>
-      <div class="stt"><b>${r.owned}</b><span>كل عملاؤه</span></div>
-      <div class="stt"><b>${r.avg_first_reply_min ?? "—"}</b><span>دقايق لأول رد</span></div>
+      <div class="stt"><b>${r.new_today}</b><span>New today</span></div>
+      <div class="stt"><b>${r.new_7d}</b><span>New this week</span></div>
+      <div class="stt ${r.waiting ? "warn" : ""}"><b>${r.waiting}</b><span>Waiting for reply</span></div>
+      <div class="stt"><b>${r.owned}</b><span>All customers</span></div>
+      <div class="stt"><b>${r.avg_first_reply_min ?? "—"}</b><span>Mins to first reply</span></div>
       <div class="stt"><b class="num">${Number(r.sales_30d || 0).toLocaleString("en-US")}</b><span>${inv(r.invoices_30d)}</span></div>
     </div>
     ${INFO.me.admin ? `<div style="margin-top:8px">
-      <div class="tg">بياخد عملاء جداد بالدور<span class="sw ${r.in_rotation ? "on" : ""}" data-u="${esc(r.u)}" data-f="in_rotation"></span></div>
-      <div class="tg">متاح دلوقتي<span class="sw ${r.available ? "on" : ""}" data-u="${esc(r.u)}" data-f="available"></span></div>
-      <div class="tg">يشوف كل المحادثات<span class="sw ${r.manager ? "on" : ""}" data-u="${esc(r.u)}" data-f="manager"></span></div></div>` : ""}
+      <div class="tg">Gets new customers in turn<span class="sw ${r.in_rotation ? "on" : ""}" data-u="${esc(r.u)}" data-f="in_rotation"></span></div>
+      <div class="tg">Available now<span class="sw ${r.available ? "on" : ""}" data-u="${esc(r.u)}" data-f="available"></span></div>
+      <div class="tg">Sees all chats<span class="sw ${r.manager ? "on" : ""}" data-u="${esc(r.u)}" data-f="manager"></span></div></div>` : ""}
   </div>`).join("");
-  h += `</div><div class="sec">مين اتحول لمين</div><div class="lst" id="moves"><div class="empty"><div class="spin" style="margin:0 auto"></div></div></div>`;
-  if (INFO.me.admin) h += `<div class="sec">التشغيل</div><div class="cards"><div class="card">
-    <div class="tg">توزيع كل العملاء الجداد<span class="sw ${INFO.settings.mode === "live" ? "on" : ""}" id="liveSw"></span></div>
-    <div style="font-size:13px;color:var(--soft)">وهو مقفول، بيتوزع بس أرقام التجربة دي:</div>
+  h += `</div><div class="sec">Transfers</div><div class="lst" id="moves"><div class="empty"><div class="spin" style="margin:0 auto"></div></div></div>`;
+  if (INFO.me.admin) h += `<div class="sec">Operation</div><div class="cards"><div class="card">
+    <div class="tg">Assign all new customers<span class="sw ${INFO.settings.mode === "live" ? "on" : ""}" id="liveSw"></span></div>
+    <div style="font-size:13px;color:var(--soft)">When off, only these test numbers are assigned:</div>
     <input class="in num" id="tnums" style="margin-top:10px;text-align:left" value="${esc((INFO.settings.test_numbers || []).map((x) => "0" + String(x).slice(2)).join(", "))}">
-    <button class="ghost" id="tnSave">احفظ أرقام التجربة</button></div></div>`;
+    <button class="ghost" id="tnSave">Save test numbers</button></div></div>`;
   $("#pane").innerHTML = h;
   loadMoves();
-  $("#pane").querySelectorAll(".sw[data-u]").forEach((s) => s.onclick = async () => { const on = !s.classList.contains("on"); s.classList.toggle("on", on); const j = await api({ a: "rep", target: s.dataset.u, [s.dataset.f]: on }); if (!j.ok) { s.classList.toggle("on", !on); toast("ماتحفظش") } });
+  $("#pane").querySelectorAll(".sw[data-u]").forEach((s) => s.onclick = async () => { const on = !s.classList.contains("on"); s.classList.toggle("on", on); const j = await api({ a: "rep", target: s.dataset.u, [s.dataset.f]: on }); if (!j.ok) { s.classList.toggle("on", !on); toast("Not saved") } });
   const ls = $("#liveSw"); if (ls) ls.onclick = () => {
     const on = INFO.settings.mode !== "live";
-    sheet(`<h3>${on ? "تشغّل التوزيع على كل العملاء الجداد؟" : "ترجّع لوضع التجربة؟"}</h3><div class="txt">${on ? "من اللحظة دي كل عميل جديد يكتب على رقم لوفينا هيتسجل على سيلز بالدور، والبوت هيسكت في أي محادثة يسلّمها للسيلز." : "العملاء الجداد هيبطلوا يتوزعوا، واللي اتوزعوا هيفضلوا مع أصحابهم."}</div><div class="row2"><button class="cta" id="mGo">${on ? "شغّل" : "رجّع للتجربة"}</button><button class="ghost" id="mNo">رجوع</button></div>`);
+    sheet(`<h3>${on ? "Assign all new customers?" : "Go back to test mode?"}</h3><div class="txt">${on ? "From now on, every new customer who writes to the Luvina number is assigned to a rep in turn, and the bot stays silent in any chat it hands over." : "New customers will no longer be assigned. Those already assigned stay with their reps."}</div><div class="row2"><button class="cta" id="mGo">${on ? "Turn on" : "Back to test mode"}</button><button class="ghost" id="mNo">Back</button></div>`);
     $("#mNo").onclick = closeLayer;
-    $("#mGo").onclick = async () => { closeLayer(); const j = await api({ a: "mode", mode: on ? "live" : "test" }); if (j.ok) { INFO.settings.mode = on ? "live" : "test"; toast(on ? "التوزيع شغال على كل العملاء" : "رجع لوضع التجربة") } loadBoard() };
+    $("#mGo").onclick = async () => { closeLayer(); const j = await api({ a: "mode", mode: on ? "live" : "test" }); if (j.ok) { INFO.settings.mode = on ? "live" : "test"; toast(on ? "All new customers are now assigned" : "Back in test mode") } loadBoard() };
   };
-  const tn = $("#tnSave"); if (tn) tn.onclick = async () => { const nums = $("#tnums").value.split(/[,،\s]+/).filter(Boolean); const j = await api({ a: "mode", test_numbers: nums }); if (j.ok) { INFO = await api({ a: "me" }); toast("اتحفظت"); loadBoard() } };
+  const tn = $("#tnSave"); if (tn) tn.onclick = async () => { const nums = $("#tnums").value.split(/[,،\s]+/).filter(Boolean); const j = await api({ a: "mode", test_numbers: nums }); if (j.ok) { INFO = await api({ a: "me" }); toast("Saved"); loadBoard() } };
 }
 
 /* who moved to whom: the last handovers, newest first (managers and follow-up staff) */
@@ -1090,12 +1098,12 @@ async function loadMoves() {
   const el = $("#moves"); if (!el) return;
   let j; try { j = await api({ a: "moves" }) } catch (e) { j = { error: "net" } }
   if (!document.contains(el)) return;
-  if (j.error) { el.innerHTML = `<div class="empty">التحويلات مافتحتش، جرّب تاني</div>`; return }
-  const when = (t) => new Date(t).toLocaleString("ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
-  const line = (m) => m.reason === "new" ? `عميل جديد، راح لـ ${m.to}`
-    : m.reason === "outreach" ? `${m.to} بدأ المحادثة`
-    : `${m.from ? `من ${m.from} ` : ""}لـ ${m.to}${m.reason === "transfer" ? (m.by ? `، نقله ${m.by}` : "") : m.reason === "expired" ? "، عدّت المدة من غير فاتورة" : m.reason === "reassign_new" ? "، ماحدش رد عليه ساعة" : ""}`;
-  el.innerHTML = (j.moves || []).map((m) => `<button class="it" data-k="${esc(m.k || "")}">${avatar(true)}<span>${esc(m.name)}<small>${esc(line(m))}</small><small>${esc(when(m.at))}</small></span></button>`).join("") || `<div class="empty">مفيش تحويلات</div>`;
+  if (j.error) { el.innerHTML = `<div class="empty">Could not load transfers. Try again</div>`; return }
+  const when = (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Africa/Cairo", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+  const line = (m) => m.reason === "new" ? `New customer, assigned to ${iso(m.to)}`
+    : m.reason === "outreach" ? `${iso(m.to)} started the chat`
+    : `${m.from ? `From ${iso(m.from)} to ` : "To "}${iso(m.to)}${m.reason === "transfer" ? (m.by ? `, moved by ${iso(m.by)}` : "") : m.reason === "expired" ? ", time ended with no invoice" : m.reason === "reassign_new" ? ", no reply for an hour" : ""}`;
+  el.innerHTML = (j.moves || []).map((m) => `<button class="it" data-k="${esc(m.k || "")}">${avatar(true)}<span>${esc(m.name)}<small>${esc(line(m))}</small><small>${esc(when(m.at))}</small></span></button>`).join("") || `<div class="empty">No transfers</div>`;
   el.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { if (b.dataset.k) openChat(b.dataset.k) });
 }
 
@@ -1105,13 +1113,13 @@ function renderSettings() {
   const push = PUSH === "on";
   $("#pane").innerHTML = `<div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)"><span class="av" style="width:64px;height:64px;flex-basis:64px">${I.person}</span><div><b style="font-size:19px;font-weight:500">${esc(INFO.me.name)}</b><div style="color:var(--soft);font-size:14px" dir="ltr">${esc(INFO.me.u)}</div></div></div>
   <div class="lst">
-    <div class="it">${I.users}<span style="flex:1">متاح لعملاء جداد<small>${INFO.me.available ? "العملاء الجداد بيوصلولك بالدور" : "مش هيوصلك عملاء جداد لحد ما ترجع متاح"}</small></span><span class="sw ${INFO.me.available ? "on" : ""}" id="avSw"></span></div>
-    <button class="it" id="sPush">${I.bell}<span>التنبيهات<small>${push ? "شغالة على الجهاز ده. دوس عشان تجرّبها" : PUSH ? PUSH_TXT[PUSH] : "بنتأكد من حالتها..."}</small></span></button>
-    <button class="it" id="sInstall">${I.phone}<span>نزّل الأبلكيشن على الموبايل<small>عشان يفتح زي أي أبلكيشن وتوصلك التنبيهات</small></span></button>
-    <button class="it" id="sOut" style="color:var(--red)">${I.out}<span>خروج</span></button>
+    <div class="it">${I.users}<span style="flex:1">Available for new customers<small>${INFO.me.available ? "New customers reach you in turn" : "No new customers until you are available again"}</small></span><span class="sw ${INFO.me.available ? "on" : ""}" id="avSw"></span></div>
+    <button class="it" id="sPush">${I.bell}<span>Notifications<small>${push ? "On for this device. Tap to test" : PUSH ? PUSH_TXT[PUSH] : "Checking..."}</small></span></button>
+    <button class="it" id="sInstall">${I.phone}<span>Install the app on your phone<small>Opens like any app and sends you notifications</small></span></button>
+    <button class="it" id="sOut" style="color:var(--red)">${I.out}<span>Log out</span></button>
   </div>`;
-  $("#avSw").onclick = async () => { const on = !INFO.me.available; const j = await api({ a: "available", on }); if (j.ok) { INFO.me.available = on; toast(on ? "هتوصلك عملاء جداد بالدور" : "مش هتوصلك عملاء جداد لحد ما ترجع متاح"); renderSettings() } };
-  $("#sPush").onclick = async () => { if (push) { const j = await api({ a: "push_test" }); toast(j.ok ? "بعتنالك تنبيه تجربة" : "التنبيه ماوصلش") } else enablePush() };
+  $("#avSw").onclick = async () => { const on = !INFO.me.available; const j = await api({ a: "available", on }); if (j.ok) { INFO.me.available = on; toast(on ? "New customers will reach you in turn" : "No new customers until you are available again"); renderSettings() } };
+  $("#sPush").onclick = async () => { if (push) { const j = await api({ a: "push_test" }); toast(j.ok ? "Test notification sent" : "The notification did not arrive") } else enablePush() };
   $("#sInstall").onclick = installHelp;
   $("#sOut").onclick = logout;
 }
@@ -1120,9 +1128,9 @@ window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); INST
 function installHelp() {
   if (INSTALL_EVT) { INSTALL_EVT.prompt(); INSTALL_EVT = null; return }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  sheet(`<h3>نزّل الأبلكيشن</h3><div class="txt">${ios
-    ? "على الآيفون: افتح الصفحة دي في Safari، دوس على زرار المشاركة تحت، وبعدين «إضافة إلى الشاشة الرئيسية». هتظهر أيقونة لوفينا وتفتح زي أي أبلكيشن، والتنبيهات تشتغل."
-    : "على الأندرويد: افتح الصفحة دي في Chrome، دوس على النقط التلاتة فوق، وبعدين «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»."}</div><div class="row2"><button class="ghost" id="iOk">تمام</button></div>`);
+  sheet(`<h3>Install the app</h3><div class="txt">${ios
+    ? "On iPhone: open this page in Safari, tap the Share button, then “Add to Home Screen”. The Luvina icon will appear and open like any app, with notifications."
+    : "On Android: open this page in Chrome, tap the three dots at the top, then “Install app” or “Add to Home screen”."}</div><div class="row2"><button class="ghost" id="iOk">OK</button></div>`);
   $("#iOk").onclick = closeLayer;
 }
 
@@ -1133,9 +1141,9 @@ function b64u(s) { const p = "=".repeat((4 - s.length % 4) % 4), b = atob((s + p
 // notifications work, and "granted" when no subscription was ever saved.
 let PUSH = null, pushRun = null, pushAt = 0;
 const PUSH_TXT = {
-  off: "التنبيهات مقفولة على الجهاز ده. دوس عشان تشغّلها",
-  denied: "التنبيهات ممنوعة من إعدادات الموبايل",
-  install: "التنبيهات على الآيفون بتشتغل من أيقونة لوفينا على الشاشة الرئيسية، مش من Safari",
+  off: "Notifications are off on this device. Tap to turn them on",
+  denied: "Notifications are blocked in the phone settings",
+  install: "On iPhone, notifications work from the Luvina icon on the Home Screen, not from Safari",
 };
 const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
 const within = (p, ms, name) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(name)), ms))]);
@@ -1146,10 +1154,10 @@ function pushGate() {
   let el = $("#pushGate");
   if (!ME || !PUSH || PUSH === "on" || gateSkip) { el?.remove(); return }
   if (!el) { el = document.createElement("div"); el.id = "pushGate"; el.style.cssText = "position:fixed;inset:0;z-index:35;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;text-align:center"; document.body.appendChild(el) }
-  const how = PUSH === "install" ? "افتح الصفحة دي في Safari، دوس زرار المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية». بعدها افتح لوفينا من الأيقونة الجديدة."
-    : PUSH === "denied" ? (IOS ? "افتح إعدادات الآيفون، الإشعارات، لوفينا، وشغّل «السماح بالإشعارات». وبعدها ارجع هنا." : "دوس على أيقونة لوفينا دوسة طويلة، معلومات التطبيق، الإشعارات، وشغّلها. وبعدها ارجع هنا.")
-    : "عشان يوصلك كل عميل جديد وكل رسالة أول ما تيجي. دوس الزرار، وبعدين «سماح».";
-  el.innerHTML = `<span style="color:var(--green-d)">${big(I.bell, 64)}</span><b style="font-size:22px">شغّل الإشعارات</b><div style="font-size:16px;line-height:1.9;color:var(--soft);max-width:330px">${how}</div>${PUSH === "install" ? "" : `<button id="gateOn" style="background:var(--green-d);color:#fff;border-radius:28px;padding:15px 44px;font-size:18px">${PUSH === "denied" ? "شغّلتها، جرّب تاني" : "شغّل الإشعارات"}</button>`}${PUSH !== "off" || gateTried ? `<button id="gateSkip" style="color:var(--soft);font-size:14px;padding:8px">كمّل دلوقتي من غير إشعارات</button>` : ""}`;
+  const how = PUSH === "install" ? "Open this page in Safari, tap the Share button, then “Add to Home Screen”. Then open Luvina from the new icon."
+    : PUSH === "denied" ? (IOS ? "Open iPhone Settings, Notifications, Luvina, and turn on “Allow Notifications”. Then come back here." : "Press and hold the Luvina icon, open App info, then Notifications, and turn them on. Then come back here.")
+    : "Get every new customer and message right away. Tap the button, then “Allow”.";
+  el.innerHTML = `<span style="color:var(--green-d)">${big(I.bell, 64)}</span><b style="font-size:22px">Turn on notifications</b><div style="font-size:16px;line-height:1.9;color:var(--soft);max-width:330px">${how}</div>${PUSH === "install" ? "" : `<button id="gateOn" style="background:var(--green-d);color:#fff;border-radius:28px;padding:15px 44px;font-size:18px">${PUSH === "denied" ? "I turned them on, try again" : "Turn on notifications"}</button>`}${PUSH !== "off" || gateTried ? `<button id="gateSkip" style="color:var(--soft);font-size:14px;padding:8px">Continue without notifications for now</button>` : ""}`;
   $("#gateOn") && ($("#gateOn").onclick = async (e) => { e.currentTarget.disabled = true; await enablePush(); gateTried = true; pushGate() });
   $("#gateSkip") && ($("#gateSkip").onclick = () => { gateSkip = true; pushGate() });
 }
@@ -1182,14 +1190,14 @@ function syncPush() {
   })().finally(() => { pushRun = null });
 }
 async function enablePush() {
-  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) { installHelp(); toast("على الآيفون، التنبيهات بتشتغل بعد ما تنزّل الأبلكيشن على الشاشة الرئيسية", 5000); return }
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) { installHelp(); toast("On iPhone, notifications work after you add the app to the Home Screen", 5000); return }
   try {
     const perm = await Notification.requestPermission();
     if (perm !== "granted") {
       pushNote("perm_" + perm); setPush(perm === "denied" ? "denied" : "off");
-      toast(perm === "denied" ? (IOS ? "افتح إعدادات الآيفون، الإشعارات، لوفينا، وشغّل السماح بالإشعارات" : "اسمح بالإشعارات للموقع من إعدادات المتصفح") : "لازم تدوس «سماح» لما الموبايل يسألك", 6000); return;
+      toast(perm === "denied" ? (IOS ? "Open iPhone Settings, Notifications, Luvina, and allow notifications" : "Allow notifications for this site in the browser settings") : "Tap “Allow” when your phone asks", 6000); return;
     }
-    toast("بنشغّل التنبيهات...", 12000);
+    toast("Turning on notifications...", 12000);
     const reg = await swReg(), opt = { userVisibleOnly: true, applicationServerKey: b64u(INFO.vapid) };
     let sub = await within(reg.pushManager.getSubscription(), 8000, "getsub_timeout");
     if (!sub) {
@@ -1198,8 +1206,8 @@ async function enablePush() {
     }
     await savePush(sub);
     const t = await api({ a: "push_test" });
-    toast(t.ok ? "التنبيهات اتفعّلت، وبعتنالك تنبيه تجربة" : "التنبيهات اتسجّلت، بس تنبيه التجربة ماوصلش", 5000);
-  } catch (e) { pushNote("enable", e); setPush("off"); toast("التنبيهات ماتفعّلتش: " + (e?.message || e?.name || ""), 7000) }
+    toast(t.ok ? "Notifications are on. A test one was sent" : "Notifications are set, but the test one did not arrive", 5000);
+  } catch (e) { pushNote("enable", e); setPush("off"); toast("Notifications could not be turned on: " + (e?.message || e?.name || ""), 7000) }
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && ME && INFO && Date.now() - pushAt > 60000) syncPush() });
 
@@ -1208,7 +1216,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && ME
 function openSide() {
   const w = 440, h = screen.availHeight, l = (screen.availLeft || 0) + screen.availWidth - w, t = screen.availTop || 0;
   const win = window.open(location.origin + location.pathname, "luvina_inbox", `popup=yes,width=${w},height=${h},left=${l},top=${t}`);
-  if (!win) { toast("المتصفح منع الشباك. اسمح بالـ pop-ups للموقع ده وجرّب تاني", 5000); return }
+  if (!win) { toast("The browser blocked the window. Allow pop-ups for this site and try again", 5000); return }
   try { win.moveTo(l, t); win.resizeTo(w, h) } catch (e) {}
   LS.set("lv_side", 1);
   setTimeout(() => { try { window.close() } catch (e) {} }, 600);
@@ -1217,7 +1225,7 @@ function openSide() {
 async function pcInstall() {
   if (INSTALL_EVT) {
     const e = INSTALL_EVT; INSTALL_EVT = null;
-    try { await e.prompt(); const c = await e.userChoice; if (c && c.outcome === "accepted") { toast("لوفينا اتنزّلت على الكمبيوتر وهتفتح في شباكها", 5000); return } } catch (x) {}
+    try { await e.prompt(); const c = await e.userChoice; if (c && c.outcome === "accepted") { toast("Luvina is installed and will open in its own window", 5000); return } } catch (x) {}
     return;
   }
   openSide();
