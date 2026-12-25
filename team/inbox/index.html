@@ -938,50 +938,85 @@ $("#fDoc").onchange = async (e) => {
   };
 };
 
-/* voice note: hold the mic to record, slide to cancel, slide up to lock */
-const REC = { r: null, t0: 0, timer: null, locked: false, cancel: false, sx: 0, sy: 0, chunks: null };
+/* voice note, like WhatsApp: hold to record and release to send, or one tap to record hands-free and tap again to send.
+   Slide to cancel, slide up to lock. Nothing fails in silence: every failure tells the rep why and leaves a line in the log. */
+const REC = { r: null, k: null, on: false, up: false, first: false, t0: 0, timer: null, locked: false, cancel: false, sx: 0, sy: 0, chunks: null };
 const sendBtn = $("#sendBtn");
-sendBtn.addEventListener("click", () => { if (sendBtn.dataset.mode === "send") sendText(); else if (REC.locked && REC.r) stopRec(true) });
+sendBtn.addEventListener("click", () => {
+  if (sendBtn.dataset.mode === "send") return sendText();
+  if (REC.first) { REC.first = false; return }  // the click that belongs to the touch that started this recording
+  if (REC.locked && REC.r && REC.on) stopRec(true);
+});
 sendBtn.addEventListener("pointerdown", (e) => {
-  if (sendBtn.dataset.mode !== "mic" || REC.r) return;
-  e.preventDefault(); REC.sx = e.clientX; REC.sy = e.clientY; REC.cancel = false; REC.locked = false;
+  REC.first = false;
+  if (sendBtn.dataset.mode !== "mic" || REC.r || !OPEN) return;
+  e.preventDefault(); REC.first = true; REC.sx = e.clientX; REC.sy = e.clientY; REC.cancel = false; REC.locked = false; REC.up = false; REC.on = false;
   try { sendBtn.setPointerCapture(e.pointerId) } catch (x) {}
   startRec();
 });
 sendBtn.addEventListener("pointermove", (e) => {
-  if (!REC.r || REC.locked) return;
+  if (!REC.r || REC.locked || REC.up) return;
   const dx = e.clientX - REC.sx, dy = e.clientY - REC.sy;
   if (dx > 90) { REC.cancel = true; stopRec(false); toast("اتلغى") }
-  else if (dy < -70) {
-    REC.locked = true; $("#recHint").textContent = "مقفول، دوس عشان تبعت"; sendBtn.classList.remove("rec"); sendBtn.innerHTML = I.sendBig;
-    layer(`<button class="lockh" id="recDel" style="height:48px">${I.trash}</button>`); $("#recDel").onclick = () => { REC.cancel = true; stopRec(false) };
-  }
+  else if (dy < -70) lockRec();
 });
-sendBtn.addEventListener("pointerup", () => { if (REC.r && !REC.locked && !REC.cancel) stopRec(Date.now() - REC.t0 > 700) });
-sendBtn.addEventListener("pointercancel", () => { if (REC.r && !REC.locked) stopRec(false) });
+const recUp = (sent) => {
+  if (!REC.r || REC.locked || REC.cancel) return;
+  if (!REC.on) { REC.up = true; return }              // the mic is still opening: carry on hands-free once it does
+  if (sent && Date.now() - REC.t0 > 700) stopRec(true); else lockRec();
+};
+sendBtn.addEventListener("pointerup", () => recUp(true));
+sendBtn.addEventListener("pointercancel", () => recUp(false));
+sendBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+function lockRec() {
+  REC.locked = true; sendBtn.classList.remove("rec"); $("#recHint").textContent = REC.on ? "بيسجّل، دوس السهم للإرسال" : "بنجهّز المايك...";
+  if (REC.on) sendBtn.innerHTML = I.sendBig;
+  layer(`<button class="lockh" id="recDel" style="height:48px" aria-label="إلغاء الفويس">${I.trash}</button>`); $("#recDel").onclick = () => { REC.cancel = true; stopRec(false) };
+}
 async function startRec() {
-  if (!window.Recorder || !Recorder.isRecordingSupported()) { toast("الموبايل ده مش بيسجل فويس من هنا"); return }
-  const r = new Recorder({ encoderPath: "vendor/encoderWorker.min.js", encoderApplication: 2048, encoderSampleRate: 48000, numberOfChannels: 1, streamPages: false });
-  REC.r = r; REC.chunks = null;
+  if (!window.Recorder || !Recorder.isRecordingSupported()) { pushNote("mic_unsupported"); toast("المتصفح ده مش بيسجل فويس. افتح لوفينا من Chrome", 5000); return }
+  let r;
+  try { r = new Recorder({ encoderPath: "vendor/encoderWorker.min.js", encoderApplication: 2048, encoderSampleRate: 48000, numberOfChannels: 1, streamPages: false }) }
+  catch (e) { return micFail(e) }
+  REC.r = r; REC.k = OPEN; REC.chunks = null; r.initialize?.catch(() => {});
   r.ondataavailable = (buf) => { REC.chunks = buf };
-  try { await r.start() } catch (e) { REC.r = null; toast("لازم تسمح للمايك عشان تسجل فويس"); return }
-  if (!REC.r) { try { r.stop() } catch (e) {} return }
-  REC.t0 = Date.now(); sendBtn.classList.add("rec");
-  $("#pillc").classList.add("hide"); $("#recbar").classList.remove("hide"); $("#recHint").textContent = "‹ اسحب عشان تلغي";
-  if (!REC.locked) layer(`<div class="lockh">${I.lock}</div>`);
+  $("#pillc").classList.add("hide"); $("#recbar").classList.remove("hide"); $("#recT").textContent = "0:00"; $("#recHint").textContent = "بنجهّز المايك...";
+  try { await r.start() } catch (e) { closeRec(r); if (REC.r !== r) return; resetRec(); return micFail(e) }
+  if (REC.r !== r) { r.stop().catch(() => {}); closeRec(r); return }
+  REC.on = true; REC.t0 = Date.now(); clearInterval(REC.timer);
   REC.timer = setInterval(() => $("#recT").textContent = fmtDur((Date.now() - REC.t0) / 1000), 300);
+  if (REC.up || REC.locked) lockRec();
+  else { sendBtn.classList.add("rec"); $("#recHint").textContent = "‹ اسحب عشان تلغي"; layer(`<div class="lockh">${I.lock}</div>`) }
   navigator.vibrate?.(30);
 }
-async function stopRec(send) {
-  const r = REC.r, k = OPEN; if (!r) return; REC.r = null; clearInterval(REC.timer);
+function resetRec() {
+  REC.r = null; REC.on = false; REC.locked = false; REC.up = false; clearInterval(REC.timer);
   sendBtn.classList.remove("rec"); $("#recbar").classList.add("hide"); $("#pillc").classList.remove("hide"); closeLayer(); setSendIcon(); $("#recT").textContent = "0:00";
-  const done = new Promise((res) => { const prev = r.ondataavailable; r.ondataavailable = (buf) => { prev(buf); res() } });
-  try { r.stop() } catch (e) {}
-  await Promise.race([done, new Promise((res) => setTimeout(res, 3000))]);
-  if (!send || REC.cancel || !REC.chunks) return;
-  const blob = new Blob([REC.chunks], { type: "audio/ogg" });
-  if (blob.size < 2000) return;
+}
+// phones allow only a few open audio engines: each recording closes its own
+function closeRec(r) { try { r.clearStream(); r.audioContext.close().catch(() => {}) } catch (e) {} }
+async function stopRec(send) {
+  const r = REC.r, k = REC.k, on = REC.on; if (!r) return; resetRec();
+  if (!on) return;  // the mic had not opened yet; startRec closes it
+  const prev = r.ondataavailable, done = new Promise((res) => { r.ondataavailable = (buf) => { prev(buf); res() } });
+  try { r.stop().catch(() => {}) } catch (e) {}
+  await Promise.race([done, new Promise((res) => setTimeout(res, 5000))]); closeRec(r);
+  if (!send || REC.cancel) return;
+  const blob = REC.chunks ? new Blob([REC.chunks], { type: "audio/ogg" }) : null;
+  if (!blob || blob.size < 1000) { pushNote("mic_empty", { message: String(blob?.size ?? "none") }); toast("الفويس ماتسجلش، سجّله تاني", 4000); return }
   if (k) queue(k, "[فويس مبعوت]", { a: "upload", kind: "audio", mime: "audio/ogg", name: "voice.ogg" }, blob);
+}
+async function micFail(e) {
+  pushNote("mic_fail", e);
+  const n = e?.name || "";
+  if (n === "NotReadableError" || n === "AbortError") return toast("المايك مشغول في مكالمة أو أبلكيشن تاني. اقفله وجرّب", 5000);
+  if (n === "NotFoundError") return toast("مفيش مايك شغال على الجهاز ده", 5000);
+  if (n !== "NotAllowedError" && n !== "SecurityError") return toast("التسجيل مافتحش. اتأكد من النت وجرّب تاني", 5000);
+  let st = ""; try { st = (await navigator.permissions.query({ name: "microphone" })).state } catch (x) {}
+  if (st === "prompt") return toast("دوس على المايك تاني، ولما يظهر السؤال اختار «سماح»", 5000);
+  const steps = IOS ? ["افتح إعدادات الآيفون، وبعدها Safari، وبعدها الميكروفون.", "اختار «سماح».", "اقفل لوفينا وافتحها تاني، ودوس على المايك."]
+    : ["افتح إعدادات الموبايل، التطبيقات، Chrome، الأذونات، الميكروفون، واختار «السماح».", "افتح luvinatex.com/team/inbox من Chrome نفسه، ودوس العلامة اللي جنب العنوان فوق، الأذونات، وشغّل الميكروفون.", "اقفل لوفينا وافتحها تاني، ودوس على المايك."];
+  sheet(`<h3>المايك مقفول للوفينا</h3><div class="txt" style="line-height:2">${steps.map((x, i) => `${i + 1}. ${x}`).join("<br>")}</div>`);
 }
 
 /* chat menu */
