@@ -321,6 +321,7 @@ svg{display:block}
 <script>
 const API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/inbox";
 const DESK_API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/sales-desk";
+const MOVES_API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/inbox-moves";
 const TEAM_API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/team";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -370,7 +371,7 @@ async function api0(b) {
   const ac = new AbortController(), tm = setTimeout(() => ac.abort(), b.a === "upload" ? 150000 : 30000);
   let j;
   try {
-    const r = await fetch(["pin", "doc", "desk", "tip_done"].includes(b.a) ? DESK_API : API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store", signal: ac.signal });
+    const r = await fetch(b.a === "moves" ? MOVES_API : ["pin", "doc", "desk", "tip_done"].includes(b.a) ? DESK_API : API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store", signal: ac.signal });
     j = await r.json().catch(() => ({ error: "net" }));
   } finally { clearTimeout(tm) }
   if (j.error === "revoked") { logout(); throw new Error("revoked") }
@@ -510,6 +511,7 @@ async function start() {
   try { INFO = await api({ a: "me" }) } catch (e) { return }
   if (INFO.token && ME) { ME.token = INFO.token; LS.set("lv_me", ME) }
   if (INFO.error) { toast("حصلت مشكلة، جرّب تاني"); return }
+  if (INFO.me.role === "office" && FILTER === "all") { FILTER = "team"; SCOPE = "all" }  // follow-up staff own no customers: open on the whole team
   renderNav(); syncPush(); loadDesk(); await loadList();
   clearInterval(deskTimer); deskTimer = setInterval(() => { if (!document.hidden) loadDesk() }, 180000);
   if (TAB === "board" || TAB === "settings") renderTab();
@@ -1030,13 +1032,14 @@ async function loadBoard() {
       <div class="tg">متاح دلوقتي<span class="sw ${r.available ? "on" : ""}" data-u="${esc(r.u)}" data-f="available"></span></div>
       <div class="tg">يشوف كل المحادثات<span class="sw ${r.manager ? "on" : ""}" data-u="${esc(r.u)}" data-f="manager"></span></div></div>` : ""}
   </div>`).join("");
-  h += `</div>`;
+  h += `</div><div class="sec">مين اتحول لمين</div><div class="lst" id="moves"><div class="empty"><div class="spin" style="margin:0 auto"></div></div></div>`;
   if (INFO.me.admin) h += `<div class="sec">التشغيل</div><div class="cards"><div class="card">
     <div class="tg">توزيع كل العملاء الجداد<span class="sw ${INFO.settings.mode === "live" ? "on" : ""}" id="liveSw"></span></div>
     <div style="font-size:13px;color:var(--soft)">وهو مقفول، بيتوزع بس أرقام التجربة دي:</div>
     <input class="in num" id="tnums" style="margin-top:10px;text-align:left" value="${esc((INFO.settings.test_numbers || []).map((x) => "0" + String(x).slice(2)).join(", "))}">
     <button class="ghost" id="tnSave">احفظ أرقام التجربة</button></div></div>`;
   $("#pane").innerHTML = h;
+  loadMoves();
   $("#pane").querySelectorAll(".sw[data-u]").forEach((s) => s.onclick = async () => { const on = !s.classList.contains("on"); s.classList.toggle("on", on); const j = await api({ a: "rep", target: s.dataset.u, [s.dataset.f]: on }); if (!j.ok) { s.classList.toggle("on", !on); toast("ماتحفظش") } });
   const ls = $("#liveSw"); if (ls) ls.onclick = () => {
     const on = INFO.settings.mode !== "live";
@@ -1045,6 +1048,20 @@ async function loadBoard() {
     $("#mGo").onclick = async () => { closeLayer(); const j = await api({ a: "mode", mode: on ? "live" : "test" }); if (j.ok) { INFO.settings.mode = on ? "live" : "test"; toast(on ? "التوزيع شغال على كل العملاء" : "رجع لوضع التجربة") } loadBoard() };
   };
   const tn = $("#tnSave"); if (tn) tn.onclick = async () => { const nums = $("#tnums").value.split(/[,،\s]+/).filter(Boolean); const j = await api({ a: "mode", test_numbers: nums }); if (j.ok) { INFO = await api({ a: "me" }); toast("اتحفظت"); loadBoard() } };
+}
+
+/* who moved to whom: the last handovers, newest first (managers and follow-up staff) */
+async function loadMoves() {
+  const el = $("#moves"); if (!el) return;
+  let j; try { j = await api({ a: "moves" }) } catch (e) { j = { error: "net" } }
+  if (!document.contains(el)) return;
+  if (j.error) { el.innerHTML = `<div class="empty">التحويلات مافتحتش، جرّب تاني</div>`; return }
+  const when = (t) => new Date(t).toLocaleString("ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+  const line = (m) => m.reason === "new" ? `عميل جديد، راح لـ ${m.to}`
+    : m.reason === "outreach" ? `${m.to} بدأ المحادثة`
+    : `${m.from ? `من ${m.from} ` : ""}لـ ${m.to}${m.reason === "transfer" ? (m.by ? `، نقله ${m.by}` : "") : m.reason === "expired" ? "، عدّت المدة من غير فاتورة" : m.reason === "reassign_new" ? "، ماحدش رد عليه ساعة" : ""}`;
+  el.innerHTML = (j.moves || []).map((m) => `<button class="it" data-k="${esc(m.k || "")}">${avatar(true)}<span>${esc(m.name)}<small>${esc(line(m))}</small><small>${esc(when(m.at))}</small></span></button>`).join("") || `<div class="empty">مفيش تحويلات</div>`;
+  el.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { if (b.dataset.k) openChat(b.dataset.k) });
 }
 
 /* ---------- settings ---------- */
