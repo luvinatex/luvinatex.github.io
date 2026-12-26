@@ -270,9 +270,9 @@ function calc(q){const n=norm(q);
   const str=/استرتش|ستريتش|ستراتش|stretch/.test(n);
   const wide=!str&&/(\b3\s*م|\b3 متر|تلاته متر|تلات متر|عرض 3|300)/.test(n);
   const price=str?PRICES.str:wide?PRICES.w3:PRICES.w160,tiers=str?STR_TIERS:TIERS,lbl=str?"استرتش · عرض ١٥٠ سم":wide?"عرض ٣ متر":"عرض ١٦٠ سم";
-  const tier=tiers.find(t=>qty>=t[0]),pct=tier?tier[1]:0,gross=qty*price,disc=Math.round(gross*pct/100),net=gross-disc;
-  let tip="";const next=[...tiers].reverse().find(t=>t[0]>qty);
-  if(next){const ng=next[0]*price,nn=ng-Math.round(ng*next[1]/100);tip=`\n💡 لو خلّاهم <b>${next[0]}</b> توب ياخد <b>${next[1]}%</b>: الإجمالي ${fmt(nn)} ج (التوب بـ${fmt(Math.round(nn/next[0]))}).`}
+  const k=wide?2:1,tier=tiers.find(t=>qty*k>=t[0]),pct=tier?tier[1]:0,gross=qty*price,disc=Math.round(gross*pct/100),net=gross-disc;
+  let tip="";const next=[...tiers].reverse().find(t=>t[0]>qty*k);
+  if(next){const nq=Math.ceil(next[0]/k),ng=nq*price,nn=ng-Math.round(ng*next[1]/100);tip=`\n💡 لو خلّاهم <b>${nq}</b> توب ياخد <b>${next[1]}%</b>: الإجمالي ${fmt(nn)} ج (التوب بـ${fmt(Math.round(nn/nq))}).`}
   return `<span class="ttl">حساب الطلب · ${lbl}</span><table class="calc"><tr><td>${qty} توب × ${fmt(price)}</td><td>${fmt(gross)} ج</td></tr><tr><td>خصم الشركاء ${pct}%</td><td>− ${fmt(disc)} ج</td></tr><tr class="tot"><td>الإجمالي</td><td>${fmt(net)} ج</td></tr></table>التوب عليه <b>${fmt(Math.round(net/qty))} ج</b>. الشحن على العميل.${tip}`}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}

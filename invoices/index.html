@@ -198,11 +198,11 @@ function invsOf(c){return active().filter(i=>{const x=custOfInv(i);return x&&x.i
 function byDate(a,b){return (a.date||'').localeCompare(b.date||'')||(a.createdAt||'').localeCompare(b.createdAt||'')}
 function nextNo(){const L=(DEV&&DEV.letter)||'A';let mx=0;Object.values(DB.invoices).forEach(i=>{const m=(i.no||'').match(new RegExp('^LV-'+L+'-(\\d+)$'));if(m)mx=Math.max(mx,+m[1])});return `LV-${L}-${String(mx+1).padStart(4,'0')}`}
 
-/* discount math: only tulle + stretch are discountable */
+/* discount math: only tulle + stretch are discountable. A 3 m roll counts as 2 rolls towards the tier (owner, 26 Dec 2026). */
 function calc(inv,cust){
   const s=S();let tq=0,ts=0,sq=0,ss=0,os=0;
   (inv.items||[]).forEach(it=>{it.total=Math.round(n(it.qty)*n(it.price));
-    if(it.kind==='tulle'){tq+=n(it.qty);ts+=it.total}else if(it.kind==='stretch'){sq+=n(it.qty);ss+=it.total}else os+=it.total});
+    if(it.kind==='tulle'){tq+=n(it.qty)*(itemWidth(it)==='3m'?2:1);ts+=it.total}else if(it.kind==='stretch'){sq+=n(it.qty);ss+=it.total}else os+=it.total});
   const sub=(inv.opening&&!(inv.items||[]).length)?n(inv.sub):ts+ss+os;
   let d=0,label='';const t=inv.discType||'auto';
   if(t==='auto'&&cust&&cust.type==='academy'){
@@ -334,7 +334,7 @@ function vNew(el){
     <div class="row" style="margin-bottom:12px"><select class="i" style="width:200px" onchange="F.discType=this.value;vNew(view)">
       ${[['auto','حسب الشرايح (تلقائي)'],['pct','نسبة %'],['amt','مبلغ'],['none','من غير خصم']].map(([k,t])=>`<option value="${k}" ${F.discType===k?'selected':''}>${t}</option>`).join('')}</select>
       ${F.discType==='pct'||F.discType==='amt'?`<input class="i num" type="number" style="width:120px" value="${F.discValue}" oninput="F.discValue=this.value;refreshTotals()">`:''}</div>
-    <p class="muted" style="font-size:12px;margin:-4px 0 14px">${F.ctype==='academy'?'الأكاديمية ليها خصمها الخاص من بياناتها، مش الشرايح. ':''}الخصم على التل والاسترتش بس. الفرنش ليس والمنتجات التانية برّه الخصم.</p>
+    <p class="muted" style="font-size:12px;margin:-4px 0 14px">${F.ctype==='academy'?'الأكاديمية ليها خصمها الخاص من بياناتها، مش الشرايح. ':''}الخصم على التل والاسترتش بس، وتوب الـ 3 متر بيتحسب بتوبين في الشريحة. الفرنش ليس والمنتجات التانية برّه الخصم.</p>
     ${F.id?'<p class="muted">الدفعات بتتعدل من صفحة الفاتورة.</p>':`<div class="grid g2"><div><label class="f">المدفوع دلوقتي</label><input class="i num" type="number" id="payNow" oninput="F.payNow=this.value;F.payTouched=true"></div>
      <div><label class="f">طريقة الدفع</label><select class="i" onchange="F.payMethod=this.value">${METHODS.map(m=>`<option ${F.payMethod===m?'selected':''}>${m}</option>`).join('')}</select></div></div>`}
     <div style="margin-top:12px"><label class="f">العميل جه منين؟ <span style="color:var(--warn)">*</span></label><div class="seg" style="flex-wrap:wrap">${SOURCES.map(x=>`<button type="button" class="${F.src===x?'on':''}" onclick="F.src='${x}';vNew(view)">${x}</button>`).join('')}</div></div>
