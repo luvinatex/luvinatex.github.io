@@ -199,6 +199,25 @@ svg{display:block}
 .qbar button{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:18px;background:#fff;color:#33302d;font-size:13.5px;font-weight:500;white-space:nowrap;box-shadow:0 1px .5px rgba(0,0,0,.13)}
 .qbar button svg{width:16px;height:16px}
 .qbar button:active{background:#f3ece1}
+.qbar .kitb{background:#000;color:#fff}.qbar .kitb:active{background:#33302d}.qbar .kitb svg{color:#c9b091}
+.sheet.kit{height:88vh;max-height:88vh;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.kh{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 6px 20px;font-size:18px}
+.kb{flex:1;overflow-y:auto;padding:6px 16px calc(20px + var(--safe-b))}
+.ks{font-size:13px;font-weight:600;color:#86693f;padding:14px 2px 8px}
+.kn{font-size:13.5px;color:var(--soft);padding:10px 2px 0}
+.kr{display:block;width:100%;text-align:start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.kr:active{background:#faf7f2}.kr b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.kr span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;font-size:14px;line-height:1.7;color:#4a4642;text-align:right}
+.kq{display:flex;align-items:center;gap:6px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.kq span{flex:1}.kq b{display:block;font-size:15px;font-weight:500}.kq small{color:var(--soft);font-size:13px}
+.kq button{width:38px;height:38px;border-radius:50%;background:#f4f3f1;font-size:20px;line-height:1}
+.kq input{width:52px;height:38px;border:1px solid #d8d4ce;border-radius:10px;text-align:center;font-size:16px;outline:none}
+.kt{padding:14px 2px 0;font-size:14.5px}.kt>div:not(.row2){display:flex;justify-content:space-between;padding:3px 0;color:#4a4642}
+.kt .tt{font-size:19px;font-weight:600;color:#000!important}.kt small{color:var(--soft);font-size:12.5px}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}.kg.two{grid-template-columns:repeat(2,1fr)}
+.kc{text-align:start;min-width:0}.kc img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#f4f3f1;margin-bottom:6px}
+.kg.two .kc img{aspect-ratio:8/5}.kc b{display:block;font-size:13px;font-weight:600;line-height:1.35}.kc small{font-size:12px;color:var(--soft)}
+.kc.out img{opacity:.4}.kp{display:block;max-width:calc(100% - 40px);max-height:46vh;border-radius:14px;margin:0 auto 14px}
 .qbar .loc svg{color:#000000}.qbar .fl svg{color:#a1845f}
 .desk{margin:4px 12px 10px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .desk .dh{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;font-weight:600;font-size:15px;background:#ffffff;color:var(--green-d);text-align:start}
@@ -399,7 +418,7 @@ async function api0(b) {
   const ac = new AbortController(), tm = setTimeout(() => ac.abort(), b.a === "upload" ? 150000 : 30000);
   let j;
   try {
-    const r = await fetch(b.a === "moves" ? MOVES_API : ["pin", "doc", "desk", "tip_done"].includes(b.a) ? DESK_API : API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store", signal: ac.signal });
+    const r = await fetch(b.a === "moves" ? MOVES_API : b.a === "kit" ? KIT_API : ["pin", "doc", "desk", "tip_done"].includes(b.a) ? DESK_API : API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...b, u: ME?.u, token: ME?.token }), cache: "no-store", signal: ac.signal });
     j = await r.json().catch(() => ({ error: "net" }));
   } catch (e) { j = { error: "net" } } finally { clearTimeout(tm) }
   if (j.error === "revoked") { logout(); throw new Error("revoked") }
@@ -530,7 +549,7 @@ async function login() {
   $("#lbtn").disabled = false;
 }
 $("#lbtn").onclick = login; $("#lp").addEventListener("keydown", (e) => { if (e.key === "Enter") login() });
-function logout() { ME = null; PUSH = null; gateSkip = false; $("#pushGate")?.remove(); try { localStorage.removeItem("lv_me") } catch (e) {} clearInterval(listTimer); clearInterval(thTimer); $("#home").classList.add("hide"); $("#chat").classList.add("hide"); $("#deskEmpty").classList.add("hide"); $("#login").classList.remove("hide") }
+function logout() { ME = null; KIT = null; KQTY = {}; PUSH = null; gateSkip = false; $("#pushGate")?.remove(); try { localStorage.removeItem("lv_me") } catch (e) {} clearInterval(listTimer); clearInterval(thTimer); $("#home").classList.add("hide"); $("#chat").classList.add("hide"); $("#deskEmpty").classList.add("hide"); $("#login").classList.remove("hide") }
 
 /* ---------- home ---------- */
 async function start() {
@@ -691,7 +710,7 @@ function newChat() {
   };
 }
 $("#fab").onclick = newChat; $("#newBtnTop").onclick = newChat;
-$("#menuBtn").onclick = () => menu([["New chat", newChat], ["Archived", () => { TAB = "chats"; SHOW_ARCH = true; renderNav(); renderTab() }], ["Settings", () => { TAB = "settings"; renderNav(); renderTab() }]]);
+$("#menuBtn").onclick = () => menu([["New chat", newChat], ["Sales kit", () => openKit()], ["Archived", () => { TAB = "chats"; SHOW_ARCH = true; renderNav(); renderTab() }], ["Settings", () => { TAB = "settings"; renderNav(); renderTab() }]]);
 
 /* ---------- chat ---------- */
 async function openChat(k) {
@@ -881,7 +900,8 @@ function renderQuick(closed) {
   const el = $("#qbar"), items = quickItems(); el.classList.toggle("hide", closed);
   const sig = items.map((x) => x.a + x.key).join(); if (el.dataset.sig === sig) return;
   el.dataset.sig = sig;
-  el.innerHTML = items.map((x, i) => `<button class="${x.a === "pin" ? "loc" : "fl"}" data-q="${i}">${x.a === "pin" ? PIN_IC : I.doc}${esc(x.l)}</button>`).join("");
+  el.innerHTML = `<button class="kitb" id="kitBtn">${I.doc}Sales kit</button>` + items.map((x, i) => `<button class="${x.a === "pin" ? "loc" : "fl"}" data-q="${i}">${x.a === "pin" ? PIN_IC : I.doc}${esc(x.l)}</button>`).join("");
+  $("#kitBtn").onclick = () => openKit();
   el.querySelectorAll("[data-q]").forEach((b) => b.onclick = () => quickSend(items[+b.dataset.q]));
 }
 function quickSend(x) {
@@ -908,6 +928,152 @@ function sendTemplate(name) {
   sheet(`<h3>${esc(t?.label || "Opening message")}</h3><div class="txt" style="white-space:pre-wrap;background:#f4f3f1;border-radius:10px;padding:12px">${esc(t?.text || "")}</div><div class="row2"><button class="cta" id="tGo">Send</button><button class="ghost" id="tNo">Back</button></div>`);
   $("#tNo").onclick = closeLayer;
   $("#tGo").onclick = async () => { closeLayer(); const j = await api({ a: "template", k: OPEN, name }); toast(j.ok ? "Sent" : "Not sent"); loadThread(false) };
+}
+
+/* ---------- sales kit: ready replies, prices, every colour and design, inside the chat ----------
+   Prices and replies come from the server after login (this page is public, so no price is written in it).
+   Colours and designs are read from the site's own pages, so there is one list only. Nothing is sent by a
+   tap on a reply: it lands in the writing box. A photo goes out only from its own "Send photo" button. */
+const KIT_API = "https://lrblzqdsdmwbbkvaqhte.supabase.co/functions/v1/sales-kit";
+let KIT = null, KIT_AT = 0, SWATCH = null, KTAB = "replies", KQ = "", KFAM = "", KQTY = {};
+const egp = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 1 });
+const FAMS = [["", "All"], ["white", "White"], ["nude", "Nude"], ["brown", "Brown"], ["pink", "Pink"], ["red", "Red"], ["purple", "Purple"], ["blue", "Blue"], ["green", "Green"], ["yellow", "Yellow"], ["grey", "Grey, black"], ["3", "3 m width"]];
+const LACE_PIC = { lace2: "emb2", lace3: "emb3", lace4: "emb4", ivory: "ivory" };
+async function loadKit() {
+  if (KIT && Date.now() - KIT_AT < 300000) return;
+  const j = await api({ a: "kit" });
+  if (!j.items || !j.replies) { if (KIT) return; throw new Error("kit") }
+  KIT = j; KIT_AT = Date.now();
+}
+async function loadSwatch() {
+  if (SWATCH) return;
+  const page = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error("page"); return [...new DOMParser().parseFromString(await r.text(), "text/html").querySelectorAll("li.card")] };
+  const [ca, ce, oa, oe] = await Promise.all(["/corsage-tulle/", "/en/corsage-tulle/", "/ombre/", "/en/ombre/"].map(page));
+  const src = (c) => c.querySelector("img").getAttribute("src"), split = (s) => { const m = /^(\d+)\s+(.+)$/.exec(s.trim()); return [m[1], m[2]] };
+  const en = new Map(ce.map((c) => split(c.dataset.name))), oen = new Map(oe.map((c) => split(c.querySelector("h3").textContent)));
+  const cors = ca.map((c) => { const [code, ar] = split(c.dataset.name); return { code, ar, en: en.get(code) || ar, fam: c.dataset.f, w: c.dataset.w.split(" "), pic: src(c), out: c.classList.contains("out") } }).sort((a, b) => a.code - b.code);
+  const omb = oa.map((c) => { const [code, ar] = split(c.querySelector("h3").textContent); return { code, ar, en: oen.get(code) || ar, pic: src(c) } });
+  if (!cors.length || !omb.length) throw new Error("page");
+  SWATCH = { cors, omb };
+}
+const canWrite = () => !!(OPEN && TH && TH.window_min > 0);
+function kitPut(t) {
+  closeLayer();
+  if (!canWrite()) { navigator.clipboard?.writeText(t).then(() => toast("Copied"), () => toast("Not copied")); return }
+  txt.value = txt.value.trim() ? txt.value.trimEnd() + "\n\n" + t : t;
+  txt.dispatchEvent(new Event("input")); txt.focus(); toast("Added. Edit it, then send");
+}
+async function kitPhoto(x) {
+  const k = OPEN, b = $("#kSend"); if (!k || !canWrite()) return;
+  b.disabled = true;
+  try {
+    const r = await fetch(x.photo); if (!r.ok) throw new Error("pic");
+    const blob = await shrink(await r.blob());
+    if (k !== OPEN) return;
+    closeLayer();
+    queue(k, "[صورة مبعوتة] " + x.cap, { a: "upload", kind: "image", mime: "image/jpeg", name: "photo.jpg", caption: x.cap }, blob);
+  } catch (e) { b.disabled = false; toast("The photo did not load. Try again") }
+}
+const kPrice = (key) => KIT.items.find((i) => i.key === key)?.price;
+function openKit(tab) {
+  if (tab) KTAB = tab;
+  const T = [["replies", "Replies"], ["price", "Total"], ["colours", "Colours"], ["designs", "Lace, ombré"]];
+  layer(`<div class="shade" id="shd"><div class="sheet kit"><div class="kh"><b>Sales kit</b><button class="ib" id="kX" aria-label="Close">${I.x}</button></div>
+    <div class="chips">${T.map(([k, l]) => `<button class="chip ${k === KTAB ? "on" : ""}" data-kt="${k}">${l}</button>`).join("")}</div><div class="kb" id="kB"></div></div></div>`);
+  $("#shd").onclick = (e) => { if (e.target.id === "shd") closeLayer() };
+  $("#kX").onclick = closeLayer;
+  $("#layer").querySelectorAll("[data-kt]").forEach((b) => b.onclick = () => { KQ = ""; openKit(b.dataset.kt) });
+  kitBody();
+}
+async function kitBody() {
+  const box = $("#kB"), tab = KTAB, pics = tab === "colours" || tab === "designs";
+  if (!KIT || Date.now() - KIT_AT > 300000 || (pics && !SWATCH)) {
+    box.innerHTML = `<div class="empty"><div class="spin" style="margin:0 auto"></div></div>`;
+    try { await Promise.all([loadKit(), pics ? loadSwatch() : 0]) } catch (e) {
+      if (!box.isConnected) return;
+      box.innerHTML = `<div class="empty">Could not load<br><button class="ghost" id="kR" style="max-width:200px;margin-top:16px">Try again</button></div>`; $("#kR").onclick = kitBody; return;
+    }
+    if (!box.isConnected || tab !== KTAB) return;
+  }
+  ({ replies: kitReplies, price: kitTotal, colours: kitColours, designs: kitDesigns })[tab](box);
+}
+const arFold = (s) => String(s).toLowerCase().replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+function kitSearch(box, ph, draw) {
+  box.innerHTML = `<input class="in" id="kQ" dir="auto" placeholder="${ph}" value="${esc(KQ)}"><div id="kL"></div>`;
+  $("#kQ").oninput = (e) => { KQ = e.target.value; draw() }; draw();
+}
+function kitReplies(box) {
+  kitSearch(box, "Search replies", () => {
+    const q = arFold(KQ.trim()), L = KIT.replies.map((r, i) => ({ ...r, i })).filter((r) => !q || arFold(r.cat + " " + r.title + " " + r.text).includes(q));
+    let last = "";
+    $("#kL").innerHTML = L.map((r) => `${r.cat !== last ? `<div class="ks">${esc(last = r.cat)}</div>` : ""}<button class="kr" data-i="${r.i}"><b>${esc(r.title)}</b><span dir="rtl">${esc(r.text)}</span></button>`).join("") || `<div class="empty">No results</div>`;
+    $("#kL").querySelectorAll("[data-i]").forEach((b) => b.onclick = () => kitPut(KIT.replies[+b.dataset.i].text));
+  });
+}
+// same math as the invoice program: corsage and stretch have their own steps, and a 3 m roll counts as two
+function kitCalc() {
+  const L = KIT.items.filter((i) => KQTY[i.key] > 0).map((i) => ({ ...i, q: KQTY[i.key], sum: KQTY[i.key] * i.price }));
+  const pct = (g) => { const n = L.filter((l) => l.group === g).reduce((a, l) => a + l.q * l.count, 0); return (KIT.tiers[g] || []).reduce((p, t) => n >= t.min ? Math.max(p, t.pct) : p, 0) };
+  const sum = (g) => L.filter((l) => l.group === g).reduce((a, l) => a + l.sum, 0), pc = pct("corsage"), ps = pct("stretch");
+  const sub = L.reduce((a, l) => a + l.sum, 0), off = Math.round(sum("corsage") * pc / 100 + sum("stretch") * ps / 100);
+  const labels = []; if (pc) labels.push(["الكورساجات", pc]); if (ps) labels.push(["الستريتش", ps]);
+  return { L, sub, off, labels, total: sub - off };
+}
+function kitTotal(box) {
+  box.innerHTML = KIT.items.map((i) => `<div class="kq"><span><b>${esc(i.name)}</b><small>EGP ${egp(i.price)} per ${i.unit}</small></span><button data-d="-1" data-k="${i.key}" aria-label="Less">−</button><input inputmode="numeric" data-q="${i.key}" value="${KQTY[i.key] || ""}" placeholder="0" aria-label="Quantity"><button data-d="1" data-k="${i.key}" aria-label="More">+</button></div>`).join("") +
+    `<div class="kt" id="kT"></div>`;
+  const draw = () => {
+    const c = kitCalc();
+    $("#kT").innerHTML = (c.off ? `<div><span>Before discount</span><span>EGP ${egp(c.sub)}</span></div><div><span>Quantity discount ${c.labels.map((x) => x[1] + "%").join(" + ")}</span><span>− EGP ${egp(c.off)}</span></div>` : "") +
+      `<div class="tt"><span>Total</span><span>EGP ${egp(c.total)}</span></div><small>Without shipping, and without any special trader or academy agreement.</small>
+      <div class="row2" style="padding:12px 0 0"><button class="cta" id="kGo" ${c.L.length ? "" : "disabled"}>${canWrite() ? "Add to message" : "Copy"}</button><button class="ghost" id="kClr">Clear</button></div>`;
+    $("#kGo").onclick = () => kitPut(`حساب الأوردر 🤍\n${c.L.map((l) => `• ${l.q} ${l.unit === "roll" ? "توب" : "كوب"} ${l.ar}: ${egp(l.sum)}`).join("\n")}${c.off ? `\nقبل الخصم: ${egp(c.sub)}\nخصم الكمية (${c.labels.map((x) => `${x[0]} ${x[1]}%`).join("، ")}): ${egp(c.off)}` : ""}\nالإجمالي: ${egp(c.total)} جنيه، من غير الشحن.`);
+    $("#kClr").onclick = () => { KQTY = {}; kitTotal(box) };
+  };
+  box.querySelectorAll("[data-q]").forEach((n) => n.oninput = () => { KQTY[n.dataset.q] = Math.min(9999, +arFold(n.value).replace(/\D/g, "") || 0); draw() });
+  box.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { const k = b.dataset.k; KQTY[k] = Math.max(0, (KQTY[k] || 0) + +b.dataset.d); box.querySelector(`[data-q="${k}"]`).value = KQTY[k] || ""; draw() });
+  draw();
+}
+const tile = (pic, a, b, i, out) => `<button class="kc ${out ? "out" : ""}" data-i="${i}"><img src="${pic}" alt="" loading="lazy"><b>${esc(a)}</b><small>${esc(b)}</small></button>`;
+function kitColours(box) {
+  box.innerHTML = `<input class="in" id="kQ" dir="auto" placeholder="Code or colour name" value="${esc(KQ)}"><div class="chips" style="padding:0 0 12px">${FAMS.map(([k, l]) => `<button class="chip ${k === KFAM ? "on" : ""}" data-fm="${k}">${l}</button>`).join("")}</div><div class="kg" id="kL"></div>`;
+  const draw = () => {
+    const q = arFold(KQ.trim());
+    const L = SWATCH.cors.map((c, i) => ({ ...c, i, out: c.out || KIT.soldOut.includes(c.code) })).filter((c) => (!KFAM || (KFAM === "3" ? c.w.includes("3") : c.fam === KFAM)) && (!q || (/^\d+$/.test(q) ? +c.code === +q : arFold(c.ar + " " + c.en).includes(q))));
+    $("#kL").innerHTML = L.map((c) => tile(c.pic, c.code + " " + c.en, c.out ? "Sold out" : c.w.map((w) => w === "3" ? "3 m" : "160 cm").join(" + "), c.i, c.out)).join("") || `<div class="empty" style="grid-column:1/-1">No results</div>`;
+    $("#kL").querySelectorAll("[data-i]").forEach((b) => b.onclick = () => kitColour(SWATCH.cors[+b.dataset.i]));
+  };
+  $("#kQ").oninput = (e) => { KQ = e.target.value; draw() };
+  box.querySelectorAll("[data-fm]").forEach((b) => b.onclick = () => { KFAM = b.dataset.fm; box.querySelectorAll("[data-fm]").forEach((x) => x.classList.toggle("on", x === b)); draw() });
+  draw();
+}
+function kitColour(c) {
+  const out = c.out || KIT.soldOut.includes(c.code), n = +c.code, alt = out && SWATCH.cors.find((x) => x.code === KIT.alt);
+  const ws = c.w.map((w) => w === "3" ? ["3 متر", "3 m", kPrice("c3")] : ["160 سم", "160 cm", kPrice("c160")]).filter((w) => w[2]);
+  const name = `تل كورساجات كود ${n}، ${c.ar}`;
+  kitItem({ photo: c.pic, title: `${c.code} ${c.en}`, sub: out ? "Sold out now" : ws.map((w) => `${w[1]}: EGP ${egp(w[2])} per roll`).join("<br>"), out, cap: `${name}، عرض ${c.w.map((w) => w === "3" ? "3 متر" : "160 سم").join(" أو ")}`,
+    text: `${name}\n${ws.map((w) => `عرض ${w[0]}: ${egp(w[2])} جنيه للتوب (25 متر)`).join("\n")}\nحضرتك محتاج كام توب؟`, back: "colours", alt: alt ? () => kitColour(alt) : null, altName: alt ? `${alt.code} ${alt.en}` : "" });
+}
+function kitDesigns(box) {
+  const om = kPrice("om"), lace = KIT.items.filter((i) => LACE_PIC[i.key]);
+  box.innerHTML = `<div class="ks">French lace, off-white</div><div class="kg two">${lace.map((l, i) => tile(`/lace/wa/${LACE_PIC[l.key]}.jpg`, l.name.replace("French lace ", ""), `EGP ${egp(l.price)} per piece`, "l" + i)).join("")}</div>${KIT.cordOut ? `<div class="kn">The 4 cordonnet designs are sold out.</div>` : ""}
+    ${om ? `<div class="ks">Ombré tulle, 160 cm, EGP ${egp(om)} per roll</div><div class="kg">${SWATCH.omb.map((o, i) => tile(o.pic, o.code + " " + o.en, "160 cm", "o" + i)).join("")}</div>` : ""}`;
+  box.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => {
+    const i = +b.dataset.i.slice(1);
+    if (b.dataset.i[0] === "l") { const l = lace[i]; return kitItem({ photo: `/lace/wa/${LACE_PIC[l.key]}.jpg`, title: l.name, sub: `EGP ${egp(l.price)} per piece, 3 × 1.5 m`, cap: l.ar, text: `${l.ar}، أوف وايت\n${egp(l.price)} جنيه للكوب (3 × 1.5 متر)\nحضرتك محتاج كام كوب؟`, back: "designs" }) }
+    const o = SWATCH.omb[i], name = `تل ديجرادية رقم ${+o.code}، ${o.ar}`;
+    kitItem({ photo: o.pic, title: `${o.code} ${o.en}`, sub: `160 cm: EGP ${egp(om)} per roll`, cap: `${name}، عرض 160 سم`, text: `${name}\nعرض 160 سم: ${egp(om)} جنيه للتوب (25 متر)\nحضرتك محتاج كام توب؟`, back: "designs" });
+  });
+}
+function kitItem(x) {
+  const w = canWrite();
+  sheet(`<img class="kp" src="${x.photo}" alt=""><h3 style="text-align:center;margin-bottom:4px">${esc(x.title)}</h3><div class="txt" style="text-align:center">${x.sub}</div>
+    ${x.out ? (x.alt ? `<div class="row2"><button class="cta" id="kAlt">Nearest colour: ${esc(x.altName)}</button></div>` : "") : `<div class="row2">${w ? `<button class="cta" id="kSend">Send photo</button>` : ""}<button class="${w ? "ghost" : "cta"}" id="kTxt">${w ? "Add price to message" : "Copy price"}</button></div>`}
+    <div class="row2" style="margin-top:8px"><button class="ghost" id="kBack" style="background:none">Back</button></div>`);
+  $("#kSend") && ($("#kSend").onclick = () => kitPhoto(x));
+  $("#kTxt") && ($("#kTxt").onclick = () => kitPut(x.text));
+  $("#kAlt") && ($("#kAlt").onclick = x.alt);
+  $("#kBack").onclick = () => openKit(x.back);
 }
 
 /* emoji */
@@ -1054,7 +1220,7 @@ async function micFail(e) {
 
 /* chat menu */
 $("#cMenu").onclick = () => {
-  const items = [];
+  const items = [["Sales kit", () => openKit()]];
   const c = CHATS.find((x) => x.k === OPEN);
   if (c) items.push([c.pinned ? "Unpin chat" : "Pin chat", () => pref(OPEN, { pin: !c.pinned })], [c.archived ? "Unarchive chat" : "Archive chat", () => pref(OPEN, { archive: !c.archived })]);
   if (INFO.me.mgr) {
