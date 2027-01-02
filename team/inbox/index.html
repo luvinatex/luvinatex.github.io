@@ -216,7 +216,7 @@ svg{display:block}
 .kt .tt{font-size:19px;font-weight:600;color:#000!important}.kt small{color:var(--soft);font-size:12.5px}
 .kg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}.kg.two{grid-template-columns:repeat(2,1fr)}
 .kc{text-align:start;min-width:0}.kc img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#f4f3f1;margin-bottom:6px}
-.kg.two .kc img{aspect-ratio:8/5}.kc b{display:block;font-size:13px;font-weight:600;line-height:1.35}.kc small{font-size:12px;color:var(--soft)}
+.kg.two .kc img{aspect-ratio:8/5}.kg.st .kc img,.np{aspect-ratio:4/5}.np{display:flex;align-items:center;justify-content:center;border-radius:12px;background:#f4f3f1;color:var(--soft);font-size:12.5px;margin-bottom:6px}.kc b{display:block;font-size:13px;font-weight:600;line-height:1.35}.kc small{font-size:12px;color:var(--soft)}
 .kc.out img{opacity:.4}.kp{display:block;max-width:calc(100% - 40px);max-height:46vh;border-radius:14px;margin:0 auto 14px}
 .qbar .loc svg{color:#000000}.qbar .fl svg{color:#a1845f}
 .desk{margin:4px 12px 10px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -977,12 +977,13 @@ async function kitPhoto(x) {
 const kPrice = (key) => KIT.items.find((i) => i.key === key)?.price;
 function openKit(tab) {
   if (tab) KTAB = tab;
-  const T = [["replies", "Replies"], ["price", "Total"], ["colours", "Colours"], ["designs", "Lace, ombré"]];
+  const T = [["replies", "Replies"], ["price", "Total"], ["colours", "Colours"], ["stretch", "Stretch"], ["designs", "Lace, ombré"]];
   layer(`<div class="shade" id="shd"><div class="sheet kit"><div class="kh"><b>Sales kit</b><button class="ib" id="kX" aria-label="Close">${I.x}</button></div>
     <div class="chips">${T.map(([k, l]) => `<button class="chip ${k === KTAB ? "on" : ""}" data-kt="${k}">${l}</button>`).join("")}</div><div class="kb" id="kB"></div></div></div>`);
   $("#shd").onclick = (e) => { if (e.target.id === "shd") closeLayer() };
   $("#kX").onclick = closeLayer;
   $("#layer").querySelectorAll("[data-kt]").forEach((b) => b.onclick = () => { KQ = ""; openKit(b.dataset.kt) });
+  const on = $("#layer .chip.on"); if (on) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2;
   kitBody();
 }
 async function kitBody() {
@@ -995,7 +996,7 @@ async function kitBody() {
     }
     if (!box.isConnected || tab !== KTAB) return;
   }
-  ({ replies: kitReplies, price: kitTotal, colours: kitColours, designs: kitDesigns })[tab](box);
+  ({ replies: kitReplies, price: kitTotal, colours: kitColours, stretch: kitStretch, designs: kitDesigns })[tab](box);
 }
 const arFold = (s) => String(s).toLowerCase().replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 function kitSearch(box, ph, draw) {
@@ -1054,6 +1055,19 @@ function kitColour(c) {
   kitItem({ photo: c.pic, title: `${c.code} ${c.en}`, sub: out ? "Sold out now" : ws.map((w) => `${w[1]}: EGP ${egp(w[2])} per roll`).join("<br>"), out, cap: `${name}، عرض ${c.w.map((w) => w === "3" ? "3 متر" : "160 سم").join(" أو ")}`,
     text: `${name}\n${ws.map((w) => `عرض ${w[0]}: ${egp(w[2])} جنيه للتوب (25 متر)`).join("\n")}\nحضرتك محتاج كام توب؟`, back: "colours", alt: alt ? () => kitColour(alt) : null, altName: alt ? `${alt.code} ${alt.en}` : "" });
 }
+// two colours only; there is no real photo of the off-white yet, so it sends the price without a picture
+const STRETCH = [{ en: "Nude", ar: "نود", pic: "/stretch-tulle/stretch-nude.jpg" }, { en: "Off-white", ar: "أوف وايت" }];
+function kitStretch(box) {
+  const p = kPrice("st"), T = KIT.tiers.stretch || [];
+  if (!p) { box.innerHTML = `<div class="empty">Stretch price is not available now</div>`; return }
+  box.innerHTML = `<div class="ks">Stretch tulle, 150 cm, EGP ${egp(p)} per roll</div><div class="kg two st">${STRETCH.map((c, i) => c.pic ? tile(c.pic, c.en, "Photo and price", i) : `<button class="kc" data-i="${i}"><span class="np">No photo yet</span><b>${c.en}</b><small>Price only</small></button>`).join("")}</div>
+    <div class="ks">Details</div><div class="txt" style="padding:0 2px;margin:0">100% nylon. Stretches in length and width. The roll is 25 m.<br>For dress lining, lingerie and gymnastics wear.</div>
+    ${T.length ? `<div class="ks">Quantity discount</div><div class="kt" style="padding-top:0">${T.map((t) => `<div><span>From ${t.min} rolls</span><span>${t.pct}%, EGP ${egp(Math.round(p * (100 - t.pct) / 100))} per roll</span></div>`).join("")}</div>` : ""}`;
+  box.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => {
+    const c = STRETCH[+b.dataset.i], name = `تل ستريتش ${c.ar}`;
+    kitItem({ photo: c.pic, title: `Stretch tulle, ${c.en}`, sub: `150 cm: EGP ${egp(p)} per roll`, cap: `${name}، عرض 150 سم`, text: `${name}\nعرض 150 سم: ${egp(p)} جنيه للتوب (25 متر)\nبيمط في الطول والعرض\nحضرتك محتاج كام توب؟`, back: "stretch" });
+  });
+}
 function kitDesigns(box) {
   const om = kPrice("om"), lace = KIT.items.filter((i) => LACE_PIC[i.key]);
   box.innerHTML = `<div class="ks">French lace, off-white</div><div class="kg two">${lace.map((l, i) => tile(`/lace/wa/${LACE_PIC[l.key]}.jpg`, l.name.replace("French lace ", ""), `EGP ${egp(l.price)} per piece`, "l" + i)).join("")}</div>${KIT.cordOut ? `<div class="kn">The 4 cordonnet designs are sold out.</div>` : ""}
@@ -1067,8 +1081,8 @@ function kitDesigns(box) {
 }
 function kitItem(x) {
   const w = canWrite();
-  sheet(`<img class="kp" src="${x.photo}" alt=""><h3 style="text-align:center;margin-bottom:4px">${esc(x.title)}</h3><div class="txt" style="text-align:center">${x.sub}</div>
-    ${x.out ? (x.alt ? `<div class="row2"><button class="cta" id="kAlt">Nearest colour: ${esc(x.altName)}</button></div>` : "") : `<div class="row2">${w ? `<button class="cta" id="kSend">Send photo</button>` : ""}<button class="${w ? "ghost" : "cta"}" id="kTxt">${w ? "Add price to message" : "Copy price"}</button></div>`}
+  sheet(`${x.photo ? `<img class="kp" src="${x.photo}" alt="">` : ""}<h3 style="text-align:center;margin-bottom:4px">${esc(x.title)}</h3><div class="txt" style="text-align:center">${x.sub}</div>
+    ${x.out ? (x.alt ? `<div class="row2"><button class="cta" id="kAlt">Nearest colour: ${esc(x.altName)}</button></div>` : "") : `<div class="row2">${w && x.photo ? `<button class="cta" id="kSend">Send photo</button>` : ""}<button class="${w && x.photo ? "ghost" : "cta"}" id="kTxt">${w ? "Add price to message" : "Copy price"}</button></div>`}
     <div class="row2" style="margin-top:8px"><button class="ghost" id="kBack" style="background:none">Back</button></div>`);
   $("#kSend") && ($("#kSend").onclick = () => kitPhoto(x));
   $("#kTxt") && ($("#kTxt").onclick = () => kitPut(x.text));
